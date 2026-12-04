@@ -1,0 +1,3 @@
+{"script": "data.download_all", "seconds": 3.55, "finished_utc": "2026-12-03T21:28:29+00:00"}
+{"script": "data.download_all", "seconds": 0.054, "finished_utc": "2026-12-03T21:28:30+00:00"}
+{"script": "env_info", "seconds": 0.067, "finished_utc": "2026-12-03T21:28:49+00:00"}

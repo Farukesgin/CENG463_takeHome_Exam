@@ -1,0 +1,44 @@
+# Experimental Protocol (Pre-registration)
+
+Written on 2026-12-04, before any model was fitted. This protocol changes only with the author's approval; every change is dated in the change log at the end of this file.
+
+## Fixed settings
+
+| Topic | Value |
+|---|---|
+| `SEED` | 42 (everywhere) |
+| Classification dataset | UCI Bank Marketing, `bank-additional-full.csv` (confirmed by the author at K0, 2026-12-04) |
+| Regression dataset | California Housing (`sklearn.datasets.fetch_california_housing`) (confirmed by the author at K0, 2026-12-04) |
+| Split | 60/20/20 train/validation/test. Classification: stratified by `y`. Regression: stratified by 10 quantile bins of the target (pending confirmation at K3) |
+| Hyperparameter selection | 5-fold CV on the training set only. Classification: `StratifiedKFold(5, shuffle=True, random_state=42)`. Regression: `KFold(5, shuffle=True, random_state=42)` |
+| Classification selection metric | Macro-F1 (`refit="f1_macro"`). Accuracy, Balanced Accuracy, ROC-AUC and PR-AUC (average precision) are also logged |
+| Regression selection metric | RMSE (`neg_root_mean_squared_error`). MAE and R^2 are also logged |
+| Finalized candidate | For each model family, the configuration with the highest mean CV score, refitted on the full training set |
+| Role of the validation set | Comparison between models, error analysis, evaluation of the imbalance intervention, permutation importance, robustness, paired bootstrap, MCDA inputs. **Never used to select hyperparameters.** |
+| Test set | Locked. Used only in step F5.9, when `FROZEN.lock` exists, once, for all frozen candidates |
+| Preprocessing | Entirely inside `Pipeline` / `ColumnTransformer`. Every `fit` uses training data only (fold-training data inside CV) |
+| Row-level cleaning that learns nothing from data | May be applied before the split: dropping `duration`, mapping `pdays=999` to NaN, removing exact duplicates. None of these estimates a statistic from the data |
+| Distributional EDA (correlation, outliers, histograms) | Training set only. Dataset-level structural facts (row count, dtypes, missing counts, duplicate count, class distribution) may be reported on the full data |
+| Decision threshold | 0.5 (unless this protocol states otherwise in advance) |
+| Timing | `n_jobs=1`, `time.perf_counter`; fit time = median of 3 repetitions, predict time = median of 5 repetitions |
+| Paired bootstrap | Sampling unit: validation example. B = 10,000. Same resampled indices for both models. 95% percentile CI |
+
+## Pre-registered selection rules
+
+- **R1:** In each model family, the final configuration is the one with the highest mean CV Macro-F1 (for regression, the lowest mean CV RMSE).
+- **R2:** The "finalized candidate" for the Q2e error analysis is the Q2 model with the highest mean CV Macro-F1.
+- **R3:** The Q4 reference model is the non-dummy Q2 model with the highest mean CV Macro-F1.
+- **R4:** The Q5c bootstrap pair is the best ensemble versus the best linear/probabilistic model (by mean CV Macro-F1).
+- **R5:** The final selected classification model is the MCDA winner under the weights set by the author at decision point K5c. It is fixed before the test evaluation and written into the freeze commit.
+- **R6:** The final regression model is the one with the lowest mean CV RMSE.
+
+## Test-set lock
+
+`src/data.py: load_split(dataset, part)` raises `RuntimeError("Test set is locked until freeze (F5.8)")` for `part="test"` unless `FROZEN.lock` exists in the repository root. No other code reads the split index files; this is enforced by `tests/test_lock.py`.
+
+## Change log
+
+| Date | Change | Approved by |
+|---|---|---|
+| 2026-12-04 | Initial version | - |
+| 2026-12-04 | Classification and regression datasets confirmed at decision point K0 (Bank Marketing, California Housing) | Author |

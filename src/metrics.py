@@ -1,0 +1,31 @@
+"""Metric helpers and table export (CSV + LaTeX booktabs).
+
+Classification and regression metric helpers are added in Phases 1-3.
+"""
+
+import pandas as pd
+
+from src.config import TABLES
+
+
+def save_table(
+    df: pd.DataFrame,
+    name: str,
+    caption: str,
+    label: str,
+    index: bool = False,
+    float_format: str = "%.4f",
+) -> None:
+    """Save a table as results/tables/<name>.csv and results/tables/<name>.tex."""
+    TABLES.mkdir(parents=True, exist_ok=True)
+    df.to_csv(TABLES / f"{name}.csv", index=index)
+    latex = df.to_latex(
+        index=index,
+        escape=True,
+        float_format=float_format,
+        caption=caption,
+        label=label,
+        position="htbp",
+    )
+    latex = latex.replace("\\begin{table}[htbp]", "\\begin{table}[htbp]\n\\centering", 1)
+    (TABLES / f"{name}.tex").write_text(latex, encoding="utf-8")

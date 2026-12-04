@@ -1,0 +1,36 @@
+# Python / environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Fitted models (not part of the submission)
+artifacts/
+*.joblib
+
+# LaTeX build files
+report/**/*.aux
+report/**/*.log
+report/**/*.fls
+report/**/*.fdb_latexmk
+report/**/*.out
+report/**/*.toc
+report/**/*.bbl
+report/**/*.blg
+report/**/*.synctex.gz
+
+# Local tool settings
+.claude/settings.local.json
+data/raw/sklearn_cache/
+
+# Raw data: reproduced by `python -m src.data` and verified against CHECKSUMS.txt (D011)
+data/raw/*
+!data/raw/CHECKSUMS.txt
+
+# Internal working files in Turkish, not part of the submission (D012)
+ROADMAP.md
+CLAUDE.md
+docs/PROGRESS.md
+docs/writing_kits/
+results/facts/
