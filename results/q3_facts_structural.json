@@ -1,0 +1,15 @@
+{
+  "structural": {
+    "rows": 20640,
+    "features": 8,
+    "missing_cells": 0,
+    "exact_duplicate_rows": 0,
+    "duplicate_feature_rows": 0,
+    "target_max": 5.00001,
+    "rows_at_target_max": 965,
+    "rows_target_ge_5": 992,
+    "houseage_max": 52.0,
+    "rows_at_houseage_max": 1273,
+    "rows_target_ge_5_pct": 4.81
+  }
+}

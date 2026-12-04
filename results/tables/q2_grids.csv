@@ -1,0 +1,6 @@
+Model,Preprocessor,Search space,Fixed settings
+Dummy,linear,strategy in ['most_frequent'],reference only: strategy='stratified' is also reported
+Logistic Regression,linear,"C in [0.001, 0.01, 0.1, 1, 10, 100]; class_weight in [None, 'balanced']","solver='lbfgs', max_iter=5000"
+Bernoulli NB,nb,"alpha in [0.01, 0.1, 0.5, 1, 2, 5]; n_bins in [3, 5, 10, 20]",quantile bins on numeric features; fit_prior=True
+Gaussian NB,linear,"var_smoothing in [1e-09, 1e-07, 1e-05, 0.001]",standardized numeric + one-hot categorical features
+kNN,linear,"n_neighbors in [3, 5, 11, 21, 41, 81]; weights in ['uniform', 'distance']; p in [1, 2]",standardized numeric + one-hot categorical features

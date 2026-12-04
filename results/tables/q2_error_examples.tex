@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\caption{Twelve misclassified validation examples of the Gaussian NB model (rule R2): the four most confident false negatives, the four most confident false positives and the four misclassified examples closest to the 0.5 threshold. pdays = NaN means 999 in the raw data.}
+\label{tab:q2_error_examples}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rlllrllllllllll}
+\toprule
+Row & Group & y true & y pred & p(yes) & age & job & contact & month & poutcome & previous & pdays & campaign & euribor3m & nr.employed \\
+\midrule
+17651 & most confident FN & yes & no & 0.0000 & 50 & admin. & telephone & jul & nonexistent & 0 & NaN & 17 & 4.962 & 5228.1 \\
+18390 & most confident FN & yes & no & 0.0000 & 42 & self-employed & telephone & jul & nonexistent & 0 & NaN & 14 & 4.968 & 5228.1 \\
+17280 & most confident FN & yes & no & 0.0000 & 59 & retired & cellular & jul & nonexistent & 0 & NaN & 17 & 4.962 & 5228.1 \\
+16346 & most confident FN & yes & no & 0.0000 & 31 & blue-collar & cellular & jul & nonexistent & 0 & NaN & 13 & 4.961 & 5228.1 \\
+37431 & most confident FP & no & yes & 1.0000 & 66 & retired & cellular & aug & success & 1 & 1 & 1 & 0.879 & 5076.2 \\
+37448 & most confident FP & no & yes & 1.0000 & 37 & technician & cellular & aug & success & 1 & 4 & 2 & 0.873 & 5076.2 \\
+37466 & most confident FP & no & yes & 1.0000 & 34 & housemaid & cellular & aug & success & 1 & 4 & 3 & 0.873 & 5076.2 \\
+37516 & most confident FP & no & yes & 1.0000 & 22 & student & cellular & aug & success & 1 & 3 & 2 & 0.873 & 5076.2 \\
+29183 & closest to threshold & no & yes & 0.5000 & 42 & admin. & cellular & apr & nonexistent & 0 & NaN & 3 & 1.405 & 5099.1 \\
+36325 & closest to threshold & no & yes & 0.5030 & 40 & admin. & cellular & jun & failure & 1 & NaN & 1 & 1.262 & 5076.2 \\
+39866 & closest to threshold & no & yes & 0.5040 & 33 & blue-collar & telephone & jun & failure & 2 & NaN & 1 & 0.727 & 4991.6 \\
+37085 & closest to threshold & no & yes & 0.5060 & 50 & self-employed & cellular & jul & nonexistent & 0 & NaN & 2 & 0.914 & 5076.2 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

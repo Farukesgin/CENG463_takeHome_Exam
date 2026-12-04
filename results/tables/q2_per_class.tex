@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Per-class precision, recall and F1 on the validation partition.}
+\label{tab:q2_per_class}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Class & Precision & Recall & F1 & Support \\
+\midrule
+Dummy & no & 0.8873 & 1.0000 & 0.9403 & 7307 \\
+Dummy & yes & 0.0000 & 0.0000 & 0.0000 & 928 \\
+Logistic Regression & no & 0.9512 & 0.8532 & 0.8995 & 7307 \\
+Logistic Regression & yes & 0.3617 & 0.6552 & 0.4661 & 928 \\
+Gaussian NB & no & 0.9290 & 0.9164 & 0.9226 & 7307 \\
+Gaussian NB & yes & 0.4051 & 0.4483 & 0.4256 & 928 \\
+kNN & no & 0.9128 & 0.9813 & 0.9458 & 7307 \\
+kNN & yes & 0.6395 & 0.2619 & 0.3716 & 928 \\
+\bottomrule
+\end{tabular}
+\end{table}

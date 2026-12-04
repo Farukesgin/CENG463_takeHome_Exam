@@ -1,0 +1,10 @@
+Column,Description,dtype,Missing,Unique
+MedInc,Median income in block group (unit not stated in the source description),float64,0,12928
+HouseAge,Median house age in block group (years),float64,0,52
+AveRooms,Average number of rooms per household,float64,0,19392
+AveBedrms,Average number of bedrooms per household,float64,0,14233
+Population,Block group population,float64,0,3888
+AveOccup,Average number of household members,float64,0,18841
+Latitude,Block group latitude (degrees),float64,0,862
+Longitude,Block group longitude (degrees),float64,0,844
+MedHouseVal,"Target: median house value (USD 100,000)",float64,0,3842

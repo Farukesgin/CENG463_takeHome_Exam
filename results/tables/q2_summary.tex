@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Q2 tuning summary: best configuration per model by mean 5-fold stratified CV Macro-F1 on the training partition (mean +/- std over folds). Train Macro-F1 is the mean score on the training folds.}
+\label{tab:q2_summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrllllll}
+\toprule
+Model & Status & Best parameters & Configs & CV Macro-F1 & Train Macro-F1 & CV Accuracy & CV Bal. Acc. & CV ROC-AUC & CV PR-AUC \\
+\midrule
+Dummy & finalized & strategy=most\_frequent & 1 & 0.4702 +/- 0.0000 & 0.4702 & 0.8874 & 0.5000 & 0.5000 & 0.1126 \\
+Logistic Regression & finalized & C=1, class\_weight=balanced & 12 & 0.6678 +/- 0.0089 & 0.6714 & 0.8226 & 0.7347 & 0.7857 & 0.4458 \\
+Bernoulli NB & not selected (R1) & alpha=5, n\_bins=20 & 24 & 0.6614 +/- 0.0090 & 0.6615 & 0.8186 & 0.7271 & 0.7760 & 0.4045 \\
+Gaussian NB & finalized & var\_smoothing=0.001 & 4 & 0.6722 +/- 0.0066 & 0.6722 & 0.8632 & 0.6800 & 0.7640 & 0.3526 \\
+kNN & finalized & n\_neighbors=11, p=2, weights=uniform & 24 & 0.6520 +/- 0.0063 & 0.6830 & 0.8964 & 0.6182 & 0.7448 & 0.3755 \\
+Dummy (stratified, reference) & reference & strategy=stratified & 1 & 0.4963 +/- 0.0044 & 0.5032 & 0.8012 & 0.4963 & 0.4963 & 0.1120 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Class-imbalance interventions. CV Macro-F1: 5-fold stratified CV on the training partition (mean +/- std). Other columns: validation partition, threshold 0.5. I1 and I3 change the loss weighting or class prior; I2 oversamples inside the pipeline.}
+\label{tab:q2_imbalance}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllrrrrrrr}
+\toprule
+Intervention & Variant & Fixed & CV Macro-F1 & Val Accuracy & Val Macro-F1 & Recall (yes) & Precision (yes) & Recall (no) & FN & FP \\
+\midrule
+I1 & LR, class\_weight=None & C=1 & 0.6468 +/- 0.0106 & 0.9014 & 0.6422 & 0.2231 & 0.6946 & 0.9875 & 721 & 91 \\
+I1 & LR, class\_weight='balanced' & C=1 & 0.6678 +/- 0.0089 & 0.8308 & 0.6828 & 0.6552 & 0.3617 & 0.8532 & 320 & 1073 \\
+I2 & kNN, no resampling & best kNN parameters & 0.6520 +/- 0.0063 & 0.9002 & 0.6587 & 0.2619 & 0.6395 & 0.9813 & 685 & 137 \\
+I2 & kNN, RandomOverSampler in pipeline (training folds only) & best kNN parameters & 0.5643 +/- 0.0053 & 0.6971 & 0.5706 & 0.6843 & 0.2239 & 0.6988 & 293 & 2201 \\
+I3 & Bernoulli NB, fit\_prior=True & best BNB parameters & 0.6614 +/- 0.0090 & 0.8227 & 0.6725 & 0.6455 & 0.3462 & 0.8452 & 329 & 1131 \\
+I3 & Bernoulli NB, fit\_prior=False (uniform class prior) & best BNB parameters & 0.6303 +/- 0.0050 & 0.7770 & 0.6370 & 0.6918 & 0.2929 & 0.7879 & 286 & 1550 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

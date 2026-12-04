@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Naive Bayes representation comparison (best configuration of each variant, 5-fold CV on the training partition). The variant with the higher mean CV Macro-F1 is the finalized NB candidate.}
+\label{tab:q2_nb_representation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllll}
+\toprule
+Variant & Representation & Best parameters & CV Macro-F1 & CV ROC-AUC & CV PR-AUC & Selected \\
+\midrule
+Bernoulli NB & quantile-binned numeric + one-hot categorical & alpha=5, n\_bins=20 & 0.6614 +/- 0.0090 & 0.7760 & 0.4045 & no \\
+Gaussian NB & standardized numeric + one-hot categorical & var\_smoothing=0.001 & 0.6722 +/- 0.0066 & 0.7640 & 0.3526 & yes \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

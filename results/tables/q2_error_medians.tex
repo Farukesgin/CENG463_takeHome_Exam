@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\caption{Median numeric feature values on the validation partition for correctly and incorrectly classified examples of the Gaussian NB model, and by outcome. pdays medians use recorded values only.}
+\label{tab:q2_error_medians}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Feature (median) & Correct & Misclassified & TN & FP & FN & TP \\
+\midrule
+age & 39.000 & 36.000 & 39.000 & 36.000 & 36.000 & 37.000 \\
+campaign & 2.000 & 2.000 & 2.000 & 2.000 & 2.000 & 1.000 \\
+pdays & 6.000 & 6.000 & NaN & 6.000 & NaN & 6.000 \\
+previous & 0.000 & 0.000 & 0.000 & 1.000 & 0.000 & 1.000 \\
+emp.var.rate & 1.100 & -1.800 & 1.100 & -1.800 & -1.700 & -1.800 \\
+cons.price.idx & 93.918 & 93.075 & 93.918 & 92.963 & 93.200 & 93.019 \\
+cons.conf.idx & -41.800 & -41.800 & -41.800 & -41.800 & -42.000 & -37.500 \\
+euribor3m & 4.858 & 1.299 & 4.859 & 1.244 & 1.405 & 0.861 \\
+nr.employed & 5195.800 & 5099.100 & 5195.800 & 5076.200 & 5099.100 & 5017.500 \\
+pdays recorded (\%) & 2.573 & 9.350 & 0.000 & 17.185 & 0.000 & 43.990 \\
+rows & 7112.000 & 1123.000 & 6696.000 & 611.000 & 512.000 & 416.000 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
