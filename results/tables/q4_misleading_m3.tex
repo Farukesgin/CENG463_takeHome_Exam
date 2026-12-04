@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\caption{M3 (overfitting): random forest permutation importance computed on the training partition vs on the validation partition (mean Macro-F1 drop, 10 repeats).}
+\label{tab:q4_misleading_m3}
+\begin{tabular}{lrrr}
+\toprule
+Feature & Train drop & Validation drop & Train - validation \\
+\midrule
+month & 0.0215 & 0.0176 & 0.0039 \\
+euribor3m & 0.0134 & 0.0149 & -0.0015 \\
+contact & 0.0104 & 0.0082 & 0.0022 \\
+age & 0.0102 & 0.0022 & 0.0080 \\
+day\_of\_week & 0.0084 & 0.0026 & 0.0058 \\
+campaign & 0.0083 & 0.0038 & 0.0046 \\
+cons.conf.idx & 0.0075 & 0.0065 & 0.0010 \\
+job & 0.0070 & 0.0017 & 0.0053 \\
+poutcome & 0.0062 & 0.0027 & 0.0035 \\
+nr.employed & 0.0060 & 0.0210 & -0.0150 \\
+education & 0.0059 & 0.0013 & 0.0047 \\
+cons.price.idx & 0.0042 & 0.0026 & 0.0016 \\
+pdays & 0.0039 & 0.0028 & 0.0010 \\
+default & 0.0035 & -0.0003 & 0.0038 \\
+loan & 0.0030 & 0.0009 & 0.0021 \\
+marital & 0.0030 & -0.0001 & 0.0030 \\
+housing & 0.0025 & 0.0010 & 0.0014 \\
+previous & 0.0003 & 0.0001 & 0.0001 \\
+emp.var.rate & -0.0070 & -0.0066 & -0.0003 \\
+\bottomrule
+\end{tabular}
+\end{table}

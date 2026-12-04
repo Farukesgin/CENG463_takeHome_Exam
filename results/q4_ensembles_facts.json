@@ -1,0 +1,159 @@
+{
+  "rf": {
+    "best_params": {
+      "clf__class_weight": "balanced_subsample",
+      "clf__max_depth": 10,
+      "clf__max_features": 0.3
+    },
+    "n_configs": 18,
+    "search_seconds": 162.0,
+    "cv_f1_macro_mean": 0.6994779563317725,
+    "cv_f1_macro_std": 0.012368600527833961,
+    "train_f1_macro_mean": 0.7379088816902426,
+    "cv_roc_auc_mean": 0.7888610248826744,
+    "cv_average_precision_mean": 0.44499992509399966
+  },
+  "rf_n_estimators": [
+    {
+      "Trees": 1,
+      "OOB Macro-F1": 0.5927,
+      "OOB coverage (%)": 100.0,
+      "Validation Macro-F1": 0.6607
+    },
+    {
+      "Trees": 5,
+      "OOB Macro-F1": 0.6515,
+      "OOB coverage (%)": 100.0,
+      "Validation Macro-F1": 0.7046
+    },
+    {
+      "Trees": 10,
+      "OOB Macro-F1": 0.6754,
+      "OOB coverage (%)": 100.0,
+      "Validation Macro-F1": 0.7127
+    },
+    {
+      "Trees": 25,
+      "OOB Macro-F1": 0.6908,
+      "OOB coverage (%)": 100.0,
+      "Validation Macro-F1": 0.7177
+    },
+    {
+      "Trees": 50,
+      "OOB Macro-F1": 0.6972,
+      "OOB coverage (%)": 100.0,
+      "Validation Macro-F1": 0.7147
+    },
+    {
+      "Trees": 100,
+      "OOB Macro-F1": 0.6971,
+      "OOB coverage (%)": 100.0,
+      "Validation Macro-F1": 0.7171
+    },
+    {
+      "Trees": 200,
+      "OOB Macro-F1": 0.6982,
+      "OOB coverage (%)": 100.0,
+      "Validation Macro-F1": 0.7162
+    },
+    {
+      "Trees": 400,
+      "OOB Macro-F1": 0.6991,
+      "OOB coverage (%)": 100.0,
+      "Validation Macro-F1": 0.7167
+    },
+    {
+      "Trees": 800,
+      "OOB Macro-F1": 0.7001,
+      "OOB coverage (%)": 100.0,
+      "Validation Macro-F1": 0.7162
+    }
+  ],
+  "tree_corr": [
+    {
+      "max_features": "sqrt",
+      "Mean pairwise correlation of tree P(yes)": 0.5937,
+      "Mean single-tree Macro-F1": 0.6679,
+      "Forest Macro-F1": 0.7181,
+      "Forest - single tree": 0.0502
+    },
+    {
+      "max_features": "0.3",
+      "Mean pairwise correlation of tree P(yes)": 0.5658,
+      "Mean single-tree Macro-F1": 0.6663,
+      "Forest Macro-F1": 0.7171,
+      "Forest - single tree": 0.0509
+    },
+    {
+      "max_features": "0.6",
+      "Mean pairwise correlation of tree P(yes)": 0.5548,
+      "Mean single-tree Macro-F1": 0.6633,
+      "Forest Macro-F1": 0.718,
+      "Forest - single tree": 0.0548
+    },
+    {
+      "max_features": "1.0 (= bagging)",
+      "Mean pairwise correlation of tree P(yes)": 0.5622,
+      "Mean single-tree Macro-F1": 0.6679,
+      "Forest Macro-F1": 0.7145,
+      "Forest - single tree": 0.0466
+    }
+  ],
+  "boosting": {
+    "AdaBoost": {
+      "best_config": {
+        "base_max_depth": 1,
+        "learning_rate": 1.0
+      },
+      "best_n_estimators": 335,
+      "cv_f1_macro_mean": 0.6317368130961556,
+      "cv_f1_macro_std": 0.007829771480059464,
+      "train_f1_macro_mean": 0.6315763341417171
+    },
+    "Gradient Boosting": {
+      "best_config": {
+        "learning_rate": 0.1,
+        "max_depth": 4
+      },
+      "best_n_estimators": 500,
+      "cv_f1_macro_mean": 0.6619197874521023,
+      "cv_f1_macro_std": 0.007776845371103901,
+      "train_f1_macro_mean": 0.7856051573360463
+    }
+  },
+  "boosting_search_seconds": 553.2,
+  "staged_cv_check": [
+    {
+      "Model": "AdaBoost",
+      "Configuration": "base_max_depth=1, learning_rate=1.0",
+      "n_estimators": 335,
+      "Staged CV Macro-F1": 0.631737,
+      "Ordinary CV Macro-F1": 0.631737,
+      "Absolute difference": 0.0
+    },
+    {
+      "Model": "AdaBoost",
+      "Configuration": "base_max_depth=1, learning_rate=0.05",
+      "n_estimators": 100,
+      "Staged CV Macro-F1": 0.6056,
+      "Ordinary CV Macro-F1": 0.6056,
+      "Absolute difference": 0.0
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Configuration": "learning_rate=0.1, max_depth=4",
+      "n_estimators": 500,
+      "Staged CV Macro-F1": 0.66192,
+      "Ordinary CV Macro-F1": 0.66192,
+      "Absolute difference": 0.0
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Configuration": "learning_rate=0.03, max_depth=2",
+      "n_estimators": 100,
+      "Staged CV Macro-F1": 0.619087,
+      "Ordinary CV Macro-F1": 0.619087,
+      "Absolute difference": 0.0
+    }
+  ]
+}

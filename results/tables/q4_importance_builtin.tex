@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\caption{Built-in (impurity-based) feature importance, one-hot columns summed back to the original feature; each column sums to 1.}
+\label{tab:q4_importance_builtin}
+\begin{tabular}{lrrrr}
+\toprule
+Feature & Decision Tree & Random Forest & AdaBoost & Gradient Boosting \\
+\midrule
+age & 0.0000 & 0.0520 & 0.0051 & 0.0760 \\
+campaign & 0.0000 & 0.0310 & 0.2388 & 0.0286 \\
+pdays & 0.0379 & 0.0488 & 0.0875 & 0.0745 \\
+previous & 0.0000 & 0.0111 & 0.0000 & 0.0134 \\
+emp.var.rate & 0.0000 & 0.0988 & 0.0175 & 0.0054 \\
+cons.price.idx & 0.0425 & 0.0352 & 0.0125 & 0.0211 \\
+cons.conf.idx & 0.1432 & 0.0522 & 0.0206 & 0.0468 \\
+euribor3m & 0.0000 & 0.1951 & 0.0763 & 0.1146 \\
+nr.employed & 0.7322 & 0.2190 & 0.3482 & 0.3789 \\
+job & 0.0000 & 0.0422 & 0.0043 & 0.0496 \\
+marital & 0.0000 & 0.0155 & 0.0000 & 0.0117 \\
+education & 0.0000 & 0.0304 & 0.0000 & 0.0290 \\
+default & 0.0148 & 0.0148 & 0.0000 & 0.0052 \\
+housing & 0.0000 & 0.0122 & 0.0000 & 0.0079 \\
+loan & 0.0000 & 0.0110 & 0.0000 & 0.0122 \\
+contact & 0.0000 & 0.0236 & 0.0126 & 0.0180 \\
+month & 0.0199 & 0.0409 & 0.0865 & 0.0399 \\
+day\_of\_week & 0.0000 & 0.0276 & 0.0148 & 0.0266 \\
+poutcome & 0.0093 & 0.0386 & 0.0752 & 0.0407 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,22 @@
+|--- nr.employed <= 5087.65
+|   |--- pdays_not_recorded <= 0.50
+|   |   |--- campaign <= 7.50
+|   |   |   |--- class: 1
+|   |   |--- campaign >  7.50
+|   |   |   |--- class: 0
+|   |--- pdays_not_recorded >  0.50
+|   |   |--- contact=cellular <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- contact=cellular >  0.50
+|   |   |   |--- class: 1
+|--- nr.employed >  5087.65
+|   |--- cons.conf.idx <= -46.65
+|   |   |--- default=unknown <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- default=unknown >  0.50
+|   |   |   |--- class: 0
+|   |--- cons.conf.idx >  -46.65
+|   |   |--- cons.price.idx <= 93.96
+|   |   |   |--- class: 0
+|   |   |--- cons.price.idx >  93.96
+|   |   |   |--- class: 0

@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{M1 (correlated features): Macro-F1 drop on the validation partition when each socio-economic variable is permuted alone versus when the three are permuted jointly with the same row permutation (10 repeats, seed 42).}
+\label{tab:q4_misleading_m1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Drop: emp.var.rate alone & Drop: euribor3m alone & Drop: nr.employed alone & Sum of individual drops & Drop: group permuted jointly & Joint std \\
+\midrule
+Random Forest & -0.0066 & 0.0149 & 0.0210 & 0.0293 & 0.1798 & 0.0066 \\
+Gradient Boosting & -0.0025 & 0.0034 & 0.0766 & 0.0774 & 0.0925 & 0.0041 \\
+Gaussian NB (Q2 reference, R3) & -0.0007 & -0.0020 & 0.0007 & -0.0021 & 0.0027 & 0.0015 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

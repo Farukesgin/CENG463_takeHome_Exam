@@ -1,0 +1,5 @@
+Model,Configuration,n_estimators,Staged CV Macro-F1,Ordinary CV Macro-F1,Absolute difference
+AdaBoost,"base_max_depth=1, learning_rate=1.0",335,0.6317368130961556,0.6317368130961556,0.0
+AdaBoost,"base_max_depth=1, learning_rate=0.05",100,0.6055999791539662,0.6055999791539662,0.0
+Gradient Boosting,"learning_rate=0.1, max_depth=4",500,0.6619197874521023,0.6619197874521023,0.0
+Gradient Boosting,"learning_rate=0.03, max_depth=2",100,0.6190874993713075,0.6190874993713075,0.0

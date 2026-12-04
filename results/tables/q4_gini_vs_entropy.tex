@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Decision tree: best configuration per split criterion (5-fold stratified CV on the training partition). In scikit-learn, criterion='log_loss' is identical to 'entropy' (verified: identical trees).}
+\label{tab:q4_gini_vs_entropy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Criterion & Best configuration & CV Macro-F1 & Train Macro-F1 & Mean CV Macro-F1 over all configs \\
+\midrule
+gini & max\_depth=5, min\_samples\_leaf=1, ccp\_alpha=0.001, class\_weight=balanced & 0.6863 +/- 0.0115 & 0.6876 & 0.6486 \\
+entropy & max\_depth=12, min\_samples\_leaf=50, ccp\_alpha=0.001, class\_weight=balanced & 0.6835 +/- 0.0201 & 0.6894 & 0.6471 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

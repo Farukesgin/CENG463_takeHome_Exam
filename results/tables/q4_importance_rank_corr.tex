@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Agreement between built-in and validation permutation importance (Spearman rank correlation over the 19 original features).}
+\label{tab:q4_importance_rank_corr}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrll}
+\toprule
+Model & Spearman rho (19 features) & p-value & Top 5 built-in & Top 5 permutation \\
+\midrule
+Random Forest & 0.530 & 0.020 & nr.employed, euribor3m, emp.var.rate, cons.conf.idx, age & nr.employed, month, euribor3m, contact, cons.conf.idx \\
+Gradient Boosting & 0.456 & 0.050 & nr.employed, euribor3m, age, pdays, job & nr.employed, pdays, month, contact, campaign \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

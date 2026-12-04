@@ -1,0 +1,3 @@
+Model,Spearman rho (19 features),p-value,Top 5 built-in,Top 5 permutation
+Random Forest,0.5298245614035089,0.019639165662060643,"nr.employed, euribor3m, emp.var.rate, cons.conf.idx, age","nr.employed, month, euribor3m, contact, cons.conf.idx"
+Gradient Boosting,0.45614035087719296,0.0496553958795698,"nr.employed, euribor3m, age, pdays, job","nr.employed, pdays, month, contact, campaign"

@@ -77,3 +77,35 @@ Q3_FIXED = {
     "Decision Tree": "no scaling, random_state=42",
     "Random Forest": "n_estimators=300, no scaling, random_state=42",
 }
+
+Q4_GRIDS = {
+    "Decision Tree": {
+        "clf__criterion": ["gini", "entropy"],
+        "clf__max_depth": [3, 5, 8, 12, 20, None],
+        "clf__min_samples_leaf": [1, 5, 20, 50, 100],
+        "clf__ccp_alpha": [0.0, 1e-4, 5e-4, 1e-3, 5e-3],
+        "clf__class_weight": [None, "balanced"],
+    },
+    "Random Forest": {
+        "clf__max_depth": [None, 10, 20],
+        "clf__max_features": ["sqrt", 0.3, 0.6],
+        "clf__class_weight": [None, "balanced_subsample"],
+    },
+    # Boosting: staged CV, every stage up to MAX_ESTIMATORS is evaluated
+    "AdaBoost": {
+        "base_max_depth": [1, 2],
+        "learning_rate": [0.05, 0.1, 0.5, 1.0],
+    },
+    "Gradient Boosting": {
+        "learning_rate": [0.03, 0.1, 0.3],
+        "max_depth": [2, 3, 4],
+    },
+}
+Q4_FIXED = {
+    "Decision Tree": "tree preprocessor, random_state=42",
+    "Random Forest": "n_estimators=300, random_state=42",
+    "AdaBoost": "base estimator DecisionTreeClassifier, up to 500 estimators (staged CV), SAMME",
+    "Gradient Boosting": "up to 500 estimators (staged CV), random_state=42",
+}
+RF_N_ESTIMATORS = 300
+BOOSTING_MAX_ESTIMATORS = 500

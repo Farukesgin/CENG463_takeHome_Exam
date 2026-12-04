@@ -1,0 +1,42 @@
+F4.3 random forest
+  RF best CV Macro-F1 0.6995 +/- 0.0124  class_weight=balanced_subsample, max_depth=10, max_features=0.3  (162 s)
+F4.4 boosting (staged CV)
+  staged CV: 85 fits in 553 s
+  AdaBoost: best CV Macro-F1 0.6317 at n=335, base_max_depth=1, learning_rate=1.0
+  Gradient Boosting: best CV Macro-F1 0.6619 at n=500, learning_rate=0.1, max_depth=4
+[
+  {
+    "Model": "AdaBoost",
+    "Configuration": "base_max_depth=1, learning_rate=1.0",
+    "n_estimators": 335,
+    "Staged CV Macro-F1": 0.631737,
+    "Ordinary CV Macro-F1": 0.631737,
+    "Absolute difference": 0.0
+  },
+  {
+    "Model": "AdaBoost",
+    "Configuration": "base_max_depth=1, learning_rate=0.05",
+    "n_estimators": 100,
+    "Staged CV Macro-F1": 0.6056,
+    "Ordinary CV Macro-F1": 0.6056,
+    "Absolute difference": 0.0
+  },
+  {
+    "Model": "Gradient Boosting",
+    "Configuration": "learning_rate=0.1, max_depth=4",
+    "n_estimators": 500,
+    "Staged CV Macro-F1": 0.66192,
+    "Ordinary CV Macro-F1": 0.66192,
+    "Absolute difference": 0.0
+  },
+  {
+    "Model": "Gradient Boosting",
+    "Configuration": "learning_rate=0.03, max_depth=2",
+    "n_estimators": 100,
+    "Staged CV Macro-F1": 0.619087,
+    "Ordinary CV Macro-F1": 0.619087,
+    "Absolute difference": 0.0
+  }
+]
+[q4_ensembles] total runtime: 781.2 s
+exit 0

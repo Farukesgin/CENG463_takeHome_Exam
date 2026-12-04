@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Interpretability vs performance: size and validation Macro-F1 of the depth-3 tree and the tuned tree.}
+\label{tab:q4_small_vs_tuned}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Tree & Leaves & Depth & Validation Macro-F1 \\
+\midrule
+Small tree (max\_depth=3) & 8 & 3 & 0.6952 \\
+Tuned tree (ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=5, min\_samples\_leaf=1) & 9 & 5 & 0.7051 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

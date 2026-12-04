@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Validation comparison of the tuned tree models and the Q2 reference model (threshold 0.5). Fit time: full training partition, n_jobs=1, median of 3 runs. Inference: predict_proba on the validation partition, median of 5 runs, scaled to 1000 rows.}
+\label{tab:q4_comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & Macro-F1 & Accuracy & Recall (yes) & ROC-AUC & PR-AUC & Fit time (s) & Inference (ms / 1000 rows) \\
+\midrule
+Decision Tree & 0.7051 & 0.8559 & 0.6250 & 0.7943 & 0.3991 & 0.1475 & 2.1170 \\
+Random Forest & 0.7171 & 0.8689 & 0.6056 & 0.8217 & 0.4891 & 6.4435 & 12.3330 \\
+AdaBoost & 0.6250 & 0.9003 & 0.1929 & 0.8076 & 0.4735 & 7.4740 & 35.2139 \\
+Gradient Boosting & 0.6603 & 0.8993 & 0.2683 & 0.8167 & 0.4761 & 26.6791 & 5.0561 \\
+Gaussian NB (Q2 reference, R3) & 0.6741 & 0.8636 & 0.4483 & 0.7783 & 0.3647 & 0.0918 & 2.4070 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

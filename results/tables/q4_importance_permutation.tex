@@ -1,0 +1,32 @@
+\begin{table}[htbp]
+\centering
+\caption{Permutation importance on the validation partition: mean (and std over 10 repeats) decrease in Macro-F1 when a raw column is permuted, seed 42.}
+\label{tab:q4_importance_permutation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Feature & Random Forest: mean drop & Random Forest: std & Gradient Boosting: mean drop & Gradient Boosting: std & Gaussian NB (Q2 reference, R3): mean drop & Gaussian NB (Q2 reference, R3): std \\
+\midrule
+age & 0.0022 & 0.0017 & -0.0029 & 0.0028 & 0.0006 & 0.0005 \\
+campaign & 0.0038 & 0.0017 & 0.0068 & 0.0033 & -0.0000 & 0.0012 \\
+pdays & 0.0028 & 0.0008 & 0.0240 & 0.0019 & 0.0226 & 0.0018 \\
+previous & 0.0001 & 0.0008 & -0.0001 & 0.0008 & 0.0000 & 0.0018 \\
+emp.var.rate & -0.0066 & 0.0016 & -0.0025 & 0.0015 & -0.0007 & 0.0007 \\
+cons.price.idx & 0.0026 & 0.0006 & 0.0049 & 0.0013 & -0.0015 & 0.0007 \\
+cons.conf.idx & 0.0065 & 0.0013 & 0.0067 & 0.0035 & 0.0003 & 0.0004 \\
+euribor3m & 0.0149 & 0.0038 & 0.0034 & 0.0038 & -0.0020 & 0.0010 \\
+nr.employed & 0.0210 & 0.0015 & 0.0766 & 0.0034 & 0.0007 & 0.0016 \\
+job & 0.0017 & 0.0008 & 0.0004 & 0.0029 & 0.0178 & 0.0008 \\
+marital & -0.0001 & 0.0010 & 0.0025 & 0.0020 & -0.0018 & 0.0007 \\
+education & 0.0013 & 0.0013 & 0.0031 & 0.0023 & 0.0006 & 0.0012 \\
+default & -0.0003 & 0.0016 & -0.0013 & 0.0022 & 0.0020 & 0.0013 \\
+housing & 0.0010 & 0.0007 & -0.0005 & 0.0017 & -0.0004 & 0.0004 \\
+loan & 0.0009 & 0.0008 & 0.0014 & 0.0013 & -0.0003 & 0.0004 \\
+contact & 0.0082 & 0.0028 & 0.0148 & 0.0048 & -0.0030 & 0.0008 \\
+month & 0.0176 & 0.0020 & 0.0186 & 0.0025 & 0.0474 & 0.0024 \\
+day\_of\_week & 0.0026 & 0.0019 & 0.0012 & 0.0026 & 0.0002 & 0.0004 \\
+poutcome & 0.0027 & 0.0015 & 0.0013 & 0.0021 & 0.0152 & 0.0022 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,4 @@
+Path,Rule,Predicted class,Train n,Train P(yes),Validation n,Validation P(yes),Example validation row
+(i) highest P(yes),nr.employed <= 5087.65 AND pdays recorded AND campaign <= 7.50,yes,757,0.6948,227,0.7401,"row 36226: nr.employed=5076.2, pdays=4, campaign=1; y=yes"
+(ii) largest leaf,nr.employed > 5087.65 AND cons.conf.idx > -46.65 AND cons.price.idx <= 93.96,no,12809,0.0688,4205,0.0649,"row 12150: nr.employed=5228.1, cons.conf.idx=-42.7, cons.price.idx=93.918; y=no"
+(iii) most mixed leaf,nr.employed <= 5087.65 AND pdays not recorded AND contact = cellular,yes,1879,0.3763,603,0.4279,"row 36217: nr.employed=5076.2, pdays=not recorded, contact=cellular; y=no"

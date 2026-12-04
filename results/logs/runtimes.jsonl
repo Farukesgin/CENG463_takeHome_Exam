@@ -19,3 +19,5 @@
 {"script": "q3_regression", "seconds": 322.558, "finished_utc": "2026-12-04T22:00:11+00:00"}
 {"script": "q3_regression", "seconds": 364.192, "finished_utc": "2026-12-04T22:07:27+00:00"}
 {"script": "protocol_diagram", "seconds": 0.621, "finished_utc": "2026-12-04T22:13:33+00:00"}
+{"script": "q4_trees", "seconds": 203.871, "finished_utc": "2026-12-04T22:23:17+00:00"}
+{"script": "q4_ensembles", "seconds": 781.169, "finished_utc": "2026-12-04T22:38:07+00:00"}

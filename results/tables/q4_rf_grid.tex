@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\caption{Random forest grid (300 trees): 5-fold stratified CV and training-fold Macro-F1 on the training partition.}
+\label{tab:q4_rf_grid}
+\begin{tabular}{llllll}
+\toprule
+max\_depth & max\_features & class\_weight & CV Macro-F1 & Train Macro-F1 & Train - CV \\
+\midrule
+None & sqrt & None & 0.6516 +/- 0.0108 & 0.9925 & 0.3409 \\
+None & 0.3 & None & 0.6605 +/- 0.0092 & 0.9925 & 0.3320 \\
+None & 0.6 & None & 0.6611 +/- 0.0079 & 0.9925 & 0.3314 \\
+10 & sqrt & None & 0.6395 +/- 0.0113 & 0.7094 & 0.0699 \\
+10 & 0.3 & None & 0.6568 +/- 0.0080 & 0.7398 & 0.0829 \\
+10 & 0.6 & None & 0.6552 +/- 0.0058 & 0.7570 & 0.1017 \\
+20 & sqrt & None & 0.6537 +/- 0.0078 & 0.8772 & 0.2234 \\
+20 & 0.3 & None & 0.6596 +/- 0.0086 & 0.9184 & 0.2588 \\
+20 & 0.6 & None & 0.6624 +/- 0.0068 & 0.9282 & 0.2658 \\
+None & sqrt & balanced\_subsample & 0.6468 +/- 0.0117 & 0.9920 & 0.3452 \\
+None & 0.3 & balanced\_subsample & 0.6504 +/- 0.0121 & 0.9920 & 0.3416 \\
+None & 0.6 & balanced\_subsample & 0.6469 +/- 0.0089 & 0.9919 & 0.3450 \\
+10 & sqrt & balanced\_subsample & 0.6970 +/- 0.0131 & 0.7185 & 0.0215 \\
+10 & 0.3 & balanced\_subsample & 0.6995 +/- 0.0124 & 0.7379 & 0.0384 \\
+10 & 0.6 & balanced\_subsample & 0.6987 +/- 0.0103 & 0.7478 & 0.0491 \\
+20 & sqrt & balanced\_subsample & 0.6746 +/- 0.0093 & 0.9598 & 0.2852 \\
+20 & 0.3 & balanced\_subsample & 0.6709 +/- 0.0082 & 0.9765 & 0.3056 \\
+20 & 0.6 & balanced\_subsample & 0.6693 +/- 0.0077 & 0.9774 & 0.3081 \\
+\bottomrule
+\end{tabular}
+\end{table}

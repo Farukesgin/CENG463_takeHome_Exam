@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Sanity check: staged CV against ordinary cross-validation with a fixed number of estimators (same folds).}
+\label{tab:q4_staged_cv_check}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Model & Configuration & n\_estimators & Staged CV Macro-F1 & Ordinary CV Macro-F1 & Absolute difference \\
+\midrule
+AdaBoost & base\_max\_depth=1, learning\_rate=1.0 & 335 & 0.631737 & 0.631737 & 0.000000 \\
+AdaBoost & base\_max\_depth=1, learning\_rate=0.05 & 100 & 0.605600 & 0.605600 & 0.000000 \\
+Gradient Boosting & learning\_rate=0.1, max\_depth=4 & 500 & 0.661920 & 0.661920 & 0.000000 \\
+Gradient Boosting & learning\_rate=0.03, max\_depth=2 & 100 & 0.619087 & 0.619087 & 0.000000 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

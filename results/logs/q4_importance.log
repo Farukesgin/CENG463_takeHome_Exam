@@ -1,0 +1,29 @@
+F4.5 comparison and timing
+  Decision Tree                            Macro-F1 0.7051  fit 0.15 s
+  Random Forest                            Macro-F1 0.7171  fit 6.44 s
+  AdaBoost                                 Macro-F1 0.6250  fit 7.47 s
+  Gradient Boosting                        Macro-F1 0.6603  fit 26.68 s
+  Gaussian NB (Q2 reference, R3)           Macro-F1 0.6741  fit 0.09 s
+F4.6 importance
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/faruk/Desktop/463 hw/src/q4_importance.py", line 259, in <module>
+    facts |= run_importance(fitted)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/faruk/Desktop/463 hw/src/q4_importance.py", line 224, in run_importance
+    + b.drop(["noise_continuous", "noise_category"]).nlargest(3).index.tolist()])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/faruk/Desktop/463 hw/.venv/lib/python3.12/site-packages/pandas/core/series.py", line 6316, in drop
+    return super().drop(
+           ^^^^^^^^^^^^^
+  File "/home/faruk/Desktop/463 hw/.venv/lib/python3.12/site-packages/pandas/core/generic.py", line 4721, in drop
+    obj = obj._drop_axis(labels, axis, level=level, errors=errors)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/faruk/Desktop/463 hw/.venv/lib/python3.12/site-packages/pandas/core/generic.py", line 4760, in _drop_axis
+    new_axis = axis.drop(labels, errors=errors)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/faruk/Desktop/463 hw/.venv/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 7626, in drop
+    raise KeyError(f"{labels[mask].tolist()} not found in axis")
+KeyError: "['noise_category'] not found in axis"
+exit 1

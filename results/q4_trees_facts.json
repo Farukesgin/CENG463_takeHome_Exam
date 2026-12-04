@@ -1,0 +1,65 @@
+{
+  "dt": {
+    "best_params": {
+      "clf__ccp_alpha": 0.001,
+      "clf__class_weight": "balanced",
+      "clf__criterion": "gini",
+      "clf__max_depth": 5,
+      "clf__min_samples_leaf": 1
+    },
+    "n_configs": 600,
+    "search_seconds": 201.2,
+    "cv_f1_macro_mean": 0.6863410038303607,
+    "cv_f1_macro_std": 0.01152698020659642,
+    "train_f1_macro_mean": 0.6875741184135193,
+    "cv_roc_auc_mean": 0.7743376672725887,
+    "cv_average_precision_mean": 0.3720641397399668,
+    "entropy_equals_log_loss": true
+  },
+  "paths": [
+    {
+      "Path": "(i) highest P(yes)",
+      "Rule": "nr.employed <= 5087.65 AND pdays recorded AND campaign <= 7.50",
+      "Predicted class": "yes",
+      "Train n": 757,
+      "Train P(yes)": 0.6948,
+      "Validation n": 227,
+      "Validation P(yes)": 0.7401,
+      "Example validation row": "row 36226: nr.employed=5076.2, pdays=4, campaign=1; y=yes"
+    },
+    {
+      "Path": "(ii) largest leaf",
+      "Rule": "nr.employed > 5087.65 AND cons.conf.idx > -46.65 AND cons.price.idx <= 93.96",
+      "Predicted class": "no",
+      "Train n": 12809,
+      "Train P(yes)": 0.0688,
+      "Validation n": 4205,
+      "Validation P(yes)": 0.0649,
+      "Example validation row": "row 12150: nr.employed=5228.1, cons.conf.idx=-42.7, cons.price.idx=93.918; y=no"
+    },
+    {
+      "Path": "(iii) most mixed leaf",
+      "Rule": "nr.employed <= 5087.65 AND pdays not recorded AND contact = cellular",
+      "Predicted class": "yes",
+      "Train n": 1879,
+      "Train P(yes)": 0.3763,
+      "Validation n": 603,
+      "Validation P(yes)": 0.4279,
+      "Example validation row": "row 36217: nr.employed=5076.2, pdays=not recorded, contact=cellular; y=no"
+    }
+  ],
+  "small_vs_tuned": [
+    {
+      "Tree": "Small tree (max_depth=3)",
+      "Leaves": 8,
+      "Depth": 3,
+      "Validation Macro-F1": 0.6952
+    },
+    {
+      "Tree": "Tuned tree (ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=5, min_samples_leaf=1)",
+      "Leaves": 9,
+      "Depth": 5,
+      "Validation Macro-F1": 0.7051
+    }
+  ]
+}
