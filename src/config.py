@@ -35,3 +35,31 @@ CALIFORNIA_TARGET = "MedHouseVal"
 
 DATASETS = ("clf", "reg")
 PARTS = ("train", "val", "test")
+
+# Bank Marketing model inputs after the K1 row-level cleaning (duration dropped)
+BANK_NUMERIC = [
+    "age",
+    "campaign",
+    "pdays",
+    "previous",
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "nr.employed",
+]
+BANK_CATEGORICAL = [
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "poutcome",
+]
+BANK_MACRO = ["emp.var.rate", "cons.price.idx", "cons.conf.idx", "euribor3m", "nr.employed"]
+PDAYS_SENTINEL = 999
+CLASS_NAMES = ["no", "yes"]

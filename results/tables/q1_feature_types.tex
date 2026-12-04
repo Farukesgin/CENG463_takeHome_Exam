@@ -1,0 +1,34 @@
+\begin{table}[htbp]
+\centering
+\caption{Bank Marketing columns: group, type, number of distinct values, example values and description (from the UCI documentation). Full dataset.}
+\label{tab:q1_feature_types}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrll}
+\toprule
+Feature & Group & Type & Unique & Example values & Description \\
+\midrule
+age & Client & numeric & 78 & 56, 57, 37, ... & Age in years \\
+job & Client & categorical & 12 & admin., blue-collar, entrepreneur, housemaid, ... & Type of job \\
+marital & Client & categorical & 4 & divorced, married, single, unknown & Marital status (divorced includes widowed) \\
+education & Client & categorical & 8 & basic.4y, basic.6y, basic.9y, high.school, ... & Education level \\
+default & Client & categorical & 3 & no, unknown, yes & Has credit in default? \\
+housing & Client & categorical & 3 & no, unknown, yes & Has a housing loan? \\
+loan & Client & categorical & 3 & no, unknown, yes & Has a personal loan? \\
+contact & Last contact & binary & 2 & cellular, telephone & Contact communication type \\
+month & Last contact & categorical & 10 & apr, aug, dec, jul, ... & Month of the last contact \\
+day\_of\_week & Last contact & categorical & 5 & fri, mon, thu, tue, ... & Weekday of the last contact \\
+duration & Last contact & numeric & 1544 & 261, 149, 226, ... & Duration of the last contact in seconds \\
+campaign & Campaign history & numeric & 42 & 1, 2, 3, ... & Contacts in this campaign, incl. the last one \\
+pdays & Campaign history & numeric & 27 & 999, 6, 4, ... & Days since contact in a previous campaign (999 = none) \\
+previous & Campaign history & numeric & 8 & 0, 1, 2, ... & Contacts before this campaign \\
+poutcome & Campaign history & categorical & 3 & failure, nonexistent, success & Outcome of the previous campaign \\
+emp.var.rate & Socio-economic & numeric & 10 & 1.1, 1.4, -0.1, ... & Employment variation rate (quarterly) \\
+cons.price.idx & Socio-economic & numeric & 26 & 93.994, 94.465, 93.918, ... & Consumer price index (monthly) \\
+cons.conf.idx & Socio-economic & numeric & 26 & -36.4, -41.8, -42.7, ... & Consumer confidence index (monthly) \\
+euribor3m & Socio-economic & numeric & 316 & 4.857, 4.856, 4.855, ... & Euribor 3-month rate (daily) \\
+nr.employed & Socio-economic & numeric & 11 & 5191, 5228.1, 5195.8, ... & Number of employees (quarterly) \\
+y & Target & binary & 2 & no, yes & Client subscribed a term deposit? \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

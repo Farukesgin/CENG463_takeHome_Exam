@@ -15,8 +15,12 @@ def save_table(
     label: str,
     index: bool = False,
     float_format: str = "%.4f",
+    resize: bool = False,
 ) -> None:
-    """Save a table as results/tables/<name>.csv and results/tables/<name>.tex."""
+    """Save a table as results/tables/<name>.csv and results/tables/<name>.tex.
+
+    resize=True scales the tabular to the text width (for wide tables).
+    """
     TABLES.mkdir(parents=True, exist_ok=True)
     df.to_csv(TABLES / f"{name}.csv", index=index)
     latex = df.to_latex(
@@ -28,4 +32,7 @@ def save_table(
         position="htbp",
     )
     latex = latex.replace("\\begin{table}[htbp]", "\\begin{table}[htbp]\n\\centering", 1)
+    if resize:
+        latex = latex.replace("\\begin{tabular}", "\\resizebox{\\textwidth}{!}{%\n\\begin{tabular}", 1)
+        latex = latex.replace("\\end{tabular}", "\\end{tabular}%\n}", 1)
     (TABLES / f"{name}.tex").write_text(latex, encoding="utf-8")

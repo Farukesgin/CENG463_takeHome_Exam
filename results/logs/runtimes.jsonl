@@ -1,3 +1,12 @@
 {"script": "data.download_all", "seconds": 3.55, "finished_utc": "2026-12-03T21:28:29+00:00"}
 {"script": "data.download_all", "seconds": 0.054, "finished_utc": "2026-12-03T21:28:30+00:00"}
 {"script": "env_info", "seconds": 0.067, "finished_utc": "2026-12-03T21:28:49+00:00"}
+{"script": "q1_audit_split.structural_audit", "seconds": 2.559, "finished_utc": "2026-12-04T20:35:51+00:00"}
+{"script": "q1_audit_split.structural_audit", "seconds": 2.51, "finished_utc": "2026-12-04T20:36:23+00:00"}
+{"script": "q1_audit_split", "seconds": 28.867, "finished_utc": "2026-12-04T20:48:19+00:00"}
+{"script": "q1_leakage_demo", "seconds": 34.972, "finished_utc": "2026-12-04T20:50:12+00:00"}
+{"script": "protocol_diagram", "seconds": 1.86, "finished_utc": "2026-12-04T20:51:07+00:00"}
+{"script": "protocol_diagram", "seconds": 1.866, "finished_utc": "2026-12-04T20:51:31+00:00"}
+{"script": "q1_audit_split", "seconds": 27.416, "finished_utc": "2026-12-04T20:52:09+00:00"}
+{"script": "q1_leakage_demo", "seconds": 32.818, "finished_utc": "2026-12-04T20:52:45+00:00"}
+{"script": "protocol_diagram", "seconds": 0.883, "finished_utc": "2026-12-04T20:52:47+00:00"}

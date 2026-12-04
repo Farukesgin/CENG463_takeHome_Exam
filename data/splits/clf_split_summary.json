@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "rows_after_cleaning": 41176,
+  "all": {
+    "rows": 41176,
+    "y_no": 36537,
+    "y_yes": 4639,
+    "positive_rate_pct": 11.2663
+  },
+  "train": {
+    "rows": 24705,
+    "y_no": 21922,
+    "y_yes": 2783,
+    "positive_rate_pct": 11.2649
+  },
+  "val": {
+    "rows": 8235,
+    "y_no": 7307,
+    "y_yes": 928,
+    "positive_rate_pct": 11.269
+  },
+  "test": {
+    "rows": 8236,
+    "y_no": 7308,
+    "y_yes": 928,
+    "positive_rate_pct": 11.2676
+  }
+}

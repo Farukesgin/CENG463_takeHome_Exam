@@ -1,0 +1,22 @@
+Feature,Type,NaN,unknown,unknown (%),Sentinel 999,Unique,Top value,Top share (%)
+age,numeric,0,0,0.0,0,78,31,4.73
+job,categorical,0,330,0.8,0,12,admin.,25.3
+marital,categorical,0,80,0.19,0,4,married,60.52
+education,categorical,0,1731,4.2,0,8,university.degree,29.54
+default,categorical,0,8597,20.87,0,3,no,79.12
+housing,categorical,0,990,2.4,0,3,yes,52.38
+loan,categorical,0,990,2.4,0,3,no,82.43
+contact,binary,0,0,0.0,0,2,cellular,63.47
+month,categorical,0,0,0.0,0,10,may,33.43
+day_of_week,categorical,0,0,0.0,0,5,thu,20.94
+duration,numeric,0,0,0.0,0,1544,85,0.41
+campaign,numeric,0,0,0.0,0,42,1,42.83
+pdays,numeric,0,0,0.0,39673,27,999,96.32
+previous,numeric,0,0,0.0,0,8,0,86.34
+poutcome,categorical,0,0,0.0,0,3,nonexistent,86.34
+emp.var.rate,numeric,0,0,0.0,0,10,1.4,39.41
+cons.price.idx,numeric,0,0,0.0,0,26,93.994,18.85
+cons.conf.idx,numeric,0,0,0.0,0,26,-36.4,18.85
+euribor3m,numeric,0,0,0.0,0,316,4.857,6.96
+nr.employed,numeric,0,0,0.0,0,11,5228.1,39.41
+y,binary,0,0,0.0,0,2,no,88.73

@@ -96,6 +96,98 @@ def load_raw(name: str) -> pd.DataFrame:
 
 
 # %%
+def clean_bank(raw: pd.DataFrame, keep_duration: bool = False) -> pd.DataFrame:
+    """Row-level cleaning approved at K1. No statistic is learned from the data.
+
+    1. Remove exact duplicate rows over all 21 original columns (keep the first).
+    2. Map the pdays sentinel 999 to NaN.
+    3. Drop `duration` (post-outcome). keep_duration=True is used ONLY by the
+       INVALID L3 leakage demonstration.
+    Row order (which follows the date of the call) is preserved.
+    """
+    df = raw.drop_duplicates(keep="first").reset_index(drop=True)
+    df["pdays"] = df["pdays"].where(df["pdays"] != config.PDAYS_SENTINEL)
+    if not keep_duration:
+        df = df.drop(columns=["duration"])
+    return df
+
+
+def load_clean(dataset: str, keep_duration: bool = False) -> pd.DataFrame:
+    """Cleaned full dataset, before partitioning."""
+    if dataset == "clf":
+        return clean_bank(load_raw("bank"), keep_duration=keep_duration)
+    raise NotImplementedError("Regression cleaning is added in Phase 3 (F3.2)")
+
+
+def target_vector(df: pd.DataFrame) -> np.ndarray:
+    """Binary target: 1 = 'yes' (subscribed), 0 = 'no'."""
+    return (df[config.BANK_TARGET] == "yes").astype(int).to_numpy()
+
+
+def make_splits(dataset: str = "clf") -> dict:
+    """Create (or verify) the fixed stratified 60/20/20 split and return its summary.
+
+    Only row positions of the cleaned dataset are stored. If split files already
+    exist, they must be identical to the deterministic split, otherwise an error
+    is raised. The summary (sizes and class counts per partition) is written once
+    to data/splits/<dataset>_split_summary.json.
+    """
+    import json
+
+    from sklearn.model_selection import train_test_split
+
+    if dataset != "clf":
+        raise NotImplementedError("Regression split is added in Phase 3 (F3.2)")
+    full = load_clean(dataset, keep_duration=True)
+    assert not full.duplicated().any(), "Exact duplicates must be removed before the split"
+    y = target_vector(full)
+    rows = np.arange(len(full))
+    first, rest = train_test_split(rows, test_size=0.4, stratify=y, random_state=config.SEED)
+    second, third = train_test_split(
+        rest, test_size=0.5, stratify=y[rest], random_state=config.SEED
+    )
+    parts = {"train": np.sort(first), "val": np.sort(second), "test": np.sort(third)}
+
+    union = np.concatenate(list(parts.values()))
+    assert len(union) == len(full) and len(np.unique(union)) == len(full), "Partitions overlap"
+    for a in config.PARTS:
+        for b in config.PARTS:
+            if a < b:
+                assert np.intersect1d(parts[a], parts[b]).size == 0, f"{a} and {b} overlap"
+
+    config.DATA_SPLITS.mkdir(parents=True, exist_ok=True)
+    for part, arr in parts.items():
+        path = config.DATA_SPLITS / f"{dataset}_{part}_idx.npy"
+        if path.exists():
+            assert np.array_equal(np.load(path), arr), f"{path.name} differs from the fixed split"
+        else:
+            np.save(path, arr)
+
+    summary = {"seed": config.SEED, "rows_after_cleaning": int(len(full))}
+    for part, arr in [("all", rows)] + list(parts.items()):
+        yes = int(y[arr].sum())
+        summary[part] = {
+            "rows": int(len(arr)),
+            "y_no": int(len(arr) - yes),
+            "y_yes": yes,
+            "positive_rate_pct": round(100 * yes / len(arr), 4),
+        }
+    (config.DATA_SPLITS / f"{dataset}_split_summary.json").write_text(
+        json.dumps(summary, indent=2), encoding="utf-8"
+    )
+    return summary
+
+
+def load_partition(dataset: str, part: str, keep_duration: bool = False):
+    """Return (X, y) for one partition. Row indices come only from load_split,
+    so the test partition stays locked until freeze."""
+    rows = load_split(dataset, part)
+    df = load_clean(dataset, keep_duration=keep_duration).iloc[rows]
+    y = pd.Series(target_vector(df), index=df.index, name=config.BANK_TARGET)
+    return df.drop(columns=[config.BANK_TARGET]), y
+
+
+# %%
 def load_split(dataset: str, part: str) -> np.ndarray:
     """Return the row indices of one partition.
 

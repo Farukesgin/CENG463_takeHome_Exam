@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\centering
+\caption{Dataset audit. Missing and unknown counts refer to the full raw data (41,188 rows); ranges and IQR outlier counts (1.5 x IQR rule) refer to the training partition. Flags are factual markers.}
+\label{tab:q1_audit_table}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrlll}
+\toprule
+Feature & Type & Missing / unknown (full data) & Unique & Range (train) & IQR outliers (train) & Flags \\
+\midrule
+age & numeric & 0 & 78 & 17 to 98 & 268 & - \\
+job & categorical & unknown: 330 (0.80\%) & 12 & 12 levels & - & - \\
+marital & categorical & unknown: 80 (0.19\%) & 4 & 4 levels & - & - \\
+education & categorical & unknown: 1731 (4.20\%) & 8 & 8 levels & - & - \\
+default & categorical & unknown: 8597 (20.87\%) & 3 & 3 levels & - & near-constant (3 yes) \\
+housing & categorical & unknown: 990 (2.40\%) & 3 & 3 levels & - & - \\
+loan & categorical & unknown: 990 (2.40\%) & 3 & 3 levels & - & - \\
+contact & binary & 0 & 2 & 2 levels & - & - \\
+month & categorical & 0 & 10 & 10 levels & - & - \\
+day\_of\_week & categorical & 0 & 5 & 5 levels & - & - \\
+duration & numeric & 0 & 1544 & 0 to 4199 & 1801 & post-outcome (dropped) \\
+campaign & numeric & 0 & 42 & 1 to 56 & 1407 & - \\
+pdays & numeric & 999: 39673 (96.32\%) & 27 & 0 to 27 & 53 & sentinel; 999 with previous > 0: 4110 \\
+previous & numeric & 0 & 8 & 0 to 6 & 3364 & - \\
+poutcome & categorical & 0 & 3 & 3 levels & - & - \\
+emp.var.rate & numeric & 0 & 10 & -3.4 to 1.4 & 0 & time proxy; |r| > 0.9 with euribor3m, nr.employed \\
+cons.price.idx & numeric & 0 & 26 & 92.201 to 94.767 & 0 & time proxy \\
+cons.conf.idx & numeric & 0 & 26 & -50.8 to -26.9 & 276 & time proxy \\
+euribor3m & numeric & 0 & 316 & 0.634 to 5.045 & 0 & time proxy; |r| > 0.9 with emp.var.rate, nr.employed \\
+nr.employed & numeric & 0 & 11 & 4963.6 to 5228.1 & 0 & time proxy; |r| > 0.9 with euribor3m, emp.var.rate \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,5 @@
+Partition,Rows,Share of rows (%),y = no,y = yes,Positive rate (%)
+Train,24705,60.0,21922,2783,11.26
+Validation,8235,20.0,7307,928,11.27
+Test,8236,20.0,7308,928,11.27
+All (after cleaning),41176,100.0,36537,4639,11.27

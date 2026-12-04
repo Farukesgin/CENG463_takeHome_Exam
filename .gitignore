@@ -34,3 +34,6 @@ CLAUDE.md
 docs/PROGRESS.md
 docs/writing_kits/
 results/facts/
+
+# Editor lock files
+.~lock.*#

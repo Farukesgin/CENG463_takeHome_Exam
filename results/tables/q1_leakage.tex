@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Leakage demonstration. Cross-validation: RepeatedStratifiedKFold (5 folds x 3 repeats, seed 42) on the training partition. Validation: each procedure fitted on the training partition and scored on the validation partition. Rows labelled INVALID are deliberately wrong and used only for this demonstration.}
+\label{tab:q1_leakage}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllllllll}
+\toprule
+Code & Label & Procedure & Model & CV Macro-F1 (mean +/- std) & CV Recall (yes) & CV ROC-AUC & Val Macro-F1 & Val Recall (yes) & Val ROC-AUC & Gap Macro-F1 (CV - Val) \\
+\midrule
+V1 & VALID & Preprocessing + LR, everything fitted inside each fold & LR & 0.6455 +/- 0.0095 & 0.2334 & 0.7856 & 0.6422 & 0.2231 & 0.8080 & +0.0033 \\
+L3 & INVALID - demonstration only & V1 plus the post-outcome feature duration & LR & 0.7361 +/- 0.0128 & 0.4288 & 0.9338 & 0.7367 & 0.4256 & 0.9399 & -0.0006 \\
+V2-DT & VALID & RandomOverSampler inside the pipeline (fold-train only) & DT (unpruned) & 0.6067 +/- 0.0077 & 0.3142 & 0.6101 & 0.6199 & 0.3459 & 0.6258 & -0.0132 \\
+L1-DT & INVALID - demonstration only & RandomOverSampler on the whole training set before CV & DT (unpruned) & 0.9435 +/- 0.0027 & 0.9991 & 0.9447 & 0.6199 & 0.3459 & 0.6258 & +0.3236 \\
+V2-kNN & VALID & RandomOverSampler inside the pipeline (fold-train only) & kNN (k=1) & 0.6163 +/- 0.0087 & 0.3178 & 0.6160 & 0.6242 & 0.3308 & 0.6236 & -0.0079 \\
+L1-kNN & INVALID - demonstration only & RandomOverSampler on the whole training set before CV & kNN (k=1) & 0.9397 +/- 0.0025 & 0.9801 & 0.9398 & 0.6252 & 0.3341 & 0.6250 & +0.3144 \\
+V3 & VALID & Scaling + SelectKBest(k=10) inside the pipeline & LR & 0.6247 +/- 0.0071 & 0.1952 & 0.7779 & 0.6193 & 0.1832 & 0.7989 & +0.0054 \\
+L2 & INVALID - demonstration only & Scaling + SelectKBest(k=10) fitted on the whole training set before CV & LR & 0.6247 +/- 0.0071 & 0.1952 & 0.7779 & 0.6193 & 0.1832 & 0.7989 & +0.0054 \\
+V3b & VALID & 300 training rows, 200 pure-noise features; SelectKBest(k=10) inside the pipeline & LR (balanced) & 0.4328 +/- 0.0465 & 0.2190 & 0.4449 & 0.4632 & 0.3287 & 0.4948 & -0.0304 \\
+L2b & INVALID - demonstration only & 300 training rows, 200 pure-noise features; SelectKBest(k=10) fitted on all 300 rows before CV & LR (balanced) & 0.5828 +/- 0.0699 & 0.6667 & 0.7708 & 0.4632 & 0.3287 & 0.4948 & +0.1196 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

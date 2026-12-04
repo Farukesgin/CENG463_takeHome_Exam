@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Transformations contained in the preprocessing pipeline of each model family (read from the pipeline objects). All are fitted on training data only.}
+\label{tab:q1_transform_matrix}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllllll}
+\toprule
+Model family & Preprocessor & Median imputation (numeric) & Missing indicator (pdays) & Most-frequent imputation (categorical) & Standard scaling & One-hot encoding, unknown categories ignored & Quantile discretization \\
+\midrule
+Logistic Regression & linear & Yes & Yes & Yes & Yes & Yes & No \\
+k-Nearest Neighbors & linear & Yes & Yes & Yes & Yes & Yes & No \\
+Gaussian Naive Bayes & linear & Yes & Yes & Yes & Yes & Yes & No \\
+Bernoulli Naive Bayes & nb & Yes & Yes & Yes & No & Yes & Yes \\
+Decision Tree, Random Forest, AdaBoost, Gradient Boosting & tree & Yes & Yes & Yes & No & Yes & No \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

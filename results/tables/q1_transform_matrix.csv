@@ -1,0 +1,6 @@
+Model family,Preprocessor,Median imputation (numeric),Missing indicator (pdays),Most-frequent imputation (categorical),Standard scaling,"One-hot encoding, unknown categories ignored",Quantile discretization
+Logistic Regression,linear,Yes,Yes,Yes,Yes,Yes,No
+k-Nearest Neighbors,linear,Yes,Yes,Yes,Yes,Yes,No
+Gaussian Naive Bayes,linear,Yes,Yes,Yes,Yes,Yes,No
+Bernoulli Naive Bayes,nb,Yes,Yes,Yes,No,Yes,Yes
+"Decision Tree, Random Forest, AdaBoost, Gradient Boosting",tree,Yes,Yes,Yes,No,Yes,No

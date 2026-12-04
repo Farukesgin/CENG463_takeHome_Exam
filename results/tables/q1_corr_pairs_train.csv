@@ -1,0 +1,4 @@
+Feature A,Feature B,Pearson r
+emp.var.rate,euribor3m,0.9724111946493705
+euribor3m,nr.employed,0.9452549209296278
+emp.var.rate,nr.employed,0.9071799533282533

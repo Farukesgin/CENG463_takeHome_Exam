@@ -1,0 +1,364 @@
+{
+  "structural": {
+    "rows": 41188,
+    "columns": 21,
+    "input_features": 20,
+    "numeric_features": 10,
+    "categorical_features": 9,
+    "binary_features": 1,
+    "y_no": 36548,
+    "y_yes": 4640,
+    "positive_rate_pct": 11.27,
+    "nan_cells": 0,
+    "rows_with_any_unknown": 10700,
+    "rows_with_any_unknown_pct": 25.98,
+    "pdays_999": 39673,
+    "pdays_999_pct": 96.32,
+    "default_yes": 3,
+    "pdays_999_but_previous_gt0": 4110,
+    "duration_0": 4,
+    "duration_0_y_yes": 0,
+    "duplicates_all_columns": {
+      "redundant_copies": 12,
+      "rows_in_duplicate_groups": 24,
+      "conflicting_groups": 0,
+      "rows_in_conflicting_groups": 0
+    },
+    "duplicates_without_duration": {
+      "redundant_copies": 1784,
+      "rows_in_duplicate_groups": 3312,
+      "conflicting_groups": 237,
+      "rows_in_conflicting_groups": 542
+    },
+    "positive_rate_by_decile": [
+      2.77,
+      3.52,
+      4.22,
+      6.63,
+      6.24,
+      5.46,
+      10.17,
+      11.97,
+      15.73,
+      45.94
+    ]
+  },
+  "split": {
+    "seed": 42,
+    "rows_after_cleaning": 41176,
+    "all": {
+      "rows": 41176,
+      "y_no": 36537,
+      "y_yes": 4639,
+      "positive_rate_pct": 11.2663
+    },
+    "train": {
+      "rows": 24705,
+      "y_no": 21922,
+      "y_yes": 2783,
+      "positive_rate_pct": 11.2649
+    },
+    "val": {
+      "rows": 8235,
+      "y_no": 7307,
+      "y_yes": 928,
+      "positive_rate_pct": 11.269
+    },
+    "test": {
+      "rows": 8236,
+      "y_no": 7308,
+      "y_yes": 928,
+      "positive_rate_pct": 11.2676
+    }
+  },
+  "train_audit": {
+    "train_rows": 24705,
+    "pairs_abs_r_gt_0.8": [
+      [
+        "emp.var.rate",
+        "euribor3m",
+        0.9724
+      ],
+      [
+        "euribor3m",
+        "nr.employed",
+        0.9453
+      ],
+      [
+        "emp.var.rate",
+        "nr.employed",
+        0.9072
+      ]
+    ],
+    "numeric_train": [
+      {
+        "Feature": "age",
+        "Non-missing": 24705,
+        "Mean": 39.9615,
+        "Std": 10.4127,
+        "Min": 17.0,
+        "Median": 38.0,
+        "Max": 98.0,
+        "Skewness": 0.7796,
+        "IQR outliers": 268,
+        "Outlier share (%)": 1.0848
+      },
+      {
+        "Feature": "duration",
+        "Non-missing": 24705,
+        "Mean": 257.8724,
+        "Std": 257.6288,
+        "Min": 0.0,
+        "Median": 179.0,
+        "Max": 4199.0,
+        "Skewness": 3.1708,
+        "IQR outliers": 1801,
+        "Outlier share (%)": 7.29
+      },
+      {
+        "Feature": "campaign",
+        "Non-missing": 24705,
+        "Mean": 2.5597,
+        "Std": 2.7547,
+        "Min": 1.0,
+        "Median": 2.0,
+        "Max": 56.0,
+        "Skewness": 4.9492,
+        "IQR outliers": 1407,
+        "Outlier share (%)": 5.6952
+      },
+      {
+        "Feature": "pdays",
+        "Non-missing": 917,
+        "Mean": 6.0055,
+        "Std": 3.8816,
+        "Min": 0.0,
+        "Median": 6.0,
+        "Max": 27.0,
+        "Skewness": 1.5176,
+        "IQR outliers": 53,
+        "Outlier share (%)": 5.7797
+      },
+      {
+        "Feature": "previous",
+        "Non-missing": 24705,
+        "Mean": 0.173,
+        "Std": 0.4969,
+        "Min": 0.0,
+        "Median": 0.0,
+        "Max": 6.0,
+        "Skewness": 3.8589,
+        "IQR outliers": 3364,
+        "Outlier share (%)": 13.6167
+      },
+      {
+        "Feature": "emp.var.rate",
+        "Non-missing": 24705,
+        "Mean": 0.0792,
+        "Std": 1.5727,
+        "Min": -3.4,
+        "Median": 1.1,
+        "Max": 1.4,
+        "Skewness": -0.7194,
+        "IQR outliers": 0,
+        "Outlier share (%)": 0.0
+      },
+      {
+        "Feature": "cons.price.idx",
+        "Non-missing": 24705,
+        "Mean": 93.5752,
+        "Std": 0.5796,
+        "Min": 92.201,
+        "Median": 93.749,
+        "Max": 94.767,
+        "Skewness": -0.2309,
+        "IQR outliers": 0,
+        "Outlier share (%)": 0.0
+      },
+      {
+        "Feature": "cons.conf.idx",
+        "Non-missing": 24705,
+        "Mean": -40.5049,
+        "Std": 4.6294,
+        "Min": -50.8,
+        "Median": -41.8,
+        "Max": -26.9,
+        "Skewness": 0.3099,
+        "IQR outliers": 276,
+        "Outlier share (%)": 1.1172
+      },
+      {
+        "Feature": "euribor3m",
+        "Non-missing": 24705,
+        "Mean": 3.6167,
+        "Std": 1.7367,
+        "Min": 0.634,
+        "Median": 4.857,
+        "Max": 5.045,
+        "Skewness": -0.7033,
+        "IQR outliers": 0,
+        "Outlier share (%)": 0.0
+      },
+      {
+        "Feature": "nr.employed",
+        "Non-missing": 24705,
+        "Mean": 5166.8977,
+        "Std": 72.3554,
+        "Min": 4963.6,
+        "Median": 5191.0,
+        "Max": 5228.1,
+        "Skewness": -1.0383,
+        "IQR outliers": 0,
+        "Outlier share (%)": 0.0
+      }
+    ]
+  },
+  "strat_vs_random": {
+    "full": [
+      {
+        "Method": "stratified",
+        "Partition": "train",
+        "Mean |dev| (pp)": 0.0013,
+        "Std (pp)": 0.0,
+        "Max |dev| (pp)": 0.0013
+      },
+      {
+        "Method": "random",
+        "Partition": "train",
+        "Mean |dev| (pp)": 0.1042,
+        "Std (pp)": 0.0706,
+        "Max |dev| (pp)": 0.3346
+      },
+      {
+        "Method": "stratified",
+        "Partition": "val",
+        "Mean |dev| (pp)": 0.0027,
+        "Std (pp)": 0.0,
+        "Max |dev| (pp)": 0.0027
+      },
+      {
+        "Method": "random",
+        "Partition": "val",
+        "Mean |dev| (pp)": 0.2218,
+        "Std (pp)": 0.1748,
+        "Max |dev| (pp)": 0.7866
+      },
+      {
+        "Method": "stratified",
+        "Partition": "test",
+        "Mean |dev| (pp)": 0.0013,
+        "Std (pp)": 0.0,
+        "Max |dev| (pp)": 0.0013
+      },
+      {
+        "Method": "random",
+        "Partition": "test",
+        "Mean |dev| (pp)": 0.2454,
+        "Std (pp)": 0.1966,
+        "Max |dev| (pp)": 0.8998
+      }
+    ],
+    "small_n": [
+      {
+        "n": "full",
+        "Method": "stratified",
+        "Mean |dev| (pp)": 0.0018,
+        "Max |dev| (pp)": 0.0027,
+        "Runs with a partition without positives": 0,
+        "Runs that raised ValueError": 0,
+        "Runs": 200
+      },
+      {
+        "n": "full",
+        "Method": "random",
+        "Mean |dev| (pp)": 0.1905,
+        "Max |dev| (pp)": 0.8998,
+        "Runs with a partition without positives": 0,
+        "Runs that raised ValueError": 0,
+        "Runs": 200
+      },
+      {
+        "n": "1000",
+        "Method": "stratified",
+        "Mean |dev| (pp)": 0.1124,
+        "Max |dev| (pp)": 0.3,
+        "Runs with a partition without positives": 0,
+        "Runs that raised ValueError": 0,
+        "Runs": 200
+      },
+      {
+        "n": "1000",
+        "Method": "random",
+        "Mean |dev| (pp)": 1.309,
+        "Max |dev| (pp)": 6.8,
+        "Runs with a partition without positives": 0,
+        "Runs that raised ValueError": 0,
+        "Runs": 200
+      },
+      {
+        "n": "200",
+        "Method": "stratified",
+        "Mean |dev| (pp)": 0.5311,
+        "Max |dev| (pp)": 1.5,
+        "Runs with a partition without positives": 0,
+        "Runs that raised ValueError": 0,
+        "Runs": 200
+      },
+      {
+        "n": "200",
+        "Method": "random",
+        "Mean |dev| (pp)": 2.6606,
+        "Max |dev| (pp)": 12.5,
+        "Runs with a partition without positives": 5,
+        "Runs that raised ValueError": 0,
+        "Runs": 200
+      },
+      {
+        "n": "60",
+        "Method": "stratified",
+        "Mean |dev| (pp)": 1.7076,
+        "Max |dev| (pp)": 5.0,
+        "Runs with a partition without positives": 0,
+        "Runs that raised ValueError": 10,
+        "Runs": 200
+      },
+      {
+        "n": "60",
+        "Method": "random",
+        "Mean |dev| (pp)": 5.2315,
+        "Max |dev| (pp)": 31.6667,
+        "Runs with a partition without positives": 72,
+        "Runs that raised ValueError": 0,
+        "Runs": 200
+      }
+    ]
+  },
+  "temporal_holdout_B1": {
+    "rows": 32940,
+    "cut": 26352,
+    "temporal": {
+      "Macro-F1": 0.6213948524280613,
+      "Recall (yes)": 0.32759468765371375,
+      "ROC-AUC": 0.7493048022664455,
+      "PR-AUC": 0.532374443664831,
+      "Positive rate fit (%)": 6.367638129933212,
+      "Positive rate eval (%)": 30.859137826350942
+    },
+    "random_mean": {
+      "Macro-F1": 0.6458988261110138,
+      "Recall (yes)": 0.2335579514824798,
+      "ROC-AUC": 0.7916934817549816,
+      "PR-AUC": 0.45500798283687044,
+      "Positive rate fit (%)": 11.266697024893746,
+      "Positive rate eval (%)": 11.262902246508803
+    },
+    "random_std": {
+      "Macro-F1": 0.0066810656733545665,
+      "Recall (yes)": 0.009802208380575838,
+      "ROC-AUC": 0.007839228125925133,
+      "PR-AUC": 0.009315969202157727,
+      "Positive rate fit (%)": 0.0,
+      "Positive rate eval (%)": 0.0
+    }
+  }
+}

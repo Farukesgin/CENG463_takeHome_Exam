@@ -1,0 +1,16 @@
+Property,Value
+Rows,41188
+Input features (numeric / categorical / binary),20 (10 / 9 / 1)
+Target y = no,36548 (88.73%)
+Target y = yes,4640 (11.27%)
+Cells with NaN,0
+Rows with at least one 'unknown',10700 (25.98%)
+pdays = 999 (never contacted before),39673 (96.32%)
+pdays = 999 although previous > 0,4110
+default = yes,3
+duration = 0 (of which y = yes),4 (0)
+"Exact duplicate rows, all 21 columns (redundant copies)",12
+"Feature groups with conflicting labels, all 20 features",0
+Duplicate rows without duration (redundant copies),1784
+"Feature groups with conflicting labels, without duration",237
+"Rows in conflicting groups, without duration",542

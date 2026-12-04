@@ -1,0 +1,3 @@
+Scheme,Macro-F1,Recall (yes),ROC-AUC,PR-AUC,Positive rate fit (%),Positive rate eval (%)
+Temporal: first 80% of rows -> last 20%,0.6214,0.3276,0.7493,0.5324,6.3676,30.8591
+"Random stratified 80/20 (10 seeds, mean +/- std)",0.6459 +/- 0.0067,0.2336 +/- 0.0098,0.7917 +/- 0.0078,0.4550 +/- 0.0093,11.2667 +/- 0.0000,11.2629 +/- 0.0000
