@@ -7,7 +7,7 @@
 \toprule
 Variant & Representation & Best parameters & CV Macro-F1 & CV ROC-AUC & CV PR-AUC & Selected \\
 \midrule
-Bernoulli NB & quantile-binned numeric + one-hot categorical & alpha=5, n\_bins=20 & 0.6614 +/- 0.0090 & 0.7760 & 0.4045 & no \\
+Bernoulli NB & quantile-binned numeric + one-hot categorical & alpha=5, n\_bins=50 & 0.6656 +/- 0.0084 & 0.7803 & 0.4180 & no \\
 Gaussian NB & standardized numeric + one-hot categorical & var\_smoothing=0.001 & 0.6722 +/- 0.0066 & 0.7640 & 0.3526 & yes \\
 \bottomrule
 \end{tabular}%

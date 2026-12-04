@@ -21,12 +21,12 @@ Q2_GRIDS = {
         "preprocessor": "nb",
         "grid": {
             "clf__alpha": [0.01, 0.1, 0.5, 1, 2, 5],
-            "pre__num__bins__n_bins": [3, 5, 10, 20],
+            "pre__num__bins__n_bins": [3, 5, 10, 20, 30, 50],  # 30, 50 added (D025)
         },
     },
     "Gaussian NB": {
         "preprocessor": "linear",
-        "grid": {"clf__var_smoothing": [1e-9, 1e-7, 1e-5, 1e-3]},
+        "grid": {"clf__var_smoothing": [1e-9, 1e-7, 1e-5, 1e-3, 1e-2, 1e-1, 1]},  # last 3 added (D025)
     },
     "kNN": {
         "preprocessor": "linear",

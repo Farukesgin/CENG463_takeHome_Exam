@@ -43,3 +43,4 @@ Written on 2026-12-04, before any model was fitted. This protocol changes only w
 | 2026-12-04 | Initial version | - |
 | 2026-12-04 | Classification and regression datasets confirmed at decision point K0 (Bank Marketing, California Housing) | Author |
 | 2026-12-04 | Row-level cleaning confirmed at decision point K1: drop duration, pdays=999 to NaN with a missing indicator, keep 'unknown' as a category, remove exact duplicates over all 21 original columns before the split, keep default and the socio-economic variables | Author |
+| 2026-12-05 | Gaussian NB var_smoothing grid extended with 1e-2, 1e-1, 1 and Bernoulli NB n_bins grid extended with 30, 50, because the best CV configurations lay on the grid boundary (decided from training-partition CV only; no validation or test information used) | Author |

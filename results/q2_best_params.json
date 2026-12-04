@@ -4,7 +4,7 @@
       "clf__strategy": "most_frequent"
     },
     "n_configs": 1,
-    "search_seconds": 4.1,
+    "search_seconds": 1.7,
     "cv_f1_macro_mean": 0.4701567746546166,
     "cv_f1_macro_std": 2.783403846972834e-05,
     "train_f1_macro_mean": 0.47015677602545064,
@@ -19,7 +19,7 @@
       "clf__class_weight": "balanced"
     },
     "n_configs": 12,
-    "search_seconds": 9.2,
+    "search_seconds": 8.2,
     "cv_f1_macro_mean": 0.6677529677575186,
     "cv_f1_macro_std": 0.008942310489207728,
     "train_f1_macro_mean": 0.6714242962022495,
@@ -31,24 +31,24 @@
   "Bernoulli NB": {
     "best_params": {
       "clf__alpha": 5,
-      "pre__num__bins__n_bins": 20
+      "pre__num__bins__n_bins": 50
     },
-    "n_configs": 24,
-    "search_seconds": 10.1,
-    "cv_f1_macro_mean": 0.661408312849861,
-    "cv_f1_macro_std": 0.009049594060071426,
-    "train_f1_macro_mean": 0.6614939297470993,
-    "cv_accuracy_mean": 0.8185792349726775,
-    "cv_balanced_accuracy_mean": 0.7271118272617703,
-    "cv_roc_auc_mean": 0.7759939854868935,
-    "cv_average_precision_mean": 0.4044532752819629
+    "n_configs": 36,
+    "search_seconds": 15.6,
+    "cv_f1_macro_mean": 0.6656419563204118,
+    "cv_f1_macro_std": 0.008413993659714564,
+    "train_f1_macro_mean": 0.6669179139064058,
+    "cv_accuracy_mean": 0.8224650880388585,
+    "cv_balanced_accuracy_mean": 0.7300839372382752,
+    "cv_roc_auc_mean": 0.7802612265021531,
+    "cv_average_precision_mean": 0.4180202617248182
   },
   "Gaussian NB": {
     "best_params": {
       "clf__var_smoothing": 0.001
     },
-    "n_configs": 4,
-    "search_seconds": 1.6,
+    "n_configs": 7,
+    "search_seconds": 2.5,
     "cv_f1_macro_mean": 0.672221858550869,
     "cv_f1_macro_std": 0.0065555181751670135,
     "train_f1_macro_mean": 0.6722306260731339,
@@ -64,7 +64,7 @@
       "clf__weights": "uniform"
     },
     "n_configs": 24,
-    "search_seconds": 334.8,
+    "search_seconds": 273.6,
     "cv_f1_macro_mean": 0.6519813779942606,
     "cv_f1_macro_std": 0.006312552144048919,
     "train_f1_macro_mean": 0.6830426339524676,
