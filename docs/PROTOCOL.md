@@ -9,7 +9,7 @@ Written on 2026-12-04, before any model was fitted. This protocol changes only w
 | `SEED` | 42 (everywhere) |
 | Classification dataset | UCI Bank Marketing, `bank-additional-full.csv` (confirmed by the author at K0, 2026-12-04) |
 | Regression dataset | California Housing (`sklearn.datasets.fetch_california_housing`) (confirmed by the author at K0, 2026-12-04) |
-| Split | 60/20/20 train/validation/test. Classification: stratified by `y`. Regression: stratified by 10 quantile bins of the target (pending confirmation at K3) |
+| Split | 60/20/20 train/validation/test. Classification: stratified by `y`. Regression: stratified by 10 quantile bins of the target (confirmed by the author at K3, 2026-12-05) |
 | Hyperparameter selection | 5-fold CV on the training set only. Classification: `StratifiedKFold(5, shuffle=True, random_state=42)`. Regression: `KFold(5, shuffle=True, random_state=42)` |
 | Classification selection metric | Macro-F1 (`refit="f1_macro"`). Accuracy, Balanced Accuracy, ROC-AUC and PR-AUC (average precision) are also logged |
 | Regression selection metric | RMSE (`neg_root_mean_squared_error`). MAE and R^2 are also logged |
@@ -44,3 +44,4 @@ Written on 2026-12-04, before any model was fitted. This protocol changes only w
 | 2026-12-04 | Classification and regression datasets confirmed at decision point K0 (Bank Marketing, California Housing) | Author |
 | 2026-12-04 | Row-level cleaning confirmed at decision point K1: drop duration, pdays=999 to NaN with a missing indicator, keep 'unknown' as a category, remove exact duplicates over all 21 original columns before the split, keep default and the socio-economic variables | Author |
 | 2026-12-05 | Gaussian NB var_smoothing grid extended with 1e-2, 1e-1, 1 and Bernoulli NB n_bins grid extended with 30, 50, because the best CV configurations lay on the grid boundary (decided from training-partition CV only; no validation or test information used) | Author |
+| 2026-12-05 | Regression decisions confirmed at K3: stratified 60/20/20 split by 10 target quantile bins (seed 42), capped targets kept, no target transformation, outliers kept and reported | Author |

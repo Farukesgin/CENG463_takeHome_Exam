@@ -1,0 +1,1136 @@
+{
+  "structural": {
+    "rows": 20640,
+    "features": 8,
+    "missing_cells": 0,
+    "exact_duplicate_rows": 0,
+    "duplicate_feature_rows": 0,
+    "target_max": 5.00001,
+    "rows_at_target_max": 965,
+    "rows_target_ge_5": 992,
+    "houseage_max": 52.0,
+    "rows_at_houseage_max": 1273,
+    "rows_target_ge_5_pct": 4.81
+  },
+  "audit": {
+    "split": {
+      "seed": 42,
+      "rows_after_cleaning": 20640,
+      "all": {
+        "rows": 20640,
+        "rows_per_target_decile": [
+          2066,
+          2063,
+          2064,
+          2065,
+          2065,
+          2067,
+          2058,
+          2067,
+          2062,
+          2063
+        ]
+      },
+      "train": {
+        "rows": 12384,
+        "rows_per_target_decile": [
+          1240,
+          1238,
+          1238,
+          1239,
+          1239,
+          1240,
+          1235,
+          1240,
+          1237,
+          1238
+        ]
+      },
+      "val": {
+        "rows": 4128,
+        "rows_per_target_decile": [
+          413,
+          413,
+          413,
+          413,
+          413,
+          414,
+          411,
+          413,
+          412,
+          413
+        ]
+      },
+      "test": {
+        "rows": 4128,
+        "rows_per_target_decile": [
+          413,
+          412,
+          413,
+          413,
+          413,
+          413,
+          412,
+          414,
+          413,
+          412
+        ]
+      }
+    },
+    "train_rows": 12384,
+    "train_target_ge_5": 622,
+    "train_target_skew": 0.9865630110497107,
+    "audit": [
+      {
+        "Column": "MedInc",
+        "Mean": 3.8753,
+        "Std": 1.9158,
+        "Min": 0.4999,
+        "Median": 3.5355,
+        "Max": 15.0001,
+        "Skewness": 1.6869,
+        "IQR outliers": 400,
+        "Outlier share (%)": 3.23,
+        "VIF": 2.6192
+      },
+      {
+        "Column": "HouseAge",
+        "Mean": 28.6848,
+        "Std": 12.6343,
+        "Min": 1.0,
+        "Median": 29.0,
+        "Max": 52.0,
+        "Skewness": 0.0564,
+        "IQR outliers": 0,
+        "Outlier share (%)": 0.0,
+        "VIF": 1.2538
+      },
+      {
+        "Column": "AveRooms",
+        "Mean": 5.427,
+        "Std": 2.2042,
+        "Min": 0.8889,
+        "Median": 5.2259,
+        "Max": 62.4222,
+        "Skewness": 10.2108,
+        "IQR outliers": 304,
+        "Outlier share (%)": 2.4548,
+        "VIF": 7.1903
+      },
+      {
+        "Column": "AveBedrms",
+        "Mean": 1.096,
+        "Std": 0.3982,
+        "Min": 0.3333,
+        "Median": 1.0486,
+        "Max": 15.3125,
+        "Skewness": 17.1704,
+        "IQR outliers": 874,
+        "Outlier share (%)": 7.0575,
+        "VIF": 5.7567
+      },
+      {
+        "Column": "Population",
+        "Mean": 1421.3287,
+        "Std": 1105.0451,
+        "Min": 3.0,
+        "Median": 1163.0,
+        "Max": 28566.0,
+        "Skewness": 4.0716,
+        "IQR outliers": 710,
+        "Outlier share (%)": 5.7332,
+        "VIF": 1.1483
+      },
+      {
+        "Column": "AveOccup",
+        "Mean": 3.016,
+        "Std": 5.8481,
+        "Min": 0.6923,
+        "Median": 2.8198,
+        "Max": 599.7143,
+        "Skewness": 90.6704,
+        "IQR outliers": 408,
+        "Outlier share (%)": 3.2946,
+        "VIF": 1.0088
+      },
+      {
+        "Column": "Latitude",
+        "Mean": 35.6492,
+        "Std": 2.1303,
+        "Min": 32.55,
+        "Median": 34.27,
+        "Max": 41.88,
+        "Skewness": 0.4407,
+        "IQR outliers": 0,
+        "Outlier share (%)": 0.0,
+        "VIF": 9.3497
+      },
+      {
+        "Column": "Longitude",
+        "Mean": -119.5899,
+        "Std": 2.0065,
+        "Min": -124.35,
+        "Median": -118.53,
+        "Max": -114.31,
+        "Skewness": -0.2654,
+        "IQR outliers": 0,
+        "Outlier share (%)": 0.0,
+        "VIF": 8.994
+      },
+      {
+        "Column": "MedHouseVal",
+        "Mean": 2.0693,
+        "Std": 1.1565,
+        "Min": 0.15,
+        "Median": 1.797,
+        "Max": 5.0,
+        "Skewness": 0.9866,
+        "IQR outliers": 663,
+        "Outlier share (%)": 5.3537,
+        "VIF": NaN
+      }
+    ],
+    "pairs_abs_r_gt_0.7": [
+      {
+        "Column A": "AveRooms",
+        "Column B": "AveBedrms",
+        "Pearson r": 0.8104
+      },
+      {
+        "Column A": "Latitude",
+        "Column B": "Longitude",
+        "Pearson r": -0.9236
+      }
+    ]
+  },
+  "tuning": {
+    "Dummy": {
+      "best_params": {
+        "model__strategy": "mean"
+      },
+      "n_configs": 1,
+      "search_seconds": 1.3,
+      "cv_rmse_usd": 115643.64681313734,
+      "cv_rmse_std_usd": 1148.1981698592353,
+      "cv_mae_usd": 91314.54220806292,
+      "cv_r2": -0.00018928449336943486,
+      "train_rmse_usd": 115644.51781452332
+    },
+    "OLS": {
+      "best_params": {},
+      "n_configs": 1,
+      "search_seconds": 1.0,
+      "cv_rmse_usd": 73851.007019883,
+      "cv_rmse_std_usd": 3317.95455734024,
+      "cv_mae_usd": 53179.52349930712,
+      "cv_r2": 0.590967253018863,
+      "train_rmse_usd": 72302.20567402714
+    },
+    "Ridge": {
+      "best_params": {
+        "model__alpha": 0.001
+      },
+      "n_configs": 25,
+      "search_seconds": 1.3,
+      "cv_rmse_usd": 73851.00707792869,
+      "cv_rmse_std_usd": 3317.954728074224,
+      "cv_mae_usd": 53179.5225118497,
+      "cv_r2": 0.5909672521439429,
+      "train_rmse_usd": 72302.20567404425
+    },
+    "Lasso": {
+      "best_params": {
+        "model__alpha": 0.004641588833612777
+      },
+      "n_configs": 25,
+      "search_seconds": 0.4,
+      "cv_rmse_usd": 73764.78599932417,
+      "cv_rmse_std_usd": 2988.616572223316,
+      "cv_mae_usd": 53234.23113405574,
+      "cv_r2": 0.5920831232822944,
+      "train_rmse_usd": 72377.84081969045
+    },
+    "Decision Tree": {
+      "best_params": {
+        "model__max_depth": 20,
+        "model__min_samples_leaf": 20
+      },
+      "n_configs": 36,
+      "search_seconds": 1.0,
+      "cv_rmse_usd": 62315.09917991096,
+      "cv_rmse_std_usd": 2209.852633556652,
+      "cv_mae_usd": 42126.4675023886,
+      "cv_r2": 0.7089624099609465,
+      "train_rmse_usd": 51554.25747272641
+    },
+    "Random Forest": {
+      "best_params": {
+        "model__max_depth": null,
+        "model__max_features": "sqrt",
+        "model__min_samples_leaf": 1
+      },
+      "n_configs": 18,
+      "search_seconds": 58.9,
+      "cv_rmse_usd": 50305.41531595509,
+      "cv_rmse_std_usd": 1405.1982159211557,
+      "cv_mae_usd": 34037.59894436172,
+      "cv_r2": 0.8105038551715522,
+      "train_rmse_usd": 18605.192958061707
+    },
+    "_selection": {
+      "R6_final_regression_model": "Random Forest"
+    }
+  },
+  "complexity": [
+    {
+      "Curve": "Polynomial degree (OLS)",
+      "Complexity": 1,
+      "Features": 8.0,
+      "Train RMSE (USD)": 72366.3,
+      "CV RMSE (USD)": 73851.0,
+      "CV RMSE std (USD)": 3318.0,
+      "Validation RMSE (USD)": 74061.9,
+      "Extreme validation predictions": 18
+    },
+    {
+      "Curve": "Polynomial degree (OLS)",
+      "Complexity": 2,
+      "Features": 44.0,
+      "Train RMSE (USD)": 64579.2,
+      "CV RMSE (USD)": 154229.5,
+      "CV RMSE std (USD)": 171286.6,
+      "Validation RMSE (USD)": 910060.0,
+      "Extreme validation predictions": 12
+    },
+    {
+      "Curve": "Polynomial degree (OLS)",
+      "Complexity": 3,
+      "Features": 164.0,
+      "Train RMSE (USD)": 58000.9,
+      "CV RMSE (USD)": 12964107.2,
+      "CV RMSE std (USD)": 25199711.0,
+      "Validation RMSE (USD)": 63280917.3,
+      "Extreme validation predictions": 21
+    },
+    {
+      "Curve": "Polynomial degree (OLS)",
+      "Complexity": 4,
+      "Features": 494.0,
+      "Train RMSE (USD)": 55039.6,
+      "CV RMSE (USD)": 859210572.9,
+      "CV RMSE std (USD)": 1712030760.1,
+      "Validation RMSE (USD)": 697721698.0,
+      "Extreme validation predictions": 23
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 1,
+      "Features": NaN,
+      "Train RMSE (USD)": 95947.1,
+      "CV RMSE (USD)": 96484.1,
+      "CV RMSE std (USD)": 606.2,
+      "Validation RMSE (USD)": 95413.0,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 2,
+      "Features": NaN,
+      "Train RMSE (USD)": 85766.5,
+      "CV RMSE (USD)": 86398.1,
+      "CV RMSE std (USD)": 1418.6,
+      "Validation RMSE (USD)": 85578.7,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 3,
+      "Features": NaN,
+      "Train RMSE (USD)": 78587.0,
+      "CV RMSE (USD)": 80655.3,
+      "CV RMSE std (USD)": 2046.4,
+      "Validation RMSE (USD)": 80042.1,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 4,
+      "Features": NaN,
+      "Train RMSE (USD)": 73945.2,
+      "CV RMSE (USD)": 76340.8,
+      "CV RMSE std (USD)": 1772.0,
+      "Validation RMSE (USD)": 75695.2,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 5,
+      "Features": NaN,
+      "Train RMSE (USD)": 69277.4,
+      "CV RMSE (USD)": 72214.5,
+      "CV RMSE std (USD)": 1923.1,
+      "Validation RMSE (USD)": 72384.6,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 6,
+      "Features": NaN,
+      "Train RMSE (USD)": 65230.4,
+      "CV RMSE (USD)": 69299.2,
+      "CV RMSE std (USD)": 2141.3,
+      "Validation RMSE (USD)": 69002.0,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 7,
+      "Features": NaN,
+      "Train RMSE (USD)": 61024.3,
+      "CV RMSE (USD)": 67494.1,
+      "CV RMSE std (USD)": 1984.2,
+      "Validation RMSE (USD)": 67843.8,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 8,
+      "Features": NaN,
+      "Train RMSE (USD)": 55960.0,
+      "CV RMSE (USD)": 66356.7,
+      "CV RMSE std (USD)": 2290.1,
+      "Validation RMSE (USD)": 67133.9,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 9,
+      "Features": NaN,
+      "Train RMSE (USD)": 50636.0,
+      "CV RMSE (USD)": 67154.6,
+      "CV RMSE std (USD)": 2063.7,
+      "Validation RMSE (USD)": 66708.7,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 10,
+      "Features": NaN,
+      "Train RMSE (USD)": 45171.5,
+      "CV RMSE (USD)": 68521.8,
+      "CV RMSE std (USD)": 1980.6,
+      "Validation RMSE (USD)": 67119.6,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 11,
+      "Features": NaN,
+      "Train RMSE (USD)": 40069.9,
+      "CV RMSE (USD)": 69069.0,
+      "CV RMSE std (USD)": 1809.1,
+      "Validation RMSE (USD)": 68936.8,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 12,
+      "Features": NaN,
+      "Train RMSE (USD)": 34563.4,
+      "CV RMSE (USD)": 70116.0,
+      "CV RMSE std (USD)": 1427.9,
+      "Validation RMSE (USD)": 70729.0,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 13,
+      "Features": NaN,
+      "Train RMSE (USD)": 29355.8,
+      "CV RMSE (USD)": 71645.3,
+      "CV RMSE std (USD)": 1522.2,
+      "Validation RMSE (USD)": 71807.5,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 14,
+      "Features": NaN,
+      "Train RMSE (USD)": 24326.1,
+      "CV RMSE (USD)": 72856.4,
+      "CV RMSE std (USD)": 1896.7,
+      "Validation RMSE (USD)": 72396.8,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 15,
+      "Features": NaN,
+      "Train RMSE (USD)": 19911.0,
+      "CV RMSE (USD)": 72746.7,
+      "CV RMSE std (USD)": 1609.6,
+      "Validation RMSE (USD)": 73651.7,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 16,
+      "Features": NaN,
+      "Train RMSE (USD)": 15816.7,
+      "CV RMSE (USD)": 73834.2,
+      "CV RMSE std (USD)": 1972.1,
+      "Validation RMSE (USD)": 74917.0,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 17,
+      "Features": NaN,
+      "Train RMSE (USD)": 12417.8,
+      "CV RMSE (USD)": 74446.5,
+      "CV RMSE std (USD)": 1784.5,
+      "Validation RMSE (USD)": 75462.9,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 18,
+      "Features": NaN,
+      "Train RMSE (USD)": 9838.5,
+      "CV RMSE (USD)": 74278.3,
+      "CV RMSE std (USD)": 1993.3,
+      "Validation RMSE (USD)": 74975.0,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 19,
+      "Features": NaN,
+      "Train RMSE (USD)": 7794.6,
+      "CV RMSE (USD)": 74671.1,
+      "CV RMSE std (USD)": 1883.2,
+      "Validation RMSE (USD)": 74562.4,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 20,
+      "Features": NaN,
+      "Train RMSE (USD)": 6114.8,
+      "CV RMSE (USD)": 74398.7,
+      "CV RMSE std (USD)": 1682.3,
+      "Validation RMSE (USD)": 75999.6,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 21,
+      "Features": NaN,
+      "Train RMSE (USD)": 4638.3,
+      "CV RMSE (USD)": 74528.5,
+      "CV RMSE std (USD)": 1859.8,
+      "Validation RMSE (USD)": 75623.8,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 22,
+      "Features": NaN,
+      "Train RMSE (USD)": 3394.5,
+      "CV RMSE (USD)": 74762.9,
+      "CV RMSE std (USD)": 2219.8,
+      "Validation RMSE (USD)": 75737.0,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 23,
+      "Features": NaN,
+      "Train RMSE (USD)": 2485.1,
+      "CV RMSE (USD)": 74825.3,
+      "CV RMSE std (USD)": 1904.2,
+      "Validation RMSE (USD)": 75161.8,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 24,
+      "Features": NaN,
+      "Train RMSE (USD)": 1834.3,
+      "CV RMSE (USD)": 75290.3,
+      "CV RMSE std (USD)": 1705.6,
+      "Validation RMSE (USD)": 75847.7,
+      "Extreme validation predictions": 0
+    },
+    {
+      "Curve": "Tree max_depth",
+      "Complexity": 25,
+      "Features": NaN,
+      "Train RMSE (USD)": 1225.9,
+      "CV RMSE (USD)": 74894.7,
+      "CV RMSE std (USD)": 1757.1,
+      "Validation RMSE (USD)": 75526.4,
+      "Extreme validation predictions": 0
+    }
+  ],
+  "learning_curves_B3": [
+    {
+      "Model": "OLS",
+      "Training rows": 990,
+      "Train RMSE (USD)": 69594.5,
+      "CV RMSE (USD)": 88901.3
+    },
+    {
+      "Model": "OLS",
+      "Training rows": 2476,
+      "Train RMSE (USD)": 70010.1,
+      "CV RMSE (USD)": 104208.4
+    },
+    {
+      "Model": "OLS",
+      "Training rows": 4953,
+      "Train RMSE (USD)": 71137.9,
+      "CV RMSE (USD)": 107071.8
+    },
+    {
+      "Model": "OLS",
+      "Training rows": 7430,
+      "Train RMSE (USD)": 71316.1,
+      "CV RMSE (USD)": 89250.1
+    },
+    {
+      "Model": "OLS",
+      "Training rows": 9907,
+      "Train RMSE (USD)": 72302.4,
+      "CV RMSE (USD)": 73850.7
+    },
+    {
+      "Model": "Random Forest",
+      "Training rows": 990,
+      "Train RMSE (USD)": 22490.9,
+      "CV RMSE (USD)": 60293.5
+    },
+    {
+      "Model": "Random Forest",
+      "Training rows": 2476,
+      "Train RMSE (USD)": 20594.1,
+      "CV RMSE (USD)": 55994.8
+    },
+    {
+      "Model": "Random Forest",
+      "Training rows": 4953,
+      "Train RMSE (USD)": 19649.3,
+      "CV RMSE (USD)": 53013.8
+    },
+    {
+      "Model": "Random Forest",
+      "Training rows": 7430,
+      "Train RMSE (USD)": 18987.0,
+      "CV RMSE (USD)": 51493.1
+    },
+    {
+      "Model": "Random Forest",
+      "Training rows": 9907,
+      "Train RMSE (USD)": 18638.5,
+      "CV RMSE (USD)": 50377.8
+    }
+  ],
+  "lasso_nonzero_by_alpha": [
+    [
+      0.0001,
+      8
+    ],
+    [
+      0.0001467799267622069,
+      8
+    ],
+    [
+      0.00021544346900318845,
+      8
+    ],
+    [
+      0.00031622776601683794,
+      8
+    ],
+    [
+      0.00046415888336127773,
+      8
+    ],
+    [
+      0.0006812920690579609,
+      8
+    ],
+    [
+      0.001,
+      8
+    ],
+    [
+      0.0014677992676220691,
+      7
+    ],
+    [
+      0.002154434690031882,
+      7
+    ],
+    [
+      0.0031622776601683794,
+      7
+    ],
+    [
+      0.004641588833612777,
+      7
+    ],
+    [
+      0.006812920690579608,
+      7
+    ],
+    [
+      0.01,
+      7
+    ],
+    [
+      0.01467799267622069,
+      7
+    ],
+    [
+      0.021544346900318822,
+      7
+    ],
+    [
+      0.03162277660168379,
+      6
+    ],
+    [
+      0.046415888336127774,
+      5
+    ],
+    [
+      0.06812920690579609,
+      3
+    ],
+    [
+      0.1,
+      3
+    ],
+    [
+      0.1467799267622069,
+      2
+    ],
+    [
+      0.21544346900318823,
+      1
+    ],
+    [
+      0.31622776601683794,
+      1
+    ],
+    [
+      0.46415888336127775,
+      1
+    ],
+    [
+      0.6812920690579608,
+      1
+    ],
+    [
+      1.0,
+      0
+    ]
+  ],
+  "poly2_sparsity": [
+    {
+      "Model": "Ridge on degree-2 features",
+      "Features": 44,
+      "Alpha grid": "logspace(-3, 5, 33)",
+      "Best alpha (CV)": 5623.413251903491,
+      "CV RMSE (USD)": 78402.44575959156,
+      "Non-zero coefficients": 44,
+      "Exactly zero coefficients": 0,
+      "Alphas whose training fit hit max_iter": "n/a (closed-form solver)"
+    },
+    {
+      "Model": "Lasso on degree-2 features",
+      "Features": 44,
+      "Alpha grid": "logspace(-4, 0, 25)",
+      "Best alpha (CV)": 0.03162277660168379,
+      "CV RMSE (USD)": 75414.60501864049,
+      "Non-zero coefficients": 10,
+      "Exactly zero coefficients": 34,
+      "Alphas whose training fit hit max_iter": "3 of 25"
+    }
+  ],
+  "coef_stability": [
+    {
+      "Feature": "MedInc",
+      "OLS: coef": 0.84481,
+      "OLS: bootstrap std": 0.01834,
+      "Ridge (CV alpha=0.001): coef": 0.84481,
+      "Ridge (CV alpha=0.001): bootstrap std": 0.01834,
+      "Lasso (CV alpha=0.00464): coef": 0.82218,
+      "Lasso (CV alpha=0.00464): bootstrap std": 0.01851,
+      "Ridge (alpha=1000, illustration): coef": 0.76128,
+      "Ridge (alpha=1000, illustration): bootstrap std": 0.01117
+    },
+    {
+      "Feature": "HouseAge",
+      "OLS: coef": 0.12028,
+      "OLS: bootstrap std": 0.00847,
+      "Ridge (CV alpha=0.001): coef": 0.12028,
+      "Ridge (CV alpha=0.001): bootstrap std": 0.00847,
+      "Lasso (CV alpha=0.00464): coef": 0.12167,
+      "Lasso (CV alpha=0.00464): bootstrap std": 0.00811,
+      "Ridge (alpha=1000, illustration): coef": 0.1555,
+      "Ridge (alpha=1000, illustration): bootstrap std": 0.00739
+    },
+    {
+      "Feature": "AveRooms",
+      "OLS: coef": -0.26197,
+      "OLS: bootstrap std": 0.03012,
+      "Ridge (CV alpha=0.001): coef": -0.26197,
+      "Ridge (CV alpha=0.001): bootstrap std": 0.03012,
+      "Lasso (CV alpha=0.00464): coef": -0.21006,
+      "Lasso (CV alpha=0.00464): bootstrap std": 0.02933,
+      "Ridge (alpha=1000, illustration): coef": -0.10946,
+      "Ridge (alpha=1000, illustration): bootstrap std": 0.01476
+    },
+    {
+      "Feature": "AveBedrms",
+      "OLS: coef": 0.30233,
+      "OLS: bootstrap std": 0.02838,
+      "Ridge (CV alpha=0.001): coef": 0.30233,
+      "Ridge (CV alpha=0.001): bootstrap std": 0.02838,
+      "Lasso (CV alpha=0.00464): coef": 0.24924,
+      "Lasso (CV alpha=0.00464): bootstrap std": 0.0262,
+      "Ridge (alpha=1000, illustration): coef": 0.12431,
+      "Ridge (alpha=1000, illustration): bootstrap std": 0.01243
+    },
+    {
+      "Feature": "Population",
+      "OLS: coef": 0.0012,
+      "OLS: bootstrap std": 0.01026,
+      "Ridge (CV alpha=0.001): coef": 0.0012,
+      "Ridge (CV alpha=0.001): bootstrap std": 0.01026,
+      "Lasso (CV alpha=0.00464): coef": 0.0,
+      "Lasso (CV alpha=0.00464): bootstrap std": 0.00759,
+      "Ridge (alpha=1000, illustration): coef": 0.01478,
+      "Ridge (alpha=1000, illustration): bootstrap std": 0.00934
+    },
+    {
+      "Feature": "AveOccup",
+      "OLS: coef": -0.03881,
+      "OLS: bootstrap std": 0.05151,
+      "Ridge (CV alpha=0.001): coef": -0.03881,
+      "Ridge (CV alpha=0.001): bootstrap std": 0.05151,
+      "Lasso (CV alpha=0.00464): coef": -0.03506,
+      "Lasso (CV alpha=0.00464): bootstrap std": 0.05174,
+      "Ridge (alpha=1000, illustration): coef": -0.04456,
+      "Ridge (alpha=1000, illustration): bootstrap std": 0.0477
+    },
+    {
+      "Feature": "Latitude",
+      "OLS: coef": -0.8922,
+      "OLS: bootstrap std": 0.02321,
+      "Ridge (CV alpha=0.001): coef": -0.89219,
+      "Ridge (CV alpha=0.001): bootstrap std": 0.02321,
+      "Lasso (CV alpha=0.00464): coef": -0.84306,
+      "Lasso (CV alpha=0.00464): bootstrap std": 0.02286,
+      "Ridge (alpha=1000, illustration): coef": -0.44648,
+      "Ridge (alpha=1000, illustration): bootstrap std": 0.00932
+    },
+    {
+      "Feature": "Longitude",
+      "OLS: coef": -0.86607,
+      "OLS: bootstrap std": 0.02335,
+      "Ridge (CV alpha=0.001): coef": -0.86607,
+      "Ridge (CV alpha=0.001): bootstrap std": 0.02335,
+      "Lasso (CV alpha=0.00464): coef": -0.81368,
+      "Lasso (CV alpha=0.00464): bootstrap std": 0.02303,
+      "Ridge (alpha=1000, illustration): coef": -0.41225,
+      "Ridge (alpha=1000, illustration): bootstrap std": 0.01076
+    }
+  ],
+  "metrics": [
+    {
+      "Model": "Dummy",
+      "Partition": "train",
+      "MAE (USD)": 91310.0375,
+      "RMSE (USD)": 115645.3294,
+      "R2": 0.0
+    },
+    {
+      "Model": "Dummy",
+      "Partition": "validation",
+      "MAE (USD)": 91190.3832,
+      "RMSE (USD)": 115312.3724,
+      "R2": -0.0
+    },
+    {
+      "Model": "OLS",
+      "Partition": "train",
+      "MAE (USD)": 53099.9877,
+      "RMSE (USD)": 72366.3497,
+      "R2": 0.6084
+    },
+    {
+      "Model": "OLS",
+      "Partition": "validation",
+      "MAE (USD)": 53158.1872,
+      "RMSE (USD)": 74061.921,
+      "R2": 0.5875
+    },
+    {
+      "Model": "Ridge",
+      "Partition": "train",
+      "MAE (USD)": 53099.987,
+      "RMSE (USD)": 72366.3497,
+      "R2": 0.6084
+    },
+    {
+      "Model": "Ridge",
+      "Partition": "validation",
+      "MAE (USD)": 53158.1858,
+      "RMSE (USD)": 74061.9185,
+      "R2": 0.5875
+    },
+    {
+      "Model": "Lasso",
+      "Partition": "train",
+      "MAE (USD)": 53167.6872,
+      "RMSE (USD)": 72440.762,
+      "R2": 0.6076
+    },
+    {
+      "Model": "Lasso",
+      "Partition": "validation",
+      "MAE (USD)": 53177.27,
+      "RMSE (USD)": 73613.8296,
+      "R2": 0.5925
+    },
+    {
+      "Model": "Decision Tree",
+      "Partition": "train",
+      "MAE (USD)": 34462.958,
+      "RMSE (USD)": 51315.783,
+      "R2": 0.8031
+    },
+    {
+      "Model": "Decision Tree",
+      "Partition": "validation",
+      "MAE (USD)": 41944.3016,
+      "RMSE (USD)": 62689.03,
+      "R2": 0.7044
+    },
+    {
+      "Model": "Random Forest",
+      "Partition": "train",
+      "MAE (USD)": 12290.2594,
+      "RMSE (USD)": 18331.9103,
+      "R2": 0.9749
+    },
+    {
+      "Model": "Random Forest",
+      "Partition": "validation",
+      "MAE (USD)": 34105.1022,
+      "RMSE (USD)": 50986.6897,
+      "R2": 0.8045
+    }
+  ],
+  "top_residuals": [
+    {
+      "Row": 89,
+      "MedInc": 1.2434,
+      "HouseAge": 52.0,
+      "AveRooms": 2.9294,
+      "AveBedrms": 0.9176,
+      "Population": 396.0,
+      "AveOccup": 4.6588,
+      "Latitude": 37.8,
+      "Longitude": -122.27,
+      "Actual (USD)": 500001.0,
+      "Predicted (USD)": 151473.3767,
+      "Residual (USD)": 348527.6233,
+      "Capped target": "yes"
+    },
+    {
+      "Row": 4861,
+      "MedInc": 0.4999,
+      "HouseAge": 29.0,
+      "AveRooms": 2.3733,
+      "AveBedrms": 1.0553,
+      "Population": 2690.0,
+      "AveOccup": 12.3963,
+      "Latitude": 34.02,
+      "Longitude": -118.28,
+      "Actual (USD)": 500001.0,
+      "Predicted (USD)": 152338.3533,
+      "Residual (USD)": 347662.6467,
+      "Capped target": "yes"
+    },
+    {
+      "Row": 489,
+      "MedInc": 3.0417,
+      "HouseAge": 48.0,
+      "AveRooms": 4.6906,
+      "AveBedrms": 1.1264,
+      "Population": 1656.0,
+      "AveOccup": 3.6078,
+      "Latitude": 37.86,
+      "Longitude": -122.25,
+      "Actual (USD)": 489600.0,
+      "Predicted (USD)": 154200.0067,
+      "Residual (USD)": 335399.9933,
+      "Capped target": "no"
+    },
+    {
+      "Row": 1914,
+      "MedInc": 1.875,
+      "HouseAge": 33.0,
+      "AveRooms": 141.9091,
+      "AveBedrms": 25.6364,
+      "Population": 30.0,
+      "AveOccup": 2.7273,
+      "Latitude": 38.91,
+      "Longitude": -120.1,
+      "Actual (USD)": 500001.0,
+      "Predicted (USD)": 179435.67,
+      "Residual (USD)": 320565.33,
+      "Capped target": "yes"
+    },
+    {
+      "Row": 6639,
+      "MedInc": 1.1667,
+      "HouseAge": 52.0,
+      "AveRooms": 2.4775,
+      "AveBedrms": 1.1081,
+      "Population": 273.0,
+      "AveOccup": 2.4595,
+      "Latitude": 34.15,
+      "Longitude": -118.15,
+      "Actual (USD)": 500001.0,
+      "Predicted (USD)": 193284.03,
+      "Residual (USD)": 306716.97,
+      "Capped target": "yes"
+    },
+    {
+      "Row": 10454,
+      "MedInc": 2.3846,
+      "HouseAge": 22.0,
+      "AveRooms": 5.1529,
+      "AveBedrms": 1.1465,
+      "Population": 334.0,
+      "AveOccup": 2.1274,
+      "Latitude": 33.48,
+      "Longitude": -117.66,
+      "Actual (USD)": 500001.0,
+      "Predicted (USD)": 201051.44,
+      "Residual (USD)": 298949.56,
+      "Capped target": "yes"
+    },
+    {
+      "Row": 5887,
+      "MedInc": 2.3667,
+      "HouseAge": 39.0,
+      "AveRooms": 3.5725,
+      "AveBedrms": 1.2174,
+      "Population": 259.0,
+      "AveOccup": 1.8768,
+      "Latitude": 34.15,
+      "Longitude": -118.33,
+      "Actual (USD)": 17500.0,
+      "Predicted (USD)": 299864.4233,
+      "Residual (USD)": -282364.4233,
+      "Capped target": "no"
+    },
+    {
+      "Row": 15705,
+      "MedInc": 2.6607,
+      "HouseAge": 52.0,
+      "AveRooms": 3.1231,
+      "AveBedrms": 1.1132,
+      "Population": 1202.0,
+      "AveOccup": 1.495,
+      "Latitude": 37.79,
+      "Longitude": -122.42,
+      "Actual (USD)": 87500.0,
+      "Predicted (USD)": 368701.8333,
+      "Residual (USD)": -281201.8333,
+      "Capped target": "no"
+    }
+  ],
+  "residual_summary": [
+    {
+      "Group": "target < 5.0",
+      "Rows": 3940,
+      "Mean residual (USD)": -4327.2,
+      "MAE (USD)": 31796.0
+    },
+    {
+      "Group": "target >= 5.0 (capped)",
+      "Rows": 188,
+      "Mean residual (USD)": 82499.0,
+      "MAE (USD)": 82499.0
+    },
+    {
+      "Group": "prediction decile D1 (49,039 to 100,453)",
+      "Rows": 413,
+      "Mean residual (USD)": -8682.9,
+      "MAE (USD)": 16155.6
+    },
+    {
+      "Group": "prediction decile D2 (100,463 to 123,346)",
+      "Rows": 413,
+      "Mean residual (USD)": -8382.6,
+      "MAE (USD)": 21561.7
+    },
+    {
+      "Group": "prediction decile D3 (123,394 to 145,363)",
+      "Rows": 413,
+      "Mean residual (USD)": -9658.1,
+      "MAE (USD)": 25622.2
+    },
+    {
+      "Group": "prediction decile D4 (145,445 to 165,095)",
+      "Rows": 412,
+      "Mean residual (USD)": -2578.8,
+      "MAE (USD)": 26415.6
+    },
+    {
+      "Group": "prediction decile D5 (165,123 to 188,186)",
+      "Rows": 413,
+      "Mean residual (USD)": -2749.1,
+      "MAE (USD)": 28938.8
+    },
+    {
+      "Group": "prediction decile D6 (188,209 to 212,276)",
+      "Rows": 413,
+      "Mean residual (USD)": 3070.3,
+      "MAE (USD)": 35506.1
+    },
+    {
+      "Group": "prediction decile D7 (212,289 to 240,980)",
+      "Rows": 412,
+      "Mean residual (USD)": -2529.0,
+      "MAE (USD)": 35328.2
+    },
+    {
+      "Group": "prediction decile D8 (241,011 to 282,350)",
+      "Rows": 413,
+      "Mean residual (USD)": 6334.0,
+      "MAE (USD)": 50468.3
+    },
+    {
+      "Group": "prediction decile D9 (282,831 to 348,196)",
+      "Rows": 413,
+      "Mean residual (USD)": 4591.4,
+      "MAE (USD)": 52300.9
+    },
+    {
+      "Group": "prediction decile D10 (348,598 to 499,559)",
+      "Rows": 413,
+      "Mean residual (USD)": 16845.0,
+      "MAE (USD)": 48737.9
+    }
+  ],
+  "val_rows": 4128,
+  "val_capped": 188
+}

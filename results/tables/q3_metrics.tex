@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Training and validation metrics of the six tuned regression models (refitted on the full training partition). MAE and RMSE in USD.}
+\label{tab:q3_metrics}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & MAE (USD) train & RMSE (USD) train & R2 train & MAE (USD) validation & RMSE (USD) validation & R2 validation \\
+\midrule
+Dummy & 9.131e+04 & 1.156e+05 & 0 & 9.119e+04 & 1.153e+05 & -2.277e-06 \\
+OLS & 5.31e+04 & 7.237e+04 & 0.6084 & 5.316e+04 & 7.406e+04 & 0.5875 \\
+Ridge & 5.31e+04 & 7.237e+04 & 0.6084 & 5.316e+04 & 7.406e+04 & 0.5875 \\
+Lasso & 5.317e+04 & 7.244e+04 & 0.6076 & 5.318e+04 & 7.361e+04 & 0.5925 \\
+Decision Tree & 3.446e+04 & 5.132e+04 & 0.8031 & 4.194e+04 & 6.269e+04 & 0.7044 \\
+Random Forest & 1.229e+04 & 1.833e+04 & 0.9749 & 3.411e+04 & 5.099e+04 & 0.8045 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

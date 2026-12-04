@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Training partition (12,384 rows): summary statistics, skewness, IQR outlier counts (1.5 x IQR rule) and variance inflation factors (VIF) of the standardized features.}
+\label{tab:q3_audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Column & Mean & Std & Min & Median & Max & Skewness & IQR outliers & Outlier share (\%) & VIF \\
+\midrule
+MedInc & 3.875 & 1.916 & 0.500 & 3.535 & 15.000 & 1.687 & 400 & 3.230 & 2.619 \\
+HouseAge & 28.685 & 12.634 & 1.000 & 29.000 & 52.000 & 0.056 & 0 & 0.000 & 1.254 \\
+AveRooms & 5.427 & 2.204 & 0.889 & 5.226 & 62.422 & 10.211 & 304 & 2.455 & 7.190 \\
+AveBedrms & 1.096 & 0.398 & 0.333 & 1.049 & 15.312 & 17.170 & 874 & 7.057 & 5.757 \\
+Population & 1421.329 & 1105.045 & 3.000 & 1163.000 & 28566.000 & 4.072 & 710 & 5.733 & 1.148 \\
+AveOccup & 3.016 & 5.848 & 0.692 & 2.820 & 599.714 & 90.670 & 408 & 3.295 & 1.009 \\
+Latitude & 35.649 & 2.130 & 32.550 & 34.270 & 41.880 & 0.441 & 0 & 0.000 & 9.350 \\
+Longitude & -119.590 & 2.006 & -124.350 & -118.530 & -114.310 & -0.265 & 0 & 0.000 & 8.994 \\
+MedHouseVal & 2.069 & 1.156 & 0.150 & 1.797 & 5.000 & 0.987 & 663 & 5.354 & NaN \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

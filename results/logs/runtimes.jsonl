@@ -16,3 +16,6 @@
 {"script": "q2_imbalance_errors", "seconds": 20.482, "finished_utc": "2026-12-04T21:16:28+00:00"}
 {"script": "q2_classifiers", "seconds": 306.794, "finished_utc": "2026-12-04T21:48:08+00:00"}
 {"script": "q2_imbalance_errors", "seconds": 16.104, "finished_utc": "2026-12-04T21:48:36+00:00"}
+{"script": "q3_regression", "seconds": 322.558, "finished_utc": "2026-12-04T22:00:11+00:00"}
+{"script": "q3_regression", "seconds": 364.192, "finished_utc": "2026-12-04T22:07:27+00:00"}
+{"script": "protocol_diagram", "seconds": 0.621, "finished_utc": "2026-12-04T22:13:33+00:00"}

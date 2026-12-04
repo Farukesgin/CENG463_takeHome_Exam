@@ -113,15 +113,27 @@ def clean_bank(raw: pd.DataFrame, keep_duration: bool = False) -> pd.DataFrame:
 
 
 def load_clean(dataset: str, keep_duration: bool = False) -> pd.DataFrame:
-    """Cleaned full dataset, before partitioning."""
+    """Cleaned full dataset, before partitioning.
+
+    clf: Bank Marketing after the K1 row-level cleaning.
+    reg: California Housing unchanged (K3: no rows removed, capped targets kept).
+    """
     if dataset == "clf":
         return clean_bank(load_raw("bank"), keep_duration=keep_duration)
-    raise NotImplementedError("Regression cleaning is added in Phase 3 (F3.2)")
+    if dataset == "reg":
+        return load_raw("california")
+    raise ValueError(f"Unknown dataset: {dataset!r}")
 
 
-def target_vector(df: pd.DataFrame) -> np.ndarray:
-    """Binary target: 1 = 'yes' (subscribed), 0 = 'no'."""
-    return (df[config.BANK_TARGET] == "yes").astype(int).to_numpy()
+def target_name(dataset: str) -> str:
+    return config.BANK_TARGET if dataset == "clf" else config.CALIFORNIA_TARGET
+
+
+def target_vector(df: pd.DataFrame, dataset: str = "clf") -> np.ndarray:
+    """clf: binary target, 1 = 'yes' (subscribed), 0 = 'no'. reg: house value (USD 100,000)."""
+    if dataset == "clf":
+        return (df[config.BANK_TARGET] == "yes").astype(int).to_numpy()
+    return df[config.CALIFORNIA_TARGET].to_numpy(dtype=float)
 
 
 def make_splits(dataset: str = "clf") -> dict:
@@ -136,15 +148,16 @@ def make_splits(dataset: str = "clf") -> dict:
 
     from sklearn.model_selection import train_test_split
 
-    if dataset != "clf":
-        raise NotImplementedError("Regression split is added in Phase 3 (F3.2)")
-    full = load_clean(dataset, keep_duration=True)
+    full = load_clean(dataset, keep_duration=True) if dataset == "clf" else load_clean(dataset)
     assert not full.duplicated().any(), "Exact duplicates must be removed before the split"
-    y = target_vector(full)
+    y = target_vector(full, dataset)
+    # clf: stratify by class; reg: stratify by 10 quantile bins of the target (K3)
+    strata = y if dataset == "clf" else pd.qcut(y, 10, labels=False, duplicates="drop")
     rows = np.arange(len(full))
-    first, rest = train_test_split(rows, test_size=0.4, stratify=y, random_state=config.SEED)
+    first, rest = train_test_split(rows, test_size=0.4, stratify=strata,
+                                   random_state=config.SEED)
     second, third = train_test_split(
-        rest, test_size=0.5, stratify=y[rest], random_state=config.SEED
+        rest, test_size=0.5, stratify=strata[rest], random_state=config.SEED
     )
     parts = {"train": np.sort(first), "val": np.sort(second), "test": np.sort(third)}
 
@@ -165,13 +178,19 @@ def make_splits(dataset: str = "clf") -> dict:
 
     summary = {"seed": config.SEED, "rows_after_cleaning": int(len(full))}
     for part, arr in [("all", rows)] + list(parts.items()):
-        yes = int(y[arr].sum())
-        summary[part] = {
-            "rows": int(len(arr)),
-            "y_no": int(len(arr) - yes),
-            "y_yes": yes,
-            "positive_rate_pct": round(100 * yes / len(arr), 4),
-        }
+        if dataset == "clf":
+            yes = int(y[arr].sum())
+            summary[part] = {
+                "rows": int(len(arr)),
+                "y_no": int(len(arr) - yes),
+                "y_yes": yes,
+                "positive_rate_pct": round(100 * yes / len(arr), 4),
+            }
+        else:
+            # Design-level counts only: rows per target decile (fixed by stratification)
+            counts = np.bincount(strata[arr], minlength=int(strata.max()) + 1)
+            summary[part] = {"rows": int(len(arr)),
+                             "rows_per_target_decile": [int(c) for c in counts]}
     (config.DATA_SPLITS / f"{dataset}_split_summary.json").write_text(
         json.dumps(summary, indent=2), encoding="utf-8"
     )
@@ -182,9 +201,12 @@ def load_partition(dataset: str, part: str, keep_duration: bool = False):
     """Return (X, y) for one partition. Row indices come only from load_split,
     so the test partition stays locked until freeze."""
     rows = load_split(dataset, part)
-    df = load_clean(dataset, keep_duration=keep_duration).iloc[rows]
-    y = pd.Series(target_vector(df), index=df.index, name=config.BANK_TARGET)
-    return df.drop(columns=[config.BANK_TARGET]), y
+    full = (load_clean(dataset, keep_duration=keep_duration) if dataset == "clf"
+            else load_clean(dataset))
+    df = full.iloc[rows]
+    name = target_name(dataset)
+    y = pd.Series(target_vector(df, dataset), index=df.index, name=name)
+    return df.drop(columns=[name]), y
 
 
 # %%

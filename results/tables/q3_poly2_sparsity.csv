@@ -1,0 +1,3 @@
+Model,Features,Alpha grid,Best alpha (CV),CV RMSE (USD),Non-zero coefficients,Exactly zero coefficients,Alphas whose training fit hit max_iter
+Ridge on degree-2 features,44,"logspace(-3, 5, 33)",5623.413251903491,78402.44575959156,44,0,n/a (closed-form solver)
+Lasso on degree-2 features,44,"logspace(-4, 0, 25)",0.03162277660168379,75414.60501864049,10,34,3 of 25

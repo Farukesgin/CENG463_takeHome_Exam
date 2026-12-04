@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Eight validation block groups with the largest absolute residuals of the Random Forest model (rule R6). Residual = actual - predicted.}
+\label{tab:q3_top_residuals}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rrrrrrrrrrrrl}
+\toprule
+Row & MedInc & HouseAge & AveRooms & AveBedrms & Population & AveOccup & Latitude & Longitude & Actual (USD) & Predicted (USD) & Residual (USD) & Capped target \\
+\midrule
+89 & 1.243 & 52 & 2.929 & 0.9176 & 396 & 4.659 & 37.8 & -122.3 & 5e+05 & 1.515e+05 & 3.485e+05 & yes \\
+4861 & 0.4999 & 29 & 2.373 & 1.055 & 2690 & 12.4 & 34.02 & -118.3 & 5e+05 & 1.523e+05 & 3.477e+05 & yes \\
+489 & 3.042 & 48 & 4.691 & 1.126 & 1656 & 3.608 & 37.86 & -122.2 & 4.896e+05 & 1.542e+05 & 3.354e+05 & no \\
+1914 & 1.875 & 33 & 141.9 & 25.64 & 30 & 2.727 & 38.91 & -120.1 & 5e+05 & 1.794e+05 & 3.206e+05 & yes \\
+6639 & 1.167 & 52 & 2.477 & 1.108 & 273 & 2.459 & 34.15 & -118.2 & 5e+05 & 1.933e+05 & 3.067e+05 & yes \\
+10454 & 2.385 & 22 & 5.153 & 1.146 & 334 & 2.127 & 33.48 & -117.7 & 5e+05 & 2.011e+05 & 2.989e+05 & yes \\
+5887 & 2.367 & 39 & 3.572 & 1.217 & 259 & 1.877 & 34.15 & -118.3 & 1.75e+04 & 2.999e+05 & -2.824e+05 & no \\
+15705 & 2.661 & 52 & 3.123 & 1.113 & 1202 & 1.495 & 37.79 & -122.4 & 8.75e+04 & 3.687e+05 & -2.812e+05 & no \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

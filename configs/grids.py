@@ -46,3 +46,34 @@ Q2_FIXED = {
     "Gaussian NB": "standardized numeric + one-hot categorical features",
     "kNN": "standardized numeric + one-hot categorical features",
 }
+
+Q3_GRIDS = {
+    "Dummy": {"grid": {"model__strategy": ["mean"]}, "scaled": False},
+    "OLS": {"grid": {}, "scaled": True},
+    "Ridge": {"grid": {"model__alpha": "logspace(-3, 3, 25)"}, "scaled": True},
+    "Lasso": {"grid": {"model__alpha": "logspace(-4, 0, 25)"}, "scaled": True},
+    "Decision Tree": {
+        "grid": {
+            "model__max_depth": [2, 4, 6, 8, 10, 12, 15, 20, None],
+            "model__min_samples_leaf": [1, 5, 20, 50],
+        },
+        "scaled": False,
+    },
+    "Random Forest": {
+        "grid": {
+            "model__max_depth": [None, 10, 20],
+            "model__max_features": [1.0, 0.5, "sqrt"],
+            "model__min_samples_leaf": [1, 5],
+        },
+        "scaled": False,
+    },
+}
+
+Q3_FIXED = {
+    "Dummy": "predicts the training mean",
+    "OLS": "StandardScaler -> LinearRegression",
+    "Ridge": "StandardScaler -> Ridge",
+    "Lasso": "StandardScaler -> Lasso, max_iter=50000",
+    "Decision Tree": "no scaling, random_state=42",
+    "Random Forest": "n_estimators=300, no scaling, random_state=42",
+}

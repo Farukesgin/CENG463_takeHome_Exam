@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Validation residuals of the Random Forest model: capped vs uncapped targets and by decile of the prediction. Residual = actual - predicted (USD).}
+\label{tab:q3_residual_summary}
+\begin{tabular}{lrrr}
+\toprule
+Group & Rows & Mean residual (USD) & MAE (USD) \\
+\midrule
+target < 5.0 & 3940 & -4327 & 31796 \\
+target >= 5.0 (capped) & 188 & 82499 & 82499 \\
+prediction decile D1 (49,039 to 100,453) & 413 & -8683 & 16156 \\
+prediction decile D2 (100,463 to 123,346) & 413 & -8383 & 21562 \\
+prediction decile D3 (123,394 to 145,363) & 413 & -9658 & 25622 \\
+prediction decile D4 (145,445 to 165,095) & 412 & -2579 & 26416 \\
+prediction decile D5 (165,123 to 188,186) & 413 & -2749 & 28939 \\
+prediction decile D6 (188,209 to 212,276) & 413 & 3070 & 35506 \\
+prediction decile D7 (212,289 to 240,980) & 412 & -2529 & 35328 \\
+prediction decile D8 (241,011 to 282,350) & 413 & 6334 & 50468 \\
+prediction decile D9 (282,831 to 348,196) & 413 & 4591 & 52301 \\
+prediction decile D10 (348,598 to 499,559) & 413 & 16845 & 48738 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Coefficients on standardized features (fitted on the training partition) and their standard deviation over 200 bootstrap resamples of the training rows (seed 42). Correlated pairs: AveRooms-AveBedrms and Latitude-Longitude.}
+\label{tab:q3_coef_stability}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Feature & OLS: coef & OLS: bootstrap std & Ridge (CV alpha=0.001): coef & Ridge (CV alpha=0.001): bootstrap std & Lasso (CV alpha=0.00464): coef & Lasso (CV alpha=0.00464): bootstrap std & Ridge (alpha=1000, illustration): coef & Ridge (alpha=1000, illustration): bootstrap std \\
+\midrule
+MedInc & 0.8448 & 0.0183 & 0.8448 & 0.0183 & 0.8222 & 0.0185 & 0.7613 & 0.0112 \\
+HouseAge & 0.1203 & 0.0085 & 0.1203 & 0.0085 & 0.1217 & 0.0081 & 0.1555 & 0.0074 \\
+AveRooms & -0.2620 & 0.0301 & -0.2620 & 0.0301 & -0.2101 & 0.0293 & -0.1095 & 0.0148 \\
+AveBedrms & 0.3023 & 0.0284 & 0.3023 & 0.0284 & 0.2492 & 0.0262 & 0.1243 & 0.0124 \\
+Population & 0.0012 & 0.0103 & 0.0012 & 0.0103 & 0.0000 & 0.0076 & 0.0148 & 0.0093 \\
+AveOccup & -0.0388 & 0.0515 & -0.0388 & 0.0515 & -0.0351 & 0.0517 & -0.0446 & 0.0477 \\
+Latitude & -0.8922 & 0.0232 & -0.8922 & 0.0232 & -0.8431 & 0.0229 & -0.4465 & 0.0093 \\
+Longitude & -0.8661 & 0.0234 & -0.8661 & 0.0234 & -0.8137 & 0.0230 & -0.4123 & 0.0108 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

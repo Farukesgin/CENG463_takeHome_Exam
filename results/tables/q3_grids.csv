@@ -1,0 +1,7 @@
+Model,Search space,Pipeline / fixed settings
+Dummy,strategy in ['mean'],predicts the training mean
+OLS,-,StandardScaler -> LinearRegression
+Ridge,"alpha in logspace(-3, 3, 25)",StandardScaler -> Ridge
+Lasso,"alpha in logspace(-4, 0, 25)","StandardScaler -> Lasso, max_iter=50000"
+Decision Tree,"max_depth in [2, 4, 6, 8, 10, 12, 15, 20, None]; min_samples_leaf in [1, 5, 20, 50]","no scaling, random_state=42"
+Random Forest,"max_depth in [None, 10, 20]; max_features in [1.0, 0.5, 'sqrt']; min_samples_leaf in [1, 5]","n_estimators=300, no scaling, random_state=42"

@@ -1,0 +1,7 @@
+Model,Best parameters,Configs,CV RMSE (USD),CV MAE (USD),CV R2,Train-fold RMSE (USD),R6
+Dummy,strategy=mean,1,"115,644 +/- 1,148","91,315",-0.0002,"115,645",
+OLS,-,1,"73,851 +/- 3,318","53,180",0.5910,"72,302",
+Ridge,alpha=0.001,25,"73,851 +/- 3,318","53,180",0.5910,"72,302",
+Lasso,alpha=0.004642,25,"73,765 +/- 2,989","53,234",0.5921,"72,378",
+Decision Tree,"max_depth=20, min_samples_leaf=20",36,"62,315 +/- 2,210","42,126",0.7090,"51,554",
+Random Forest,"max_depth=None, max_features=sqrt, min_samples_leaf=1",18,"50,305 +/- 1,405","34,038",0.8105,"18,605",selected

@@ -34,9 +34,9 @@
 \node[box, anchor=west] (rraw) at (0,-6.2) {Raw data\\20,640 rows\\8 features + target};
 \node[box, right=of rraw] (rclean) {Row-level checks (decision K3); no statistics learned};
 \node[box, right=of rclean] (rsplit) {Split 60/20/20,\\seed 42, stratified\\by 10 target\\quantile bins (K3)};
-\node[valbox, right=of rsplit] (rval) {Validation: 20\%\\model comparison, complexity curves, residual analysis};
-\node[trainbox, above=of rval] (rtrain) {Train: 60\%\\5-fold CV for tuning; pipelines fitted inside folds};
-\node[testbox, below=of rval] (rtest) {Test: 20\%\\LOCKED until freeze};
+\node[valbox, right=of rsplit] (rval) {Validation: 4,128 rows\\model comparison, complexity curves, residual analysis};
+\node[trainbox, above=of rval] (rtrain) {Train: 12,384 rows\\5-fold CV for tuning; pipelines fitted inside folds};
+\node[testbox, below=of rval] (rtest) {Test: 4,128 rows\\LOCKED until freeze};
 \node[lane, anchor=south west] (rtitle) at ([yshift=3mm]rtrain.north -| rraw.west) {Regression: California Housing (Question 3)};
 \node[freezebox, right=of rval] (rfreeze) {Freeze (F5.8)\\hyperparameters and selection rules in frozen.json; commit hash in FROZEN.lock};
 \node[box, right=of rfreeze] (rfinal) {Final test\\evaluation (F5.9)\\all frozen\\candidates,\\run once};

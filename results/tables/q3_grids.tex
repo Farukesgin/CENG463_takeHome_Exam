@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Q3 search spaces (configs/grids.py). All models use the same 5-fold KFold CV (shuffle, seed 42) on the training partition and RMSE as the selection metric.}
+\label{tab:q3_grids}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+Model & Search space & Pipeline / fixed settings \\
+\midrule
+Dummy & strategy in ['mean'] & predicts the training mean \\
+OLS & - & StandardScaler -> LinearRegression \\
+Ridge & alpha in logspace(-3, 3, 25) & StandardScaler -> Ridge \\
+Lasso & alpha in logspace(-4, 0, 25) & StandardScaler -> Lasso, max\_iter=50000 \\
+Decision Tree & max\_depth in [2, 4, 6, 8, 10, 12, 15, 20, None]; min\_samples\_leaf in [1, 5, 20, 50] & no scaling, random\_state=42 \\
+Random Forest & max\_depth in [None, 10, 20]; max\_features in [1.0, 0.5, 'sqrt']; min\_samples\_leaf in [1, 5] & n\_estimators=300, no scaling, random\_state=42 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,42 @@
+\begin{table}[htbp]
+\centering
+\caption{Complexity curves: training RMSE (model fitted on the full training partition), 5-fold CV RMSE (training partition) and validation RMSE, in USD. Extreme predictions: validation predictions below 0 or above 10 (USD 1,000,000).}
+\label{tab:q3_complexity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Curve & Complexity & Features & Train RMSE (USD) & CV RMSE (USD) & CV RMSE std (USD) & Validation RMSE (USD) & Extreme validation predictions \\
+\midrule
+Polynomial degree (OLS) & 1 & 8 & 72366 & 73851 & 3318 & 74062 & 18 \\
+Polynomial degree (OLS) & 2 & 44 & 64579 & 154230 & 171287 & 910060 & 12 \\
+Polynomial degree (OLS) & 3 & 164 & 58001 & 12964107 & 25199711 & 63280917 & 21 \\
+Polynomial degree (OLS) & 4 & 494 & 55040 & 859210573 & 1712030760 & 697721698 & 23 \\
+Tree max\_depth & 1 & NaN & 95947 & 96484 & 606 & 95413 & 0 \\
+Tree max\_depth & 2 & NaN & 85767 & 86398 & 1419 & 85579 & 0 \\
+Tree max\_depth & 3 & NaN & 78587 & 80655 & 2046 & 80042 & 0 \\
+Tree max\_depth & 4 & NaN & 73945 & 76341 & 1772 & 75695 & 0 \\
+Tree max\_depth & 5 & NaN & 69277 & 72215 & 1923 & 72385 & 0 \\
+Tree max\_depth & 6 & NaN & 65230 & 69299 & 2141 & 69002 & 0 \\
+Tree max\_depth & 7 & NaN & 61024 & 67494 & 1984 & 67844 & 0 \\
+Tree max\_depth & 8 & NaN & 55960 & 66357 & 2290 & 67134 & 0 \\
+Tree max\_depth & 9 & NaN & 50636 & 67155 & 2064 & 66709 & 0 \\
+Tree max\_depth & 10 & NaN & 45171 & 68522 & 1981 & 67120 & 0 \\
+Tree max\_depth & 11 & NaN & 40070 & 69069 & 1809 & 68937 & 0 \\
+Tree max\_depth & 12 & NaN & 34563 & 70116 & 1428 & 70729 & 0 \\
+Tree max\_depth & 13 & NaN & 29356 & 71645 & 1522 & 71808 & 0 \\
+Tree max\_depth & 14 & NaN & 24326 & 72856 & 1897 & 72397 & 0 \\
+Tree max\_depth & 15 & NaN & 19911 & 72747 & 1610 & 73652 & 0 \\
+Tree max\_depth & 16 & NaN & 15817 & 73834 & 1972 & 74917 & 0 \\
+Tree max\_depth & 17 & NaN & 12418 & 74446 & 1785 & 75463 & 0 \\
+Tree max\_depth & 18 & NaN & 9839 & 74278 & 1993 & 74975 & 0 \\
+Tree max\_depth & 19 & NaN & 7795 & 74671 & 1883 & 74562 & 0 \\
+Tree max\_depth & 20 & NaN & 6115 & 74399 & 1682 & 76000 & 0 \\
+Tree max\_depth & 21 & NaN & 4638 & 74528 & 1860 & 75624 & 0 \\
+Tree max\_depth & 22 & NaN & 3394 & 74763 & 2220 & 75737 & 0 \\
+Tree max\_depth & 23 & NaN & 2485 & 74825 & 1904 & 75162 & 0 \\
+Tree max\_depth & 24 & NaN & 1834 & 75290 & 1706 & 75848 & 0 \\
+Tree max\_depth & 25 & NaN & 1226 & 74895 & 1757 & 75526 & 0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
