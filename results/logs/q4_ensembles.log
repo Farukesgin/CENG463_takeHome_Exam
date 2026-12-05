@@ -1,42 +1,5 @@
 F4.3 random forest
-  RF best CV Macro-F1 0.6995 +/- 0.0124  class_weight=balanced_subsample, max_depth=10, max_features=0.3  (162 s)
-F4.4 boosting (staged CV)
-  staged CV: 85 fits in 553 s
-  AdaBoost: best CV Macro-F1 0.6317 at n=335, base_max_depth=1, learning_rate=1.0
-  Gradient Boosting: best CV Macro-F1 0.6619 at n=500, learning_rate=0.1, max_depth=4
-[
-  {
-    "Model": "AdaBoost",
-    "Configuration": "base_max_depth=1, learning_rate=1.0",
-    "n_estimators": 335,
-    "Staged CV Macro-F1": 0.631737,
-    "Ordinary CV Macro-F1": 0.631737,
-    "Absolute difference": 0.0
-  },
-  {
-    "Model": "AdaBoost",
-    "Configuration": "base_max_depth=1, learning_rate=0.05",
-    "n_estimators": 100,
-    "Staged CV Macro-F1": 0.6056,
-    "Ordinary CV Macro-F1": 0.6056,
-    "Absolute difference": 0.0
-  },
-  {
-    "Model": "Gradient Boosting",
-    "Configuration": "learning_rate=0.1, max_depth=4",
-    "n_estimators": 500,
-    "Staged CV Macro-F1": 0.66192,
-    "Ordinary CV Macro-F1": 0.66192,
-    "Absolute difference": 0.0
-  },
-  {
-    "Model": "Gradient Boosting",
-    "Configuration": "learning_rate=0.03, max_depth=2",
-    "n_estimators": 100,
-    "Staged CV Macro-F1": 0.619087,
-    "Ordinary CV Macro-F1": 0.619087,
-    "Absolute difference": 0.0
-  }
-]
-[q4_ensembles] total runtime: 781.2 s
-exit 0
+/home/faruk/Desktop/463 hw/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 22 leaked semlock objects to clean up at shutdown: {'/loky-289800-l4r_34dl': 1, '/loky-289800-elgo4ca5': 1, '/loky-289800-8nzh6qb8': 1, '/loky-289800-1fkd_6rx': 1, '/loky-289800-hf2it_6x': 1, '/loky-289800-pslq37o0': 1, '/loky-289800-o6wftz23': 1, '/loky-289800-53f8a5on': 1, '/loky-289800-d29tyz_j': 1, '/loky-289800-g7x67th7': 1, '/loky-289800-69kensyy': 1, '/loky-289800-woom6z9d': 1, '/loky-289800-cgazhf25': 1, '/loky-289800-2pslf2sc': 1, '/loky-289800-hw_uuvyq': 1, '/loky-289800-5b_cn28l': 1, '/loky-289800-qa4ta_ej': 1, '/loky-289800-cpuxthev': 1, '/loky-289800-6csxm64k': 1, '/loky-289800-_c8hi_g3': 1, '/loky-289800-svrnb6qh': 1, '/loky-289800-n50ji6mj': 1}
+  warnings.warn(
+/home/faruk/Desktop/463 hw/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 2 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_289800_764d7c13521244a9b7220d27141ea25f_a2deabe274554195acaaae0d3018cfa2': 1, '/dev/shm/joblib_memmapping_folder_289800_764d7c13521244a9b7220d27141ea25f_93d1c4b186694653852461112ccf6cd3': 1}
+  warnings.warn(

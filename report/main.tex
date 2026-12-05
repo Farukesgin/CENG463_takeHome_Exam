@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+% Results are produced by the code in src/ and read from ../results
+\graphicspath{{../results/figures/}}
+\newcommand{\inputtable}[1]{\input{../results/tables/#1.tex}}
+% \resultfigure[width]{file name}{caption}; label = fig:<file name>
+\newcommand{\resultfigure}[3][\linewidth]{%
+  \begin{figure}[htbp]\centering
+  \includegraphics[width=#1]{#2}
+  \caption{#3}\label{fig:#2}
+  \end{figure}}
+
+% Writing placeholders: every \todo block must be replaced by the author's own text
+\newcommand{\todo}[1]{\par\medskip\noindent\fcolorbox{red!60!black}{red!4}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{TODO (author):} #1}}\par\medskip}
+% Placeholder for results produced in a later phase
+\newcommand{\pending}[1]{\par\medskip\noindent\fcolorbox{gray}{gray!8}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{PENDING:} #1}}\par\medskip}
+
+\newcommand{\repourl}{https://github.com/Farukesgin/CENG463_takeHome_Exam}
+\renewcommand{\bibsection}{\subsection{References}}
+
+\title{CENG 463 Take-Home Midterm Report}
+\author{Faruk Kesgin\\Student ID: 300201024\\\url{\repourl}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+\input{sections/01_intro}
+\input{sections/02_data}
+\input{sections/03_methods}
+\input{sections/04_validation}
+\input{sections/05_results}
+\input{sections/06_error_analysis}
+\input{sections/07_selection}
+\input{sections/08_llm_disclosure}
+\input{sections/09_appendix}
+
+\end{document}

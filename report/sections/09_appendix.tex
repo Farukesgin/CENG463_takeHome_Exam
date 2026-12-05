@@ -1,0 +1,71 @@
+\section{References and reproducibility appendix (commands, links, configurations)}\label{sec:appendix}
+
+\bibliographystyle{plainnat}
+% Every entry was checked against its DOI or publisher page (results/logs/reference_check.json).
+% \nocite{*} keeps all checked references listed while the text is being written; remove it once
+% every reference is cited in the text.
+\nocite{*}
+\bibliography{references}
+
+\subsection{Code repository}
+
+\url{\repourl}
+
+\subsection{Reproduction commands}
+
+\begin{verbatim}
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python run_all.py                  # all phases in order
+python run_all.py --list           # list the steps
+python -m pytest                   # unit tests (preprocessing, test-set lock)
+cd report && latexmk -pdf main.tex # compile this report
+\end{verbatim}
+
+\subsection{Configuration and record files}
+
+\begin{itemize}[nosep]
+  \item \texttt{configs/grids.py}: all search spaces.
+  \item \texttt{src/config.py}: seed, paths and column lists.
+  \item \texttt{docs/PROTOCOL.md}: pre-registered protocol and selection rules R1--R6, with a
+        dated change log.
+  \item \texttt{docs/DECISIONS.md}: decision log.
+  \item \texttt{docs/LLM\_USAGE\_LOG.md}: LLM usage log (Table~\ref{tab:llm_usage}).
+  \item \texttt{data/splits/}: fixed partition indices and split summaries.
+  \item \texttt{results/env\_info.json}: computing environment (Table~\ref{tab:env}).
+\end{itemize}
+
+\inputtable{checksums}
+
+\subsection{Freeze record}
+
+\pending{Filled at the freeze (F5.8): frozen configuration file, freeze commit hash, test-run
+log.}
+
+\clearpage
+\subsection{Supplementary tables}
+
+\inputtable{q1_feature_types}
+\inputtable{q1_structural_audit}
+\inputtable{q1_numeric_train}
+\inputtable{q1_corr_pairs_train}
+\inputtable{q1_positive_rate_by_row_order}
+\inputtable{q3_structural_audit}
+\inputtable{q3_complexity}
+\inputtable{q3_learning_curves}
+\inputtable{q4_rf_grid}
+\inputtable{q4_rf_n_estimators}
+\inputtable{q4_boosting_summary}
+\inputtable{q4_staged_cv_check}
+\inputtable{q4_importance_builtin}
+\inputtable{q4_importance_permutation}
+
+\clearpage
+\subsection{Supplementary figures}
+
+\resultfigure[0.5\linewidth]{q1_target_train}{Target distribution on the classification training
+partition.}
+
+\resultfigure{q1_hist_train}{Class-wise densities of selected numeric features on the
+classification training partition.}

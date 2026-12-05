@@ -102,7 +102,8 @@ def run_rf() -> dict:
     })
     save_table(grid, name="q4_rf_grid",
                caption=f"Random forest grid ({RF_N_ESTIMATORS} trees): 5-fold stratified CV and "
-               "training-fold Macro-F1 on the training partition.", label="tab:q4_rf_grid")
+               "training-fold Macro-F1 on the training partition.", label="tab:q4_rf_grid",
+               resize=True)
 
     # n_estimators curve with warm start: OOB (training partition) and validation Macro-F1
     pre = make_preprocessor("tree").fit(X_tr)

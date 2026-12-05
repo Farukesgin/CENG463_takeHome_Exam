@@ -1,0 +1,335 @@
+{
+  "moro2014data": {
+    "source": "crossref",
+    "doi": "10.1016/j.dss.2014.03.001",
+    "type": "journal-article",
+    "title": "A data-driven approach to predict the success of bank telemarketing",
+    "authors": [
+      "Moro, Sérgio",
+      "Cortez, Paulo",
+      "Rita, Paulo"
+    ],
+    "editors": [],
+    "container": "Decision Support Systems",
+    "volume": "62",
+    "issue": null,
+    "page": "22-31",
+    "article_number": null,
+    "year": 2014,
+    "publisher": "Elsevier BV",
+    "isbn": null
+  },
+  "pace1997sparse": {
+    "source": "crossref",
+    "doi": "10.1016/S0167-7152(96)00140-X",
+    "type": "journal-article",
+    "title": "Sparse spatial autoregressions",
+    "authors": [
+      "Kelley Pace, R.",
+      "Barry, Ronald"
+    ],
+    "editors": [],
+    "container": "Statistics &amp; Probability Letters",
+    "volume": "33",
+    "issue": "3",
+    "page": "291-297",
+    "article_number": null,
+    "year": 1997,
+    "publisher": "Elsevier BV",
+    "isbn": null
+  },
+  "breiman1996bagging": {
+    "source": "crossref",
+    "doi": "10.1007/BF00058655",
+    "type": "journal-article",
+    "title": "Bagging predictors",
+    "authors": [
+      "Breiman, Leo"
+    ],
+    "editors": [],
+    "container": "Machine Learning",
+    "volume": "24",
+    "issue": "2",
+    "page": "123-140",
+    "article_number": null,
+    "year": 1996,
+    "publisher": "Springer Science and Business Media LLC",
+    "isbn": null
+  },
+  "breiman2001random": {
+    "source": "crossref",
+    "doi": "10.1023/A:1010933404324",
+    "type": "journal-article",
+    "title": "Random Forests",
+    "authors": [
+      "Breiman, Leo"
+    ],
+    "editors": [],
+    "container": "Machine Learning",
+    "volume": "45",
+    "issue": "1",
+    "page": "5-32",
+    "article_number": null,
+    "year": 2001,
+    "publisher": "Springer Science and Business Media LLC",
+    "isbn": null
+  },
+  "freund1997decision": {
+    "source": "crossref",
+    "doi": "10.1006/jcss.1997.1504",
+    "type": "journal-article",
+    "title": "A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting",
+    "authors": [
+      "Freund, Yoav",
+      "Schapire, Robert E"
+    ],
+    "editors": [],
+    "container": "Journal of Computer and System Sciences",
+    "volume": "55",
+    "issue": "1",
+    "page": "119-139",
+    "article_number": null,
+    "year": 1997,
+    "publisher": "Elsevier BV",
+    "isbn": null
+  },
+  "friedman2001greedy": {
+    "source": "crossref",
+    "doi": "10.1214/aos/1013203451",
+    "type": "journal-article",
+    "title": "Greedy function approximation: A gradient boosting machine.",
+    "authors": [
+      "Friedman, Jerome H."
+    ],
+    "editors": [],
+    "container": "The Annals of Statistics",
+    "volume": "29",
+    "issue": "5",
+    "page": "1189-1232",
+    "article_number": null,
+    "year": 2001,
+    "publisher": "Institute of Mathematical Statistics",
+    "isbn": null
+  },
+  "hoerl1970ridge": {
+    "source": "crossref",
+    "doi": "10.1080/00401706.1970.10488634",
+    "type": "journal-article",
+    "title": "Ridge Regression: Biased Estimation for Nonorthogonal Problems",
+    "authors": [
+      "Hoerl, Arthur E.",
+      "Kennard, Robert W."
+    ],
+    "editors": [],
+    "container": "Technometrics",
+    "volume": "12",
+    "issue": "1",
+    "page": "55-67",
+    "article_number": null,
+    "year": 1970,
+    "publisher": "Informa UK Limited",
+    "isbn": null
+  },
+  "tibshirani1996regression": {
+    "source": "crossref",
+    "doi": "10.1111/j.2517-6161.1996.tb02080.x",
+    "type": "journal-article",
+    "title": "Regression Shrinkage and Selection Via the Lasso",
+    "authors": [
+      "Tibshirani, Robert"
+    ],
+    "editors": [],
+    "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+    "volume": "58",
+    "issue": "1",
+    "page": "267-288",
+    "article_number": null,
+    "year": 1996,
+    "publisher": "Oxford University Press (OUP)",
+    "isbn": null
+  },
+  "hastie2009elements": {
+    "source": "crossref",
+    "doi": "10.1007/978-0-387-84858-7",
+    "type": "book",
+    "title": "The Elements of Statistical Learning",
+    "authors": [
+      "Hastie, Trevor",
+      "Tibshirani, Robert",
+      "Friedman, Jerome"
+    ],
+    "editors": [],
+    "container": "Springer Series in Statistics",
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "article_number": null,
+    "year": 2009,
+    "publisher": "Springer New York",
+    "isbn": [
+      "9780387848570",
+      "9780387848587"
+    ]
+  },
+  "kaufman2012leakage": {
+    "source": "crossref",
+    "doi": "10.1145/2382577.2382579",
+    "type": "journal-article",
+    "title": "Leakage in data mining",
+    "authors": [
+      "Kaufman, Shachar",
+      "Rosset, Saharon",
+      "Perlich, Claudia",
+      "Stitelman, Ori"
+    ],
+    "editors": [],
+    "container": "ACM Transactions on Knowledge Discovery from Data",
+    "volume": "6",
+    "issue": "4",
+    "page": "1-21",
+    "article_number": null,
+    "year": 2012,
+    "publisher": "Association for Computing Machinery (ACM)",
+    "isbn": null
+  },
+  "kapoor2023leakage": {
+    "source": "crossref",
+    "doi": "10.1016/j.patter.2023.100804",
+    "type": "journal-article",
+    "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+    "authors": [
+      "Kapoor, Sayash",
+      "Narayanan, Arvind"
+    ],
+    "editors": [],
+    "container": "Patterns",
+    "volume": "4",
+    "issue": "9",
+    "page": "100804",
+    "article_number": "100804",
+    "year": 2023,
+    "publisher": "Elsevier BV",
+    "isbn": null
+  },
+  "strobl2007bias": {
+    "source": "crossref",
+    "doi": "10.1186/1471-2105-8-25",
+    "type": "journal-article",
+    "title": "Bias in random forest variable importance measures: Illustrations, sources and a solution",
+    "authors": [
+      "Strobl, Carolin",
+      "Boulesteix, Anne-Laure",
+      "Zeileis, Achim",
+      "Hothorn, Torsten"
+    ],
+    "editors": [],
+    "container": "BMC Bioinformatics",
+    "volume": "8",
+    "issue": "1",
+    "page": null,
+    "article_number": "25",
+    "year": 2007,
+    "publisher": "Springer Science and Business Media LLC",
+    "isbn": null
+  },
+  "efron1993introduction": {
+    "source": "crossref",
+    "doi": "10.1201/9780429246593",
+    "type": "book",
+    "title": "An Introduction to the Bootstrap",
+    "authors": [
+      "Efron, Bradley",
+      "Tibshirani, R.J."
+    ],
+    "editors": [],
+    "container": "",
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "article_number": null,
+    "year": 1994,
+    "publisher": "Chapman and Hall/CRC",
+    "isbn": [
+      "9780429246593"
+    ]
+  },
+  "saito2015precision": {
+    "source": "crossref",
+    "doi": "10.1371/journal.pone.0118432",
+    "type": "journal-article",
+    "title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
+    "authors": [
+      "Saito, Takaya",
+      "Rehmsmeier, Marc"
+    ],
+    "editors": [
+      "Brock, Guy"
+    ],
+    "container": "PLOS ONE",
+    "volume": "10",
+    "issue": "3",
+    "page": "e0118432",
+    "article_number": null,
+    "year": 2015,
+    "publisher": "Public Library of Science (PLoS)",
+    "isbn": null
+  },
+  "zhu2009multi": {
+    "source": "crossref",
+    "doi": "10.4310/SII.2009.v2.n3.a8",
+    "type": "journal-article",
+    "title": "Multi-class AdaBoost",
+    "authors": [
+      "Hastie, Trevor",
+      "Rosset, Saharon",
+      "Zhu, Ji",
+      "Zou, Hui"
+    ],
+    "editors": [],
+    "container": "Statistics and Its Interface",
+    "volume": "2",
+    "issue": "3",
+    "page": "349-360",
+    "article_number": null,
+    "year": 2009,
+    "publisher": "International Press of Boston",
+    "isbn": null
+  },
+  "moro2014bank": {
+    "source": "datacite",
+    "doi": "10.24432/C5K306",
+    "title": "Bank Marketing",
+    "authors": [
+      "S. Moro, P. Rita"
+    ],
+    "publisher": "UCI Machine Learning Repository",
+    "year": 2014,
+    "type": "Dataset"
+  },
+  "pedregosa2011scikit": {
+    "source": "jmlr",
+    "url": "https://www.jmlr.org/papers/v12/pedregosa11a.html",
+    "title": "Scikit-learn: Machine Learning in Python",
+    "authors_raw": "Fabian Pedregosa, Gaël Varoquaux, Alexandre Gramfort, Vincent Michel, Bertrand Thirion, Olivier Grisel, Mathieu Blondel, Peter Prettenhofer, Ron Weiss, Vincent Dubourg, Jake Vanderplas, Alexandre Passos, David Cournapeau, Matthieu Brucher, Matthieu Perrot, Édouard Duchesnay",
+    "volume_issue_pages_year": [
+      "12",
+      "85",
+      "2825",
+      "2830",
+      "2011"
+    ]
+  },
+  "lemaitre2017imbalanced": {
+    "source": "jmlr",
+    "url": "https://www.jmlr.org/papers/v18/16-365.html",
+    "title": "Imbalanced-learn: A Python Toolbox to Tackle the Curse of Imbalanced Datasets in Machine Learning",
+    "authors_raw": "Guillaume Lemaître, Fernando Nogueira, Christos K. Aridas",
+    "volume_issue_pages_year": [
+      "18",
+      "17",
+      "1",
+      "5",
+      "2017"
+    ]
+  }
+}

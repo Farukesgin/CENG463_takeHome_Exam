@@ -21,3 +21,9 @@
 {"script": "protocol_diagram", "seconds": 0.621, "finished_utc": "2026-12-04T22:13:33+00:00"}
 {"script": "q4_trees", "seconds": 203.871, "finished_utc": "2026-12-04T22:23:17+00:00"}
 {"script": "q4_ensembles", "seconds": 781.169, "finished_utc": "2026-12-04T22:38:07+00:00"}
+{"script": "report_tables", "seconds": 0.004, "finished_utc": "2026-12-05T12:47:11+00:00"}
+{"script": "report_tables", "seconds": 0.004, "finished_utc": "2026-12-05T12:47:18+00:00"}
+{"script": "report_tables", "seconds": 0.004, "finished_utc": "2026-12-05T12:49:25+00:00"}
+{"script": "env_info", "seconds": 0.181, "finished_utc": "2026-12-05T12:50:47+00:00"}
+{"script": "report_tables", "seconds": 0.004, "finished_utc": "2026-12-05T12:50:48+00:00"}
+{"script": "report_tables", "seconds": 0.004, "finished_utc": "2026-12-05T12:52:02+00:00"}

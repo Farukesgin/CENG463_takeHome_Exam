@@ -2,6 +2,7 @@
 \centering
 \caption{Stratified vs ordinary random 60/20/20 splits on random subsamples of decreasing size (200 seeds each). Deviations pooled over the three partitions.}
 \label{tab:q1_strat_vs_random_small_n}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llrrrrr}
 \toprule
 n & Method & Mean |dev| (pp) & Max |dev| (pp) & Runs with a partition without positives & Runs that raised ValueError & Runs \\
@@ -15,5 +16,6 @@ full & random & 0.19 & 0.90 & 0 & 0 & 200 \\
 60 & stratified & 1.71 & 5.00 & 0 & 10 & 200 \\
 60 & random & 5.23 & 31.67 & 72 & 0 & 200 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}

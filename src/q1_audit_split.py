@@ -578,7 +578,8 @@ def run_strat_vs_random(n_seeds: int = 200) -> dict:
     save_table(small_df, name="q1_strat_vs_random_small_n",
                caption="Stratified vs ordinary random 60/20/20 splits on random subsamples of "
                f"decreasing size ({n_seeds} seeds each). Deviations pooled over the three partitions.",
-               label="tab:q1_strat_vs_random_small_n", float_format="%.2f")
+               label="tab:q1_strat_vs_random_small_n", float_format="%.2f",
+               resize=True)
 
     fig, axes = plt.subplots(1, 4, figsize=(11.5, 3.4), sharey=False)
     for ax, (label, n) in zip(axes, sizes):

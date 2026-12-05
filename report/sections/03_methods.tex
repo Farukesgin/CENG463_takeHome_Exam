@@ -1,0 +1,37 @@
+\section{Methods and experimental design (Questions 1--5)}\label{sec:methods}
+
+\todo{Methods overview (about 120 words). Summarize the common design: one fixed stratified
+split per task, tuning by 5-fold cross-validation on the training partition only, the validation
+partition for comparisons and analyses, pre-registered selection rules (R1--R6 in
+docs/PROTOCOL.md), and a single test evaluation after the freeze. Refer to
+Figure~\ref{fig:protocol_diagram} and Section~\ref{sec:validation}.}
+
+\subsection{Classification models (Question 2a)}\label{sec:methods_clf}
+
+\todo{Q2a (about 80 words). Logistic regression, Naive Bayes, k-nearest neighbours and the
+majority-class dummy; which representation each model uses and why (in particular the Bernoulli
+NB with quantile-binned numeric features versus Gaussian NB on standardized features, and which
+variant was finalized). Refer to Table~\ref{tab:q2_nb_representation} and
+Table~\ref{tab:q1_transform_matrix}.}
+
+\inputtable{q2_nb_representation}
+
+\subsection{Regression models (Question 3b)}\label{sec:methods_reg}
+
+\todo{Q3b (about 60 words). Dummy regressor, OLS, Ridge, Lasso, decision-tree and random-forest
+regressors; scaling inside the pipelines of the linear models only. Search spaces are in
+Table~\ref{tab:q3_grids}.}
+
+\subsection{Decision trees and ensembles (Question 4a)}\label{sec:methods_trees}
+
+\todo{Q4a (about 60 words). Decision tree, random forest, AdaBoost and gradient boosting on the
+same split, preprocessing and CV protocol as Question 2, with the strongest non-tree model of
+Question 2 as the reference (rule R3). Mention the staged CV used for boosting.}
+
+\subsection{Robustness, uncertainty, and model selection (Question 5)}\label{sec:methods_q5}
+
+\pending{Filled after Phase 5: candidate list, repeated CV design, corruption scenario and
+severities, paired bootstrap design, multi-criteria selection with weights and sensitivity
+analysis, freeze and single test evaluation.}
+
+\todo{Q5 design (about 80 words), after Phase 5.}

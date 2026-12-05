@@ -140,7 +140,8 @@ def run_threshold_oof(best: dict) -> dict:
     save_table(df, name="q2_threshold_oof",
                caption="[BONUS B2] Out-of-fold Macro-F1 on the training partition (5-fold "
                "stratified CV) at the protocol threshold 0.5 and at the best threshold. "
-               "Analysis only: the threshold is not changed.", label="tab:q2_threshold_oof")
+               "Analysis only: the threshold is not changed.", label="tab:q2_threshold_oof",
+               resize=True)
     return {"threshold_oof_B2": df.round(4).to_dict(orient="records")}
 
 
@@ -225,7 +226,8 @@ def run_error_analysis(best: dict) -> dict:
     save_table(seg_df, name="q2_error_segments",
                caption=f"Validation error rates of the {name} model by segment. FN rate = false "
                "negatives / positives in the segment; FP rate = false positives / negatives in "
-               "the segment.", label="tab:q2_error_segments", float_format="%.2f")
+               "the segment.", label="tab:q2_error_segments", float_format="%.2f",
+               resize=True)
 
     outcome = np.select([(y_va == 0) & (pred == 0), (y_va == 0) & (pred == 1),
                          (y_va == 1) & (pred == 0), (y_va == 1) & (pred == 1)],

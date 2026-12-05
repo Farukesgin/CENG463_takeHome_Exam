@@ -3,9 +3,16 @@
 Classification and regression metric helpers are added in Phases 1-3.
 """
 
+import re
+
 import pandas as pd
 
 from src.config import TABLES
+
+
+def escape_caption(text: str) -> str:
+    """Escape LaTeX special characters in plain-text captions (backslash commands are kept)."""
+    return re.sub(r"(?<!\\)([_%&#$])", r"\\\1", text)
 
 
 def save_table(
@@ -27,7 +34,7 @@ def save_table(
         index=index,
         escape=True,
         float_format=float_format,
-        caption=caption,
+        caption=escape_caption(caption),
         label=label,
         position="htbp",
     )

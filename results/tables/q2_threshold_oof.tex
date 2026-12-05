@@ -2,6 +2,7 @@
 \centering
 \caption{[BONUS B2] Out-of-fold Macro-F1 on the training partition (5-fold stratified CV) at the protocol threshold 0.5 and at the best threshold. Analysis only: the threshold is not changed.}
 \label{tab:q2_threshold_oof}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrr}
 \toprule
 Model & OOF Macro-F1 at 0.50 & Threshold with max OOF Macro-F1 & Max OOF Macro-F1 \\
@@ -10,5 +11,6 @@ Logistic Regression & 0.6678 & 0.7000 & 0.7024 \\
 Gaussian NB & 0.6723 & 0.9200 & 0.6755 \\
 kNN & 0.6520 & 0.2800 & 0.6881 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}

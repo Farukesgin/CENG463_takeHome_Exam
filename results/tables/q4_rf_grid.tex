@@ -2,6 +2,7 @@
 \centering
 \caption{Random forest grid (300 trees): 5-fold stratified CV and training-fold Macro-F1 on the training partition.}
 \label{tab:q4_rf_grid}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llllll}
 \toprule
 max\_depth & max\_features & class\_weight & CV Macro-F1 & Train Macro-F1 & Train - CV \\
@@ -25,5 +26,6 @@ None & 0.6 & balanced\_subsample & 0.6469 +/- 0.0089 & 0.9919 & 0.3450 \\
 20 & 0.3 & balanced\_subsample & 0.6709 +/- 0.0082 & 0.9765 & 0.3056 \\
 20 & 0.6 & balanced\_subsample & 0.6693 +/- 0.0077 & 0.9774 & 0.3081 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}

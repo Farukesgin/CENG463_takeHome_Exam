@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Wall-clock time of the last full run of each script on the machine in Table~\ref{tab:env} (parallel jobs where applicable).}
+\label{tab:runtimes}
+\begin{tabularx}{\textwidth}{X r l}
+\toprule
+Script (python -m src.<name>) & Wall time (s) & Last run (UTC) \\
+\midrule
+data.download\_all & 0.1 & 2026-12-03T21:28:30+00:00 \\
+env\_info & 0.2 & 2026-12-05T12:50:47+00:00 \\
+q1\_audit\_split & 27.4 & 2026-12-04T20:52:09+00:00 \\
+q1\_leakage\_demo & 32.8 & 2026-12-04T20:52:45+00:00 \\
+protocol\_diagram & 0.6 & 2026-12-04T22:13:33+00:00 \\
+q2\_classifiers & 306.8 & 2026-12-04T21:48:08+00:00 \\
+q2\_imbalance\_errors & 16.1 & 2026-12-04T21:48:36+00:00 \\
+q3\_regression & 364.2 & 2026-12-04T22:07:27+00:00 \\
+q4\_trees & 203.9 & 2026-12-04T22:23:17+00:00 \\
+q4\_ensembles & 781.2 & 2026-12-04T22:38:07+00:00 \\
+\bottomrule
+\end{tabularx}
+\end{table}

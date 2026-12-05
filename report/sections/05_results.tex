@@ -1,0 +1,153 @@
+\section{Results (properly labeled tables and plots) and interpretation}\label{sec:results}
+
+% ---------------------------------------------------------------------------
+\subsection{Classification models (Questions 2b--2d)}\label{sec:results_clf}
+
+\todo{Q2b (about 80 words). Tuning results of each model with reference to the heatmaps
+(Figure~\ref{fig:q2_tuning_heatmaps}) and Table~\ref{tab:q2_summary}; the same CV protocol for all
+candidates.}
+
+\inputtable{q2_summary}
+
+\resultfigure{q2_tuning_heatmaps}{Mean 5-fold stratified CV Macro-F1 on the training partition
+over the search grids of logistic regression, k-nearest neighbours (at the selected distance
+p) and Bernoulli Naive Bayes; bold marks the best cell.}
+
+\todo{Q2c (about 150 words). Interpret Accuracy, Macro-F1, per-class precision/recall/F1,
+confusion matrices, ROC-AUC and PR-AUC on the validation partition, and identify which measure is
+most useful for this dataset and why. Refer to Tables~\ref{tab:q2_val_metrics},
+\ref{tab:q2_per_class} and Figures~\ref{fig:q2_confusion_matrices}, \ref{fig:q2_roc_pr}.}
+
+\inputtable{q2_val_metrics}
+\inputtable{q2_per_class}
+
+\resultfigure{q2_confusion_matrices}{Confusion matrices of the finalized Q2 candidates on the
+validation partition (count and row percentage).}
+
+\resultfigure{q2_roc_pr}{ROC and precision-recall curves of the finalized Q2 candidates on the
+validation partition; the dashed line in the right panel is the positive rate.}
+
+\todo{Q2d (about 150 words). Class-wise errors, the three interventions (class weights,
+training-only oversampling, uniform class prior) and whether aggregate accuracy conceals
+important failures. Optional (bonus B2): the threshold analysis. Refer to
+Table~\ref{tab:q2_imbalance}, Figure~\ref{fig:q2_imbalance_cm} and
+Table~\ref{tab:q2_threshold_oof}.}
+
+\inputtable{q2_imbalance}
+
+\resultfigure{q2_imbalance_cm}{Validation confusion matrices before (top) and after (bottom)
+each imbalance intervention.}
+
+\inputtable{q2_threshold_oof}
+
+\resultfigure[0.7\linewidth]{q2_threshold_oof}{Out-of-fold Macro-F1 on the training partition
+as a function of the decision threshold (analysis only; the protocol threshold is 0.5).}
+
+\clearpage
+% ---------------------------------------------------------------------------
+\subsection{Regression, complexity, and regularization (Questions 3c--3e)}\label{sec:results_reg}
+
+\inputtable{q3_cv_summary}
+
+\todo{Q3c (about 150 words). Explain the training, cross-validation and validation curves for
+polynomial degree and tree depth with the bias-variance framework. Optional (bonus B3): the
+learning curves. Refer to Figures~\ref{fig:q3_complexity_curves} and \ref{fig:q3_learning_curves}
+and Table~\ref{tab:q3_complexity} (Appendix).}
+
+\resultfigure{q3_complexity_curves}{Training, 5-fold CV and validation RMSE (USD) against
+polynomial degree (OLS) and decision-tree depth.}
+
+\resultfigure[0.7\linewidth]{q3_learning_curves}{Learning curves of OLS and the random forest:
+RMSE (USD) on the training folds and on the CV folds against the number of training rows.}
+
+\todo{Q3d (about 170 words). Cross-validated choice of alpha for Ridge and Lasso; shrinkage
+versus sparsity (coefficient paths, number of non-zero coefficients, the degree-2 experiment);
+the effect of the correlated pairs AveRooms--AveBedrms and Latitude--Longitude using the
+bootstrap stability table. Refer to Figures~\ref{fig:q3_ridge_lasso_cv}, \ref{fig:q3_coef_paths}
+and Tables~\ref{tab:q3_poly2_sparsity}, \ref{tab:q3_coef_stability}.}
+
+\resultfigure{q3_ridge_lasso_cv}{Mean 5-fold CV RMSE (USD, with a +/- one standard deviation
+band) against alpha for Ridge and Lasso; the dashed line marks the selected alpha.}
+
+\resultfigure{q3_coef_paths}{Coefficient paths of Ridge and Lasso on standardized features and
+the number of non-zero Lasso coefficients against alpha (training partition).}
+
+\inputtable{q3_poly2_sparsity}
+\inputtable{q3_coef_stability}
+
+\todo{Q3e, part 1 (about 100 words). Report and interpret MAE, RMSE and R$^2$ in USD for all
+models on the training and validation partitions. Refer to Table~\ref{tab:q3_metrics} and
+Figure~\ref{fig:q3_residual_plots}. The residual investigation is in
+Section~\ref{sec:error_reg}.}
+
+\inputtable{q3_metrics}
+
+\resultfigure{q3_residual_plots}{Predicted versus actual values, residuals versus predictions
+and residual histograms on the validation partition for OLS and the random forest (rule R6).
+Orange points have a capped target (at least 5.0).}
+
+\clearpage
+% ---------------------------------------------------------------------------
+\subsection{Decision trees and ensembles (Questions 4b--4e)}\label{sec:results_trees}
+
+\todo{Q4b (about 220 words). Gini versus entropy, the effect of depth, minimum leaf size and
+cost-complexity pruning (overfitting curve), the depth-3 tree and the interpretation of the three
+decision paths. Refer to Table~\ref{tab:q4_gini_vs_entropy}, Figures~\ref{fig:q4_dt_tuning},
+\ref{fig:q4_small_tree} and Tables~\ref{tab:q4_paths}, \ref{tab:q4_small_vs_tuned}.}
+
+\inputtable{q4_gini_vs_entropy}
+
+\resultfigure{q4_dt_tuning}{Decision tree: CV Macro-F1 over max\_depth and min\_samples\_leaf
+(left) and training versus CV Macro-F1 against depth for the unpruned tree and the selected
+pruning setting (right).}
+
+\resultfigure{q4_small_tree}{Decision tree with max\_depth = 3 fitted on the training partition.
+Node values are class-weighted proportions.}
+
+\inputtable{q4_paths}
+\inputtable{q4_small_vs_tuned}
+
+\todo{Q4c (about 170 words). Random forest: effect of the number of trees, maximum depth and
+maximum features; training versus validation behaviour; how bagging and randomized feature
+selection affect variance and tree correlation. Refer to Table~\ref{tab:q4_tree_corr},
+Figure~\ref{fig:q4_rf_curves} and Tables~\ref{tab:q4_rf_grid}, \ref{tab:q4_rf_n_estimators}
+(Appendix).}
+
+\inputtable{q4_tree_corr}
+
+\resultfigure{q4_rf_curves}{Random forest: out-of-bag and validation Macro-F1 against the number
+of trees (left); mean pairwise correlation of tree predictions and Macro-F1 for different
+max\_features on the validation partition (right).}
+
+\todo{Q4d (about 150 words). Boosting: number of estimators and learning rate; sequential error
+correction versus independent bagged learners. Refer to Figure~\ref{fig:q4_boosting_curves} and
+Table~\ref{tab:q4_boosting_summary} (Appendix).}
+
+\resultfigure{q4_boosting_curves}{Mean 5-fold CV Macro-F1 (solid) and training-fold Macro-F1
+(dotted) against the number of estimators for each learning rate, AdaBoost and gradient
+boosting; the random forest out-of-bag curve is shown for reference.}
+
+\todo{Q4e, part 1 (about 120 words). Compare Macro-F1, accuracy, training time and inference time,
+including the Q2 reference model; built-in versus permutation importance on the validation
+partition. Refer to Table~\ref{tab:q4_comparison}, Figures~\ref{fig:q4_importance_builtin},
+\ref{fig:q4_importance_permutation} and Table~\ref{tab:q4_importance_rank_corr}. The misleading
+cases are discussed in Section~\ref{sec:error_importance}.}
+
+\inputtable{q4_comparison}
+
+\resultfigure{q4_importance_builtin}{Built-in (impurity-based) importance of the 15 most important
+original features (one-hot columns summed) for the four tree models.}
+
+\resultfigure{q4_importance_permutation}{Permutation importance on the validation partition (mean
+Macro-F1 drop over 10 repeats, error bar = standard deviation).}
+
+\inputtable{q4_importance_rank_corr}
+
+\clearpage
+% ---------------------------------------------------------------------------
+\subsection{Cross-validated comparison of the final candidates (Question 5a)}\label{sec:results_q5}
+
+\pending{Filled after Phase 5: repeated cross-validation of the frozen candidates (mean and
+standard deviation over folds) and the corresponding box plot.}
+
+\todo{Q5a (about 100 words), after Phase 5.}

@@ -1,0 +1,103 @@
+\section{Data audit, preprocessing, and leakage controls}\label{sec:data}
+
+\subsection{Classification data: Bank Marketing (Question 1a)}\label{sec:data_clf}
+
+\todo{Q1a (about 150 words). Domain, target, feature types, sample size and class distribution;
+missing values and ``unknown'' labels; duplicates; anomalous values (the pdays sentinel and the
+rows where pdays = 999 although previous > 0); problematic predictors (duration as a post-outcome
+variable, near-constant default, correlated socio-economic variables acting as a time proxy) and
+why each is problematic; the cleaning decisions taken before the split and their justification.
+Refer to Tables~\ref{tab:q1_dataset_summary} and \ref{tab:q1_audit_table} and
+Figures~\ref{fig:q1_positive_rate_by_row_order} and \ref{fig:q1_corr_heatmap_train}.}
+
+\inputtable{q1_dataset_summary}
+\inputtable{q1_audit_table}
+
+\resultfigure[0.75\linewidth]{q1_positive_rate_by_row_order}{Positive rate (y = yes) by decile
+of the row position in the raw file; rows are ordered by the date of the call (full raw data).}
+
+\resultfigure[0.62\linewidth]{q1_corr_heatmap_train}{Pearson correlations between the numeric
+features on the training partition.}
+
+\subsection{Partitioning: stratified versus random sampling (Question 1b)}\label{sec:split}
+
+\todo{Q1b (about 120 words). Justify the 60/20/20 train/validation/test design; compare
+stratified and ordinary random sampling with the measured class-proportion deviations (full data
+and the small-n subsamples); discuss when each approach can fail (small samples, rare classes,
+non-i.i.d.\ rows such as the time ordering in Figure~\ref{fig:q1_positive_rate_by_row_order}).
+Optional (bonus B1): what the temporal holdout in Table~\ref{tab:q1_temporal_holdout} shows.
+Refer to Tables~\ref{tab:q1_split_sizes}, \ref{tab:q1_strat_vs_random},
+\ref{tab:q1_strat_vs_random_small_n} and Figure~\ref{fig:q1_strat_vs_random}.}
+
+\inputtable{q1_split_sizes}
+\inputtable{q1_strat_vs_random}
+\inputtable{q1_strat_vs_random_small_n}
+
+\resultfigure{q1_strat_vs_random}{Absolute deviation of the positive rate of each partition from
+the overall positive rate over 200 seeds, for stratified and ordinary random 60/20/20 splits, on
+the full cleaned data and on random subsamples of 1000, 200 and 60 rows.}
+
+\inputtable{q1_temporal_holdout}
+
+\subsection{Leakage-safe preprocessing (Question 1c)}\label{sec:preprocessing}
+
+\todo{Q1c (about 90 words). Describe the pipeline (imputation and missing indicator, scaling,
+one-hot encoding with unknown categories ignored, quantile binning for Bernoulli NB) and explain
+which transformations each model family needs and why. Mention that every transformer is fitted
+on training data only (training folds within CV) and that this is unit-tested. Refer to
+Table~\ref{tab:q1_transform_matrix}.}
+
+\inputtable{q1_transform_matrix}
+
+\subsection{Controlled leakage demonstration (Question 1d)}\label{sec:leakage}
+
+\todo{Q1d (about 120 words). Describe the valid procedures (V1--V3) and the deliberately invalid
+ones (L1--L3, L2b), each labelled INVALID; report the effect on cross-validation and validation
+scores; explain why any apparent improvement is untrustworthy (including why L3 shows no gap).
+Refer to Table~\ref{tab:q1_leakage} and Figure~\ref{fig:q1_leakage}.}
+
+\inputtable{q1_leakage}
+
+\resultfigure{q1_leakage}{Macro-F1 of valid and deliberately invalid procedures: 5x3 repeated
+stratified cross-validation on the training partition and the score of the same procedure fitted
+on the training partition and evaluated on the validation partition. Hatched bars: INVALID,
+demonstration only.}
+
+\subsection{Experimental protocol and failure modes (Question 1e)}\label{sec:protocol}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/protocol_diagram.tex}}
+\caption{Experimental protocol for both tasks: row-level cleaning, fixed stratified split,
+cross-validated tuning on the training partition, analyses on the validation partition, freeze,
+and a single evaluation on the locked test partition.}
+\label{fig:protocol_diagram}
+\end{figure}
+
+\todo{Q1e (about 100 words). Explain at least three failure modes that could invalidate the
+reported results even though the code runs (for example duplicates across partitions, temporal
+drift, post-outcome features, resampling or feature selection before cross-validation). Use the
+evidence in this section. The audit table is Table~\ref{tab:q1_audit_table} and the protocol
+diagram is Figure~\ref{fig:protocol_diagram}.}
+
+\subsection{Regression data: California Housing (Question 3a)}\label{sec:data_reg}
+
+\todo{Q3a (about 130 words). Missing data, target distribution and capping, high-correlation
+predictors and VIF, outliers; justify the split (stratified by target quantile bins), the
+decisions to keep capped targets and outliers and not to transform the target, and the
+preprocessing (scaling inside the pipelines of the linear models). Refer to
+Tables~\ref{tab:q3_dataset_summary}, \ref{tab:q3_split_sizes}, \ref{tab:q3_audit} and
+Figures~\ref{fig:q3_target_hist_train}, \ref{fig:q3_corr_heatmap_train}.}
+
+\inputtable{q3_dataset_summary}
+\inputtable{q3_split_sizes}
+\inputtable{q3_audit}
+\inputtable{q3_corr_pairs_train}
+
+\resultfigure[0.6\linewidth]{q3_target_hist_train}{Distribution of the target on the training
+partition; the dashed line marks the cap at 5.0 (USD 500,000).}
+
+\resultfigure[0.55\linewidth]{q3_corr_heatmap_train}{Pearson correlations between the features
+and the target on the training partition.}
+
+\clearpage

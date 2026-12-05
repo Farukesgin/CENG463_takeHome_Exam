@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Fixed experimental protocol (pre-registered in docs/PROTOCOL.md).}
+\label{tab:q0_protocol}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X}
+\toprule
+Item & Setting \\
+\midrule
+Random seed & 42 (all estimators, splitters, resamplers, bootstrap and noise generators) \\
+Partitions & 60/20/20 train/validation/test; classification stratified by class, regression stratified by 10 target quantile bins \\
+Hyperparameter selection & 5-fold CV on the training partition only: StratifiedKFold(5, shuffle, seed 42) for classification, KFold(5, shuffle, seed 42) for regression \\
+Selection metric & Macro-F1 (classification); RMSE (regression) \\
+Finalized candidate & Per model family, the configuration with the best mean CV score, refitted on the full training partition \\
+Validation partition & Model comparison and analyses only; never used to choose hyperparameters \\
+Test partition & Locked in code until the freeze; evaluated once at the end \\
+Preprocessing & Inside scikit-learn / imbalanced-learn pipelines, fitted on training data (training folds within CV) \\
+Decision threshold & 0.5 \\
+Timing & n\_jobs = 1; fit: median of 3 runs; inference: median of 5 runs \\
+Paired bootstrap & Validation examples as sampling unit, B = 10,000, 95\% percentile interval \\
+\bottomrule
+\end{tabularx}
+\end{table}

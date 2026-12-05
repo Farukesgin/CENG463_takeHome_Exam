@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{LLM usage log (docs/LLM\_USAGE\_LOG.md), one row per working session.}
+\label{tab:llm_usage}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Date & Tool (model) & Prompt summary & Type of work \\
+\midrule
+2026-12-03 & claude.ai (Claude Opus 5.5) & claude.ai (Claude Opus 5.5) was used to explain the assignment, plan the work, and draft a project roadmap. The design suggestions in that roadmap (dataset choice, hyperparameter grids, experimental design) originated from the LLM; final decisions and all report interpretation are the author's own. & Planning \\
+2026-12-04 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``Read the roadmap, follow its working rules, start Phase 0.'' Follow-up questions: whether the assignment prescribes the datasets, what a suitable dataset needs, when the test set is separated from the other partitions, and what the bonus steps B1-B4 are. & Environment setup (Python 3.12 virtual environment, package installation and pinning); coding (data download and checksum script, environment summary script, test-set lock and its tests); reference research (verification of the UCI Bank Marketing licence and citation); explanation of dataset requirements and a list of candidate public datasets (the author made the dataset decision); explanation of the planned data-partitioning and test-lock procedure \\
+2026-12-04 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``Move to Phase 1'' (after approving the cleaning decisions K1). & Coding (structural and training-only audit, fixed stratified split, stratified vs random sampling study, temporal holdout, leakage-safe preprocessing and unit tests, leakage demonstration, protocol diagram generator, facts sheet); debugging (TikZ compilation, figure layout); writing kit preparation (assignment text, checklist, table/figure labels; no report text) \\
+2026-12-05 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``Continue with Phase 2'' (the author postponed writing the Q1 text). & Coding (search-space configuration, grid search for the Q2 classifiers, validation evaluation, imbalance interventions, out-of-fold threshold analysis, error analysis, facts sheet, early structural audit of California Housing); debugging (numpy dtype error, figure layout); writing kit preparation (no report text) \\
+2026-12-05 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``Extend the Naive Bayes grids'' and ``approve'' (decision K3), continuing with Phase 3. & Coding (grid extension rerun, regression split, training-only audit, regression model tuning, complexity and learning curves, Ridge/Lasso analyses, residual analysis, facts sheet, protocol diagram update); debugging (convergence reporting, figure formatting); writing kit preparation (no report text) \\
+2026-12-05 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``Start Phase 4'' and ``continue without waiting for commands and finish your parts of Phase 4''. & Coding (decision tree grid and decision paths, random forest grid, number-of-trees and tree-correlation studies, staged CV for boosting with a check against ordinary CV, model comparison with timing, built-in and permutation importance, misleading-importance experiments, facts sheet); debugging (feature naming bug, figure layout); writing kit preparation (no report text) \\
+2026-12-05 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``Do the tasks that do not depend on any decision now: LaTeX skeleton, reference verification, run\_all.py, README draft.'' & Coding (report support tables, run\_all.py); report scaffolding (LaTeX skeleton with placeholders, no interpretive text); reference research (verification of 18 references against Crossref, DataCite and JMLR); documentation (README draft); debugging (LaTeX compilation) \\
+\bottomrule
+\end{tabularx}
+\end{table}
