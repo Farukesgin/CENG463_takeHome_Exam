@@ -94,18 +94,22 @@ Q4_GRIDS = {
     # Boosting: staged CV, every stage up to MAX_ESTIMATORS is evaluated
     "AdaBoost": {
         "base_max_depth": [1, 2],
-        "learning_rate": [0.05, 0.1, 0.5, 1.0],
+        "learning_rate": [0.05, 0.1, 0.5, 1.0, 1.5, 2.0],  # 1.5, 2.0 added (D041)
+        "class_weight": [None, "balanced"],  # added (D041), applied via sample_weight
     },
     "Gradient Boosting": {
         "learning_rate": [0.03, 0.1, 0.3],
-        "max_depth": [2, 3, 4],
+        "max_depth": [2, 3, 4, 5, 6],  # 5, 6 added (D041)
+        "class_weight": [None, "balanced"],  # added (D041), applied via sample_weight
     },
 }
 Q4_FIXED = {
     "Decision Tree": "tree preprocessor, random_state=42",
     "Random Forest": "n_estimators=300, random_state=42",
-    "AdaBoost": "base estimator DecisionTreeClassifier, up to 500 estimators (staged CV), SAMME",
-    "Gradient Boosting": "up to 500 estimators (staged CV), random_state=42",
+    "AdaBoost": "base estimator DecisionTreeClassifier, up to 1000 estimators (staged CV), SAMME; "
+                "class weights as balanced sample weights from the training fold",
+    "Gradient Boosting": "up to 1000 estimators (staged CV), random_state=42; class weights as "
+                         "balanced sample weights from the training fold",
 }
 RF_N_ESTIMATORS = 300
-BOOSTING_MAX_ESTIMATORS = 500
+BOOSTING_MAX_ESTIMATORS = 1000  # 500 before D041

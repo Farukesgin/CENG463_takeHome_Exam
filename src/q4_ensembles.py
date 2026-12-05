@@ -8,6 +8,7 @@
 # The test partition is not used.
 
 # %%
+import itertools
 import json
 import time
 import warnings
@@ -16,7 +17,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
+from sklearn.base import BaseEstimator, ClassifierMixin, clone
 from sklearn.ensemble import AdaBoostClassifier, GradientBoostingClassifier, RandomForestClassifier
+from sklearn.utils.class_weight import compute_sample_weight
 from sklearn.metrics import f1_score
 from sklearn.model_selection import GridSearchCV, cross_val_score
 from sklearn.pipeline import Pipeline
@@ -45,14 +48,49 @@ def rf_pipeline(params: dict | None = None, n_jobs: int = 1) -> Pipeline:
     return pipe
 
 
+class ClassWeightedBooster(ClassifierMixin, BaseEstimator):
+    """Wrap a boosting classifier and pass class weights as sample weights.
+
+    AdaBoost and GradientBoosting have no class_weight argument. With
+    class_weight="balanced", balanced sample weights are computed in fit() from the
+    labels it receives (inside cross-validation: the training fold only).
+    """
+
+    def __init__(self, estimator=None, class_weight=None):
+        self.estimator = estimator
+        self.class_weight = class_weight
+
+    def fit(self, X, y):
+        y = np.asarray(y)
+        weights = compute_sample_weight(self.class_weight, y) if self.class_weight else None
+        self.estimator_ = clone(self.estimator).fit(X, y, sample_weight=weights)
+        self.classes_ = self.estimator_.classes_
+        return self
+
+    def predict(self, X):
+        return self.estimator_.predict(X)
+
+    def predict_proba(self, X):
+        return self.estimator_.predict_proba(X)
+
+    def staged_predict(self, X):
+        return self.estimator_.staged_predict(X)
+
+    @property
+    def feature_importances_(self):
+        return self.estimator_.feature_importances_
+
+
 def booster(model: str, cfg: dict, n_estimators: int = BOOSTING_MAX_ESTIMATORS):
     if model == "AdaBoost":
-        return AdaBoostClassifier(
+        base = AdaBoostClassifier(
             estimator=DecisionTreeClassifier(max_depth=cfg["base_max_depth"]),
             n_estimators=n_estimators, learning_rate=cfg["learning_rate"], random_state=SEED)
-    return GradientBoostingClassifier(n_estimators=n_estimators,
-                                      learning_rate=cfg["learning_rate"],
-                                      max_depth=cfg["max_depth"], random_state=SEED)
+    else:
+        base = GradientBoostingClassifier(n_estimators=n_estimators,
+                                          learning_rate=cfg["learning_rate"],
+                                          max_depth=cfg["max_depth"], random_state=SEED)
+    return ClassWeightedBooster(base, class_weight=cfg.get("class_weight"))
 
 
 def boosting_pipeline(model: str, cfg: dict, n_estimators: int) -> Pipeline:
@@ -208,14 +246,42 @@ def _staged_fold(model: str, cfg: dict, fold: int, tr_idx, va_idx, X, y) -> dict
             "train": pad(tr), "val": pad(va)}
 
 
+def plot_boosting_curves(long: pd.DataFrame, out: dict, rf_curve: pd.DataFrame) -> None:
+    """CV (solid) and training-fold (dotted) Macro-F1 against the number of estimators for
+    each learning rate, at the selected depth and class weighting of each boosting model."""
+    fig, axes = plt.subplots(1, 2, figsize=(12.0, 5.0), sharey=True)
+    for ax, model, depth_key in [(axes[0], "AdaBoost", "base_max_depth"),
+                                 (axes[1], "Gradient Boosting", "max_depth")]:
+        best_cfg = out[model]["best_config"]
+        for k, lr in enumerate(Q4_GRIDS[model]["learning_rate"]):
+            cfg_s = cfg_label({**best_cfg, "learning_rate": lr})
+            gg = long[(long["model"] == model) & (long["config"] == cfg_s)]
+            oscillating = float(np.abs(np.diff(gg["cv_f1_mean"].to_numpy())).max()) > 0.1
+            style = {"linewidth": 0.5, "alpha": 0.35} if oscillating else {"linewidth": 1.4}
+            label = f"CV, learning_rate={lr}" + (" (oscillates)" if oscillating else "")
+            ax.plot(gg["n_estimators"], gg["cv_f1_mean"], color=PALETTE[k], label=label, **style)
+            ax.plot(gg["n_estimators"], gg["train_f1_mean"], color=PALETTE[k], linestyle=":",
+                    linewidth=0.9, alpha=0.35 if oscillating else 0.9)
+        ax.plot(rf_curve["Trees"], rf_curve["OOB Macro-F1"], "k--o", markersize=3,
+                label="random forest, OOB (reference)")
+        ax.set_xscale("log")
+        ax.set(xlabel="Number of estimators",
+               title=f"{model}\n({depth_key}={best_cfg[depth_key]}, "
+                     f"class_weight={best_cfg.get('class_weight')}; dotted = training folds)")
+        ax.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.16),
+                  ncol=2)
+    axes[0].set_ylabel("Macro-F1")
+    fig.tight_layout()
+    save_fig(fig, "q4_boosting_curves")
+
+
 def run_boosting(rf_curve: pd.DataFrame) -> dict:
     X_tr, y_tr = load_partition("clf", "train")
     jobs = []
     for model in ["AdaBoost", "Gradient Boosting"]:
         keys = list(Q4_GRIDS[model])
-        for values in np.array(np.meshgrid(*Q4_GRIDS[model].values()), dtype=object).T.reshape(
-                -1, len(keys)):
-            cfg = {k: (v.item() if hasattr(v, "item") else v) for k, v in zip(keys, values)}
+        for values in itertools.product(*Q4_GRIDS[model].values()):
+            cfg = dict(zip(keys, values))
             for fold, (a, b) in enumerate(CV.split(X_tr, y_tr)):
                 jobs.append((model, cfg, fold, a, b))
     start = time.perf_counter()
@@ -287,36 +353,23 @@ def run_boosting(rf_curve: pd.DataFrame) -> dict:
                "number of estimators (same folds).", label="tab:q4_staged_cv_check",
                float_format="%.6f", resize=True)
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.0), sharey=True)
-    for ax, model, depth_key in [(axes[0], "AdaBoost", "base_max_depth"),
-                                 (axes[1], "Gradient Boosting", "max_depth")]:
-        bd = out[model]["best_config"][depth_key]
-        for k, lr in enumerate(Q4_GRIDS[model]["learning_rate"]):
-            cfg_s = cfg_label({kk: (bd if kk == depth_key else lr)
-                               for kk in Q4_GRIDS[model]})
-            gg = long[(long["model"] == model) & (long["config"] == cfg_s)]
-            ax.plot(gg["n_estimators"], gg["cv_f1_mean"], color=PALETTE[k],
-                    label=f"CV, learning_rate={lr}")
-            ax.plot(gg["n_estimators"], gg["train_f1_mean"], color=PALETTE[k], linestyle=":",
-                    linewidth=1)
-        ax.plot(rf_curve["Trees"], rf_curve["OOB Macro-F1"], "k--o", markersize=3,
-                label="random forest, OOB (reference)")
-        ax.set_xscale("log")
-        ax.set(xlabel="Number of estimators", title=f"{model} ({depth_key}={bd}); "
-               "dotted = training folds")
-        ax.legend(frameon=False, fontsize=7, loc="lower right")
-    axes[0].set_ylabel("Macro-F1")
-    fig.tight_layout()
-    save_fig(fig, "q4_boosting_curves")
+    plot_boosting_curves(long, out, rf_curve)
     return {"boosting": out, "boosting_search_seconds": round(seconds, 1),
             "staged_cv_check": checks.round(6).to_dict(orient="records")}
 
 
 # %%
 if __name__ == "__main__":
+    import sys
+
     with timed_run("q4_ensembles"):
-        print("F4.3 random forest")
-        facts = run_rf()
+        if "--boosting-only" in sys.argv:
+            # Re-run F4.4 only; the random forest results (deterministic) are read back.
+            facts = json.loads((config.RESULTS / "q4_ensembles_facts.json").read_text())
+            facts = {k: facts[k] for k in ("rf", "rf_n_estimators", "tree_corr")}
+        else:
+            print("F4.3 random forest")
+            facts = run_rf()
         print("F4.4 boosting (staged CV)")
         facts |= run_boosting(pd.DataFrame(facts["rf_n_estimators"]))
         (config.RESULTS / "q4_ensembles_facts.json").write_text(

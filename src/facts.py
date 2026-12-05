@@ -17,8 +17,9 @@ def _load(name: str) -> dict:
     return json.loads((config.RESULTS / name).read_text(encoding="utf-8"))
 
 
-def _table(name: str) -> pd.DataFrame:
-    return pd.read_csv(config.TABLES / f"{name}.csv")
+def _table(name: str, keep_none: bool = False) -> pd.DataFrame:
+    """Read a result table; keep_none=True keeps the literal text 'None' instead of NaN."""
+    return pd.read_csv(config.TABLES / f"{name}.csv", keep_default_na=not keep_none)
 
 
 def q1_facts() -> str:
@@ -355,7 +356,7 @@ def q4_facts() -> str:
           f"- Best {', '.join(f'{k.split(chr(95)*2)[-1]}={v}' for k, v in rf['best_params'].items())}; "
           f"CV Macro-F1 {rf['cv_f1_macro_mean']:.4f} +/- {rf['cv_f1_macro_std']:.4f}; train "
           f"{rf['train_f1_macro_mean']:.4f}; {rf['search_seconds']} s"]
-    for _, r in _table("q4_rf_grid").iterrows():
+    for _, r in _table("q4_rf_grid", keep_none=True).iterrows():
         L.append(f"  - depth {r['max_depth']}, max_features {r['max_features']}, class_weight "
                  f"{r['class_weight']}: CV {r['CV Macro-F1']}, train {r['Train Macro-F1']:.4f}, "
                  f"gap {r['Train - CV']:.4f}")
@@ -376,10 +377,12 @@ def q4_facts() -> str:
         L.append(f"- {m}: best {r['best_config']}, n_estimators {r['best_n_estimators']}; CV "
                  f"Macro-F1 {r['cv_f1_macro_mean']:.4f} +/- {r['cv_f1_macro_std']:.4f}; train "
                  f"{r['train_f1_macro_mean']:.4f}")
-    for _, r in _table("q4_boosting_summary").iterrows():
+    bs = _table("q4_boosting_summary", keep_none=True)
+    last_col = [c for c in bs.columns if c.startswith("CV Macro-F1 at ") and "best" not in c][0]
+    for _, r in bs.iterrows():
         L.append(f"  - {r['Model']} [{r['Configuration']}]: best n {r['Best n_estimators']}, CV "
-                 f"{r['CV Macro-F1 at best n']}, train {r['Train Macro-F1 at best n']:.4f}, CV at "
-                 f"500 {r['CV Macro-F1 at 500']:.4f}")
+                 f"{r['CV Macro-F1 at best n']}, train {float(r['Train Macro-F1 at best n']):.4f}, "
+                 f"{last_col} {float(r[last_col]):.4f}")
     for r in en["staged_cv_check"]:
         L.append(f"- check {r['Model']} [{r['Configuration']}] n={r['n_estimators']}: staged "
                  f"{r['Staged CV Macro-F1']:.6f} vs ordinary {r['Ordinary CV Macro-F1']:.6f}")

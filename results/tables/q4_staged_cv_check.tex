@@ -7,10 +7,10 @@
 \toprule
 Model & Configuration & n\_estimators & Staged CV Macro-F1 & Ordinary CV Macro-F1 & Absolute difference \\
 \midrule
-AdaBoost & base\_max\_depth=1, learning\_rate=1.0 & 335 & 0.631737 & 0.631737 & 0.000000 \\
-AdaBoost & base\_max\_depth=1, learning\_rate=0.05 & 100 & 0.605600 & 0.605600 & 0.000000 \\
-Gradient Boosting & learning\_rate=0.1, max\_depth=4 & 500 & 0.661920 & 0.661920 & 0.000000 \\
-Gradient Boosting & learning\_rate=0.03, max\_depth=2 & 100 & 0.619087 & 0.619087 & 0.000000 \\
+AdaBoost & base\_max\_depth=2, learning\_rate=1.5, class\_weight=balanced & 3 & 0.703272 & 0.703272 & 0.000000 \\
+AdaBoost & base\_max\_depth=1, learning\_rate=0.05, class\_weight=None & 100 & 0.605600 & 0.605600 & 0.000000 \\
+Gradient Boosting & learning\_rate=0.3, max\_depth=5, class\_weight=balanced & 2 & 0.688369 & 0.688369 & 0.000000 \\
+Gradient Boosting & learning\_rate=0.03, max\_depth=2, class\_weight=None & 100 & 0.619087 & 0.619087 & 0.000000 \\
 \bottomrule
 \end{tabular}%
 }

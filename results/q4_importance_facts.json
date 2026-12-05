@@ -7,8 +7,8 @@
       "Recall (yes)": 0.625,
       "ROC-AUC": 0.79431,
       "PR-AUC": 0.39912,
-      "Fit time (s)": 0.14746,
-      "Inference (ms / 1000 rows)": 2.11702
+      "Fit time (s)": 0.15624,
+      "Inference (ms / 1000 rows)": 2.13498
     },
     {
       "Model": "Random Forest",
@@ -17,28 +17,28 @@
       "Recall (yes)": 0.6056,
       "ROC-AUC": 0.82166,
       "PR-AUC": 0.48915,
-      "Fit time (s)": 6.4435,
-      "Inference (ms / 1000 rows)": 12.33302
+      "Fit time (s)": 6.49848,
+      "Inference (ms / 1000 rows)": 12.46105
     },
     {
       "Model": "AdaBoost",
-      "Macro-F1": 0.62498,
-      "Accuracy": 0.9003,
-      "Recall (yes)": 0.19289,
-      "ROC-AUC": 0.80759,
-      "PR-AUC": 0.47347,
-      "Fit time (s)": 7.474,
-      "Inference (ms / 1000 rows)": 35.21394
+      "Macro-F1": 0.72077,
+      "Accuracy": 0.8765,
+      "Recall (yes)": 0.57543,
+      "ROC-AUC": 0.76688,
+      "PR-AUC": 0.38101,
+      "Fit time (s)": 0.19281,
+      "Inference (ms / 1000 rows)": 2.42436
     },
     {
       "Model": "Gradient Boosting",
-      "Macro-F1": 0.66027,
-      "Accuracy": 0.89933,
-      "Recall (yes)": 0.26832,
-      "ROC-AUC": 0.81665,
-      "PR-AUC": 0.47609,
-      "Fit time (s)": 26.67911,
-      "Inference (ms / 1000 rows)": 5.05609
+      "Macro-F1": 0.70335,
+      "Accuracy": 0.85331,
+      "Recall (yes)": 0.63147,
+      "ROC-AUC": 0.81447,
+      "PR-AUC": 0.46659,
+      "Fit time (s)": 0.19952,
+      "Inference (ms / 1000 rows)": 2.03798
     },
     {
       "Model": "Gaussian NB (Q2 reference, R3)",
@@ -47,8 +47,8 @@
       "Recall (yes)": 0.44828,
       "ROC-AUC": 0.77828,
       "PR-AUC": 0.36474,
-      "Fit time (s)": 0.09179,
-      "Inference (ms / 1000 rows)": 2.40699
+      "Fit time (s)": 0.09872,
+      "Inference (ms / 1000 rows)": 2.63367
     }
   ],
   "builtin": [
@@ -56,134 +56,134 @@
       "Feature": "age",
       "Decision Tree": 0.0,
       "Random Forest": 0.05202,
-      "AdaBoost": 0.00509,
-      "Gradient Boosting": 0.07596
+      "AdaBoost": 0.0,
+      "Gradient Boosting": 0.00452
     },
     {
       "Feature": "campaign",
       "Decision Tree": 0.0,
       "Random Forest": 0.03097,
-      "AdaBoost": 0.23876,
-      "Gradient Boosting": 0.0286
+      "AdaBoost": 0.0,
+      "Gradient Boosting": 0.0079
     },
     {
       "Feature": "pdays",
       "Decision Tree": 0.03795,
       "Random Forest": 0.04878,
-      "AdaBoost": 0.08752,
-      "Gradient Boosting": 0.07453
+      "AdaBoost": 0.00947,
+      "Gradient Boosting": 0.02597
     },
     {
       "Feature": "previous",
       "Decision Tree": 0.0,
       "Random Forest": 0.01109,
       "AdaBoost": 0.0,
-      "Gradient Boosting": 0.01342
+      "Gradient Boosting": 0.0
     },
     {
       "Feature": "emp.var.rate",
       "Decision Tree": 0.0,
       "Random Forest": 0.09879,
-      "AdaBoost": 0.01748,
-      "Gradient Boosting": 0.00542
+      "AdaBoost": 0.0126,
+      "Gradient Boosting": 0.00402
     },
     {
       "Feature": "cons.price.idx",
       "Decision Tree": 0.04248,
       "Random Forest": 0.03523,
-      "AdaBoost": 0.01251,
-      "Gradient Boosting": 0.0211
+      "AdaBoost": 0.0,
+      "Gradient Boosting": 0.03985
     },
     {
       "Feature": "cons.conf.idx",
       "Decision Tree": 0.14323,
       "Random Forest": 0.05225,
-      "AdaBoost": 0.0206,
-      "Gradient Boosting": 0.04682
+      "AdaBoost": 0.25066,
+      "Gradient Boosting": 0.08855
     },
     {
       "Feature": "euribor3m",
       "Decision Tree": 0.0,
       "Random Forest": 0.19512,
-      "AdaBoost": 0.07633,
-      "Gradient Boosting": 0.11456
+      "AdaBoost": 0.05303,
+      "Gradient Boosting": 0.09192
     },
     {
       "Feature": "nr.employed",
       "Decision Tree": 0.73224,
       "Random Forest": 0.21896,
-      "AdaBoost": 0.34821,
-      "Gradient Boosting": 0.37895
+      "AdaBoost": 0.384,
+      "Gradient Boosting": 0.67759
     },
     {
       "Feature": "job",
       "Decision Tree": 0.0,
       "Random Forest": 0.04221,
-      "AdaBoost": 0.00432,
-      "Gradient Boosting": 0.04962
+      "AdaBoost": 0.0,
+      "Gradient Boosting": 0.00018
     },
     {
       "Feature": "marital",
       "Decision Tree": 0.0,
       "Random Forest": 0.01548,
       "AdaBoost": 0.0,
-      "Gradient Boosting": 0.01167
+      "Gradient Boosting": 0.0
     },
     {
       "Feature": "education",
       "Decision Tree": 0.0,
       "Random Forest": 0.03042,
       "AdaBoost": 0.0,
-      "Gradient Boosting": 0.029
+      "Gradient Boosting": 0.00055
     },
     {
       "Feature": "default",
       "Decision Tree": 0.01483,
       "Random Forest": 0.01476,
       "AdaBoost": 0.0,
-      "Gradient Boosting": 0.00516
+      "Gradient Boosting": 0.00917
     },
     {
       "Feature": "housing",
       "Decision Tree": 0.0,
       "Random Forest": 0.01224,
       "AdaBoost": 0.0,
-      "Gradient Boosting": 0.00785
+      "Gradient Boosting": 0.0
     },
     {
       "Feature": "loan",
       "Decision Tree": 0.0,
       "Random Forest": 0.01096,
       "AdaBoost": 0.0,
-      "Gradient Boosting": 0.01216
+      "Gradient Boosting": 0.0
     },
     {
       "Feature": "contact",
       "Decision Tree": 0.0,
       "Random Forest": 0.0236,
-      "AdaBoost": 0.01263,
-      "Gradient Boosting": 0.01795
+      "AdaBoost": 0.0,
+      "Gradient Boosting": 0.01118
     },
     {
       "Feature": "month",
       "Decision Tree": 0.01994,
       "Random Forest": 0.04093,
-      "AdaBoost": 0.08653,
-      "Gradient Boosting": 0.0399
+      "AdaBoost": 0.1931,
+      "Gradient Boosting": 0.02474
     },
     {
       "Feature": "day_of_week",
       "Decision Tree": 0.0,
       "Random Forest": 0.02759,
-      "AdaBoost": 0.01477,
-      "Gradient Boosting": 0.02662
+      "AdaBoost": 0.0,
+      "Gradient Boosting": 0.00152
     },
     {
       "Feature": "poutcome",
       "Decision Tree": 0.00932,
       "Random Forest": 0.03861,
-      "AdaBoost": 0.07524,
-      "Gradient Boosting": 0.04071
+      "AdaBoost": 0.09713,
+      "Gradient Boosting": 0.01235
     }
   ],
   "rank_corr": [
@@ -196,10 +196,10 @@
     },
     {
       "Model": "Gradient Boosting",
-      "Spearman rho (19 features)": 0.4561,
-      "p-value": 0.0497,
-      "Top 5 built-in": "nr.employed, euribor3m, age, pdays, job",
-      "Top 5 permutation": "nr.employed, pdays, month, contact, campaign"
+      "Spearman rho (19 features)": 0.8032,
+      "p-value": 0.0,
+      "Top 5 built-in": "nr.employed, euribor3m, cons.conf.idx, cons.price.idx, pdays",
+      "Top 5 permutation": "nr.employed, euribor3m, cons.conf.idx, pdays, month"
     }
   ],
   "m1": [
@@ -214,12 +214,12 @@
     },
     {
       "Model": "Gradient Boosting",
-      "Drop: emp.var.rate alone": -0.0025,
-      "Drop: euribor3m alone": 0.00336,
-      "Drop: nr.employed alone": 0.07657,
-      "Sum of individual drops": 0.07742,
-      "Drop: group permuted jointly": 0.09255,
-      "Joint std": 0.0041
+      "Drop: emp.var.rate alone": 0.00985,
+      "Drop: euribor3m alone": 0.03453,
+      "Drop: nr.employed alone": 0.09837,
+      "Sum of individual drops": 0.14275,
+      "Drop: group permuted jointly": 0.13786,
+      "Joint std": 0.00236
     },
     {
       "Model": "Gaussian NB (Q2 reference, R3)",
@@ -485,98 +485,98 @@
     "Gradient Boosting": [
       {
         "index": "age",
-        "mean": -0.00286,
-        "std": 0.00283
+        "mean": 0.00024,
+        "std": 0.00037
       },
       {
         "index": "campaign",
-        "mean": 0.00681,
-        "std": 0.00325
+        "mean": 0.00317,
+        "std": 0.00123
       },
       {
         "index": "pdays",
-        "mean": 0.02396,
-        "std": 0.00194
-      },
-      {
-        "index": "previous",
-        "mean": -7e-05,
-        "std": 0.00082
-      },
-      {
-        "index": "emp.var.rate",
-        "mean": -0.0025,
-        "std": 0.00146
-      },
-      {
-        "index": "cons.price.idx",
-        "mean": 0.00491,
+        "mean": 0.01399,
         "std": 0.00135
       },
       {
+        "index": "previous",
+        "mean": 0.0,
+        "std": 0.0
+      },
+      {
+        "index": "emp.var.rate",
+        "mean": 0.00985,
+        "std": 0.00072
+      },
+      {
+        "index": "cons.price.idx",
+        "mean": 0.00096,
+        "std": 0.00067
+      },
+      {
         "index": "cons.conf.idx",
-        "mean": 0.00667,
-        "std": 0.00346
+        "mean": 0.02889,
+        "std": 0.00243
       },
       {
         "index": "euribor3m",
-        "mean": 0.00336,
-        "std": 0.00376
+        "mean": 0.03453,
+        "std": 0.00269
       },
       {
         "index": "nr.employed",
-        "mean": 0.07657,
-        "std": 0.00345
+        "mean": 0.09837,
+        "std": 0.00346
       },
       {
         "index": "job",
-        "mean": 0.00044,
-        "std": 0.00287
+        "mean": 0.0,
+        "std": 0.00023
       },
       {
         "index": "marital",
-        "mean": 0.00251,
-        "std": 0.00203
+        "mean": 0.0,
+        "std": 0.0
       },
       {
         "index": "education",
-        "mean": 0.00308,
-        "std": 0.00235
+        "mean": 1e-05,
+        "std": 0.00013
       },
       {
         "index": "default",
-        "mean": -0.00128,
-        "std": 0.00217
+        "mean": 9e-05,
+        "std": 0.00149
       },
       {
         "index": "housing",
-        "mean": -0.00045,
-        "std": 0.00172
+        "mean": 0.0,
+        "std": 0.0
       },
       {
         "index": "loan",
-        "mean": 0.00136,
-        "std": 0.00125
+        "mean": 0.0,
+        "std": 0.0
       },
       {
         "index": "contact",
-        "mean": 0.01482,
-        "std": 0.00482
+        "mean": -0.00011,
+        "std": 0.00037
       },
       {
         "index": "month",
-        "mean": 0.01862,
-        "std": 0.00252
+        "mean": 0.01352,
+        "std": 0.00067
       },
       {
         "index": "day_of_week",
-        "mean": 0.00117,
-        "std": 0.00257
+        "mean": 0.0,
+        "std": 0.0
       },
       {
         "index": "poutcome",
-        "mean": 0.00128,
-        "std": 0.00212
+        "mean": 0.00523,
+        "std": 0.00106
       }
     ],
     "Gaussian NB (Q2 reference, R3)": [
