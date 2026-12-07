@@ -3,11 +3,13 @@
 Classification and regression metric helpers are added in Phases 1-3.
 """
 
+import html
 import re
 
 import pandas as pd
 
 from src.config import TABLES
+from src.utils import in_notebook
 
 
 def escape_caption(text: str) -> str:
@@ -26,7 +28,8 @@ def save_table(
 ) -> None:
     """Save a table as results/tables/<name>.csv and results/tables/<name>.tex.
 
-    resize=True scales the tabular to the text width (for wide tables).
+    resize=True scales the tabular to the text width (for wide tables). Inside a notebook
+    the table is also shown inline.
     """
     TABLES.mkdir(parents=True, exist_ok=True)
     df.to_csv(TABLES / f"{name}.csv", index=index)
@@ -43,3 +46,8 @@ def save_table(
         latex = latex.replace("\\begin{tabular}", "\\resizebox{\\textwidth}{!}{%\n\\begin{tabular}", 1)
         latex = latex.replace("\\end{tabular}", "\\end{tabular}%\n}", 1)
     (TABLES / f"{name}.tex").write_text(latex, encoding="utf-8")
+    if in_notebook():
+        from IPython.display import HTML, display
+
+        display(HTML(f"<b>Table {name}</b> (results/tables/{name}.csv, .tex): "
+                     f"{html.escape(caption)}"), df)

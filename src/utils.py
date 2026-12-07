@@ -1,7 +1,8 @@
-"""Small shared helpers: hashing and runtime logging."""
+"""Small shared helpers: hashing, runtime logging, notebook detection."""
 
 import hashlib
 import json
+import sys
 import time
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -41,3 +42,11 @@ def timed_run(script: str):
     elapsed = time.perf_counter() - start
     log_runtime(script, elapsed)
     print(f"[{script}] total runtime: {elapsed:.1f} s")
+
+
+def in_notebook() -> bool:
+    """True when the code runs inside a Jupyter kernel (the executed notebooks).
+
+    Used only to show tables and figures inline; the files written are the same.
+    """
+    return "ipykernel" in sys.modules
