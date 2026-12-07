@@ -40,3 +40,6 @@ results/facts/
 
 # Writing package for the author: copies of results and guides, Turkish, not part of the submission
 yazim_paketi/
+
+# Submission archive (built by python -m src.make_zip)
+dist/

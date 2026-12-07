@@ -2,13 +2,12 @@
 
 Author: Faruk Kesgin (student ID 300201024) · Course: CENG 463 Machine Learning
 
-This repository contains all code, configurations, results and the LaTeX report for the
-take-home midterm. It covers data preparation and leakage control (Q1), classification and
-error analysis (Q2), regression and regularization (Q3), decision trees and ensembles (Q4), and
-robustness, statistical comparison and model selection (Q5).
+Repository: https://github.com/Farukesgin/CENG463_takeHome_Exam
 
-> Draft status: Phase 5 (Q5, freeze and the single test evaluation) and the final report text
-> are not yet included. This README is completed after the final clean-environment run.
+This repository contains all code, configurations, results and the LaTeX report for the
+take-home midterm: data preparation and leakage control (Q1), classification and error analysis
+(Q2), regression and regularization (Q3), decision trees and ensembles (Q4), and robustness,
+statistical comparison and model selection with a single final test evaluation (Q5).
 
 ## Datasets
 
@@ -17,12 +16,14 @@ robustness, statistical comparison and model selection (Q5).
 | Classification (Q1, Q2, Q4, Q5) | Bank Marketing, `bank-additional-full.csv` (41,188 rows, 20 features) | UCI Machine Learning Repository, dataset 222 | CC BY 4.0. Moro, S., Rita, P., & Cortez, P. (2014). Bank Marketing [Dataset]. https://doi.org/10.24432/C5K306; Moro, S., Cortez, P., & Rita, P. (2014). A data-driven approach to predict the success of bank telemarketing. *Decision Support Systems*, 62, 22-31. https://doi.org/10.1016/j.dss.2014.03.001 |
 | Regression (Q3) | California Housing (20,640 block groups, 8 features) | `sklearn.datasets.fetch_california_housing` | Pace, R. K., & Barry, R. (1997). Sparse spatial autoregressions. *Statistics & Probability Letters*, 33(3), 291-297. https://doi.org/10.1016/S0167-7152(96)00140-X |
 
-The raw files are not stored in the repository. `python -m src.data` downloads them into
-`data/raw/` and verifies them against `data/raw/CHECKSUMS.txt` (SHA256).
+The raw files are not stored in the repository. `python -m src.data` (the first step of
+`run_all.py`) downloads them into `data/raw/` and verifies them against `data/raw/CHECKSUMS.txt`
+(SHA256). An internet connection is needed for this step and for `pip install`.
 
 ## Setup
 
-Tested with Python 3.12.15 on Linux (see `results/env_info.json`). Python 3.10 to 3.12 should work.
+Tested with Python 3.12.15 on Linux (see `results/env_info.json`); other Python versions were
+not tested.
 
 Linux / macOS:
 
@@ -40,8 +41,8 @@ py -3.12 -m venv .venv
 pip install -r requirements.txt
 ```
 
-`requirements.txt` is fully pinned (`pip freeze`). LaTeX (`latexmk`, `pdflatex`) is only needed to
-compile the report.
+`requirements.txt` is fully pinned (`pip freeze`). LaTeX (`latexmk`, `pdflatex`, `bibtex`) is
+only needed to compile the report.
 
 ## Running
 
@@ -53,34 +54,53 @@ python run_all.py --only q1_audit_split q1_leakage_demo
 python -m pytest             # unit tests
 ```
 
-Each step is a standalone script (`python -m src.<name>`) written in `# %%` cell format, so it can
-also be opened as a notebook in VS Code or Jupyter. Approximate wall times on the machine in
-`results/env_info.json` (16 logical cores):
+Each step is a standalone script (`python -m src.<name>`) in `# %%` cell format. The folder
+`notebooks/` holds the same scripts as executed Jupyter notebooks (created with `jupytext` and
+executed with `nbconvert` in a clean clone of this repository).
 
-| Step | Content | Time |
-|---|---|---|
-| `data`, `env_info` | download and checks, environment record | < 1 min |
-| `q1_audit_split`, `q1_leakage_demo` | Q1 audit, split, sampling study, leakage demo | about 1 min |
-| `q2_classifiers`, `q2_imbalance_errors` | Q2 grid searches, evaluation, imbalance, errors | about 6 min |
-| `q3_regression` | Q3 regression | about 6 min |
-| `q4_trees`, `q4_ensembles`, `q4_importance` | Q4 trees, ensembles, importance | about 25 min |
+Approximate wall times on the machine in `results/env_info.json` (16 logical cores) are listed
+in `results/logs/runtimes.jsonl` and in Table `tab:runtimes` of the report. The longest step is
+`q4_ensembles` (boosting staged cross-validation, about 75 minutes); a complete run takes about
+1.5 to 2 hours.
+
+## Test-set lock, freeze and the single test evaluation
+
+- `src/data.py: load_split(..., "test")` raises an error unless `FROZEN.lock` exists. No other
+  code reads the split index files (checked by `tests/test_lock.py`).
+- All hyperparameters, the decision threshold (0.5), the refit policy (training plus validation)
+  and the selected models were frozen in `configs/frozen.json` before the test partition was
+  opened. `FROZEN.lock` records the freeze commit and the SHA256 of `configs/frozen.json`.
+- `python -m src.final_test` evaluated all frozen candidates once on the test partition; the
+  run is recorded in `results/logs/TEST_RUN_LOG.json` (`run_count = 1`). The script refuses a
+  second evaluation and refuses to run if `configs/frozen.json` changed.
+- `python -m src.final_test --reproduce` (used by `run_all.py`) re-computes the recorded test
+  metrics and compares them with the saved tables without writing anything.
 
 ## Repository layout
 
 ```
 configs/grids.py        all search spaces
+configs/mcda.json       multi-criteria inputs set by the author (ordinal scores, weights)
+configs/frozen.json     frozen configuration used for the single test evaluation
+FROZEN.lock             freeze commit and checksum of configs/frozen.json
 src/config.py           seed (42), paths, column lists
 src/data.py             download, cleaning, fixed splits, test-set lock (load_split)
 src/preprocess.py       leakage-safe preprocessing pipelines (linear / nb / tree)
-src/q1_*.py ... q4_*.py one script per analysis step
+src/q1_*.py ... q5_*.py one script per analysis step
+src/freeze.py           writes configs/frozen.json and FROZEN.lock
+src/final_test.py       single final test evaluation (and --reproduce)
 src/report_tables.py    report support tables
+src/facts.py            collects result numbers into internal fact sheets for the author
+                        (output not part of the submission)
+src/make_zip.py         builds and checks the submission archive (python -m src.make_zip)
 src/protocol_diagram.py TikZ protocol diagram
 tests/                  unit tests: preprocessing fitted on training data only, test-set lock
+notebooks/              executed notebooks of the analysis scripts
 data/splits/            fixed partition indices (.npy) and split summaries
 results/tables/         every table as .csv and .tex
 results/figures/        every figure as .png (300 dpi) and .pdf
-results/logs/           script runtimes and run logs
-docs/PROTOCOL.md        pre-registered protocol and selection rules (with change log)
+results/logs/           script runtimes, run logs, reference check, TEST_RUN_LOG.json
+docs/PROTOCOL.md        pre-registered protocol and selection rules (with dated change log)
 docs/DECISIONS.md       decision log
 docs/LLM_USAGE_LOG.md   LLM usage log
 report/                 LaTeX source (main.tex, sections/, references.bib) and main.pdf
@@ -91,14 +111,15 @@ run_all.py              runs everything in order
 
 | Report section | Main outputs |
 |---|---|
+| 1 Introduction | `q0_datasets` |
 | 2 Data audit, preprocessing, leakage | `q1_*` tables and figures, `q3_dataset_summary`, `q3_audit`, protocol diagram |
 | 3 Methods | `q2_nb_representation`, search-space tables |
 | 4 Validation scheme, grids, seeds, environment | `q0_protocol`, `q2_grids`, `q3_grids`, `q4_grids`, `env`, `runtimes` |
-| 5 Results | `q2_*`, `q3_*`, `q4_*` metrics, curves and importance |
-| 6 Error analysis, robustness, uncertainty | `q2_error_*`, `q3_top_residuals`, `q4_misleading_*` |
-| 7 Final selection and test evaluation | Phase 5 outputs |
+| 5 Results | `q2_*`, `q3_*`, `q4_*` metrics, curves and importance; `q5_cv` |
+| 6 Error analysis, robustness, uncertainty, limitations | `q2_error_*`, `q3_top_residuals`, `q4_misleading_*`, `q5_robustness`, `q5_bootstrap` |
+| 7 Final selection and test evaluation | `q5_cost`, `q5_mcda`, `q5_sensitivity`, `q5_final_test`, `q5_val_vs_test`, `q3_final_test` |
 | 8 LLM Usage Disclosure | `llm_usage` (from `docs/LLM_USAGE_LOG.md`) |
-| 9 References and appendix | `references.bib`, `checksums`, supplementary tables |
+| 9 References and appendix | `references.bib`, `checksums`, `freeze_record`, supplementary tables |
 
 ## Experimental protocol (summary)
 
@@ -107,15 +128,21 @@ run_all.py              runs everything in order
 - Hyperparameters are chosen only by 5-fold cross-validation on the training partition; all
   preprocessing is fitted inside pipelines (training folds only).
 - The validation partition is used for comparisons and analyses, never for tuning.
-- **Test-set lock:** `src/data.py: load_split(..., "test")` raises an error unless `FROZEN.lock`
-  exists. No other code reads the split index files (checked by `tests/test_lock.py`). The test
-  partition is evaluated once, after the freeze.
-- Full protocol, selection rules and dated changes: `docs/PROTOCOL.md`; all decisions:
-  `docs/DECISIONS.md`.
+- The full protocol, the selection rules R1-R6 and every dated change are in `docs/PROTOCOL.md`;
+  all decisions are in `docs/DECISIONS.md`.
+
+## Reproducibility notes
+
+- All model results are deterministic given the seed. Timing measurements (fit and inference
+  times) vary between runs and machines; the multi-criteria scores that use them can therefore
+  differ slightly in a re-run, while the frozen configuration and the test evaluation do not
+  change.
+- The clean-environment check (fresh clone, new virtual environment, `pip install -r
+  requirements.txt`, `python run_all.py`) is described in `docs/DECISIONS.md`.
 
 ## LLM usage
 
 LLM assistance (claude.ai for planning, Claude Code for coding, debugging, environment setup,
 running experiments, reference checks and consistency checks) is recorded in
-`docs/LLM_USAGE_LOG.md` and disclosed in Section 8 of the report. The scientific interpretation in
-the report is the author's own.
+`docs/LLM_USAGE_LOG.md` and disclosed in Section 8 of the report. The scientific interpretation
+in the report is the author's own.
