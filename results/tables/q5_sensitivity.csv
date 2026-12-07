@@ -1,0 +1,16 @@
+Changed weight,Factor,Winner,Runner-up,Winner margin,Winner changes
+performance,0.5,Decision Tree,AdaBoost,0.1297961866782228,no
+performance,1.5,Decision Tree,AdaBoost,0.04979468000770404,no
+robustness,0.5,Decision Tree,AdaBoost,0.09868626556181459,no
+robustness,1.5,Decision Tree,AdaBoost,0.06797538758744537,no
+interpretability,0.5,Decision Tree,AdaBoost,0.06815706235233676,no
+interpretability,1.5,Decision Tree,AdaBoost,0.09353049551247561,no
+training_cost,0.5,Decision Tree,AdaBoost,0.08375028598879142,no
+training_cost,1.5,Decision Tree,AdaBoost,0.07993564537829378,no
+inference_cost,0.5,Decision Tree,AdaBoost,0.08497091808253388,no
+inference_cost,1.5,Decision Tree,AdaBoost,0.07892208873658657,no
+complexity,0.5,Decision Tree,AdaBoost,0.03346871860622269,no
+complexity,1.5,Decision Tree,AdaBoost,0.12551931683420137,no
+Performance only,,Random Forest,AdaBoost,0.227916666666666,yes
+Equal weights,,Decision Tree,Gaussian NB,0.13791671970321495,no
+Interpretability-weighted (0.50),,Decision Tree,AdaBoost,0.15105604863288924,no

@@ -474,5 +474,263 @@
       "Training cost: fit time in s (lower better)": 0.20772,
       "Inference cost: ms per 1000 rows (lower better)": 2.08146
     }
+  ],
+  "mcda": [
+    {
+      "Model": "Decision Tree",
+      "performance": 0.6843,
+      "robustness": 0.68521,
+      "interpretability": 5,
+      "training_cost": 0.14805,
+      "inference_cost": 1.99772,
+      "complexity": 1,
+      "performance (normalized)": 0.66188,
+      "robustness (normalized)": 0.91469,
+      "interpretability (normalized)": 1.0,
+      "training_cost (normalized)": 0.98849,
+      "inference_cost (normalized)": 1.0,
+      "complexity (normalized)": 1.0,
+      "Weighted score": 0.84711,
+      "Rank": 1
+    },
+    {
+      "Model": "AdaBoost",
+      "performance": 0.68959,
+      "robustness": 0.69033,
+      "interpretability": 4,
+      "training_cost": 0.18167,
+      "inference_cost": 2.426,
+      "complexity": 3,
+      "performance (normalized)": 0.77208,
+      "robustness (normalized)": 0.98491,
+      "interpretability (normalized)": 0.75,
+      "training_cost (normalized)": 0.98294,
+      "inference_cost (normalized)": 0.97854,
+      "complexity (normalized)": 0.0,
+      "Weighted score": 0.76532,
+      "Rank": 2
+    },
+    {
+      "Model": "Random Forest",
+      "performance": 0.70053,
+      "robustness": 0.69143,
+      "interpretability": 1,
+      "training_cost": 6.13623,
+      "inference_cost": 12.25624,
+      "complexity": 2,
+      "performance (normalized)": 1.0,
+      "robustness (normalized)": 1.0,
+      "interpretability (normalized)": 0.0,
+      "training_cost (normalized)": 0.0,
+      "inference_cost (normalized)": 0.48602,
+      "complexity (normalized)": 0.5,
+      "Weighted score": 0.6986,
+      "Rank": 3
+    },
+    {
+      "Model": "Gaussian NB",
+      "performance": 0.67138,
+      "robustness": 0.66372,
+      "interpretability": 4,
+      "training_cost": 0.09541,
+      "inference_cost": 2.44232,
+      "complexity": 1,
+      "performance (normalized)": 0.39271,
+      "robustness (normalized)": 0.61994,
+      "interpretability (normalized)": 0.75,
+      "training_cost (normalized)": 0.99718,
+      "inference_cost (normalized)": 0.97772,
+      "complexity (normalized)": 1.0,
+      "Weighted score": 0.6412,
+      "Rank": 4
+    },
+    {
+      "Model": "Gradient Boosting",
+      "performance": 0.68413,
+      "robustness": 0.67441,
+      "interpretability": 3,
+      "training_cost": 0.20772,
+      "inference_cost": 2.08146,
+      "complexity": 3,
+      "performance (normalized)": 0.65833,
+      "robustness (normalized)": 0.76656,
+      "interpretability (normalized)": 0.5,
+      "training_cost (normalized)": 0.97864,
+      "inference_cost (normalized)": 0.9958,
+      "complexity (normalized)": 0.0,
+      "Weighted score": 0.64016,
+      "Rank": 5
+    },
+    {
+      "Model": "Logistic Regression",
+      "performance": 0.66907,
+      "robustness": 0.62458,
+      "interpretability": 4,
+      "training_cost": 1.52701,
+      "inference_cost": 2.99241,
+      "complexity": 1,
+      "performance (normalized)": 0.34458,
+      "robustness (normalized)": 0.08312,
+      "interpretability (normalized)": 0.75,
+      "training_cost (normalized)": 0.76086,
+      "inference_cost (normalized)": 0.95016,
+      "complexity (normalized)": 1.0,
+      "Weighted score": 0.50002,
+      "Rank": 6
+    },
+    {
+      "Model": "kNN",
+      "performance": 0.65253,
+      "robustness": 0.61852,
+      "interpretability": 2,
+      "training_cost": 0.07833,
+      "inference_cost": 21.95663,
+      "complexity": 2,
+      "performance (normalized)": 0.0,
+      "robustness (normalized)": 0.0,
+      "interpretability (normalized)": 0.25,
+      "training_cost (normalized)": 1.0,
+      "inference_cost (normalized)": 0.0,
+      "complexity (normalized)": 0.5,
+      "Weighted score": 0.1375,
+      "Rank": 7
+    }
+  ],
+  "mcda_summary": {
+    "winner (R5)": "Decision Tree",
+    "runner-up": "AdaBoost",
+    "margin": 0.0818,
+    "OAT changes winner": 0,
+    "Monte Carlo win frequency": {
+      "Decision Tree": 0.9439,
+      "AdaBoost": 0.0438,
+      "Random Forest": 0.0123,
+      "kNN": 0.0,
+      "Gaussian NB": 0.0,
+      "Logistic Regression": 0.0,
+      "Gradient Boosting": 0.0
+    }
+  },
+  "sensitivity": [
+    {
+      "Changed weight": "performance",
+      "Factor": 0.5,
+      "Winner": "Decision Tree",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.1298,
+      "Winner changes": "no"
+    },
+    {
+      "Changed weight": "performance",
+      "Factor": 1.5,
+      "Winner": "Decision Tree",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.04979,
+      "Winner changes": "no"
+    },
+    {
+      "Changed weight": "robustness",
+      "Factor": 0.5,
+      "Winner": "Decision Tree",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.09869,
+      "Winner changes": "no"
+    },
+    {
+      "Changed weight": "robustness",
+      "Factor": 1.5,
+      "Winner": "Decision Tree",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.06798,
+      "Winner changes": "no"
+    },
+    {
+      "Changed weight": "interpretability",
+      "Factor": 0.5,
+      "Winner": "Decision Tree",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.06816,
+      "Winner changes": "no"
+    },
+    {
+      "Changed weight": "interpretability",
+      "Factor": 1.5,
+      "Winner": "Decision Tree",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.09353,
+      "Winner changes": "no"
+    },
+    {
+      "Changed weight": "training_cost",
+      "Factor": 0.5,
+      "Winner": "Decision Tree",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.08375,
+      "Winner changes": "no"
+    },
+    {
+      "Changed weight": "training_cost",
+      "Factor": 1.5,
+      "Winner": "Decision Tree",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.07994,
+      "Winner changes": "no"
+    },
+    {
+      "Changed weight": "inference_cost",
+      "Factor": 0.5,
+      "Winner": "Decision Tree",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.08497,
+      "Winner changes": "no"
+    },
+    {
+      "Changed weight": "inference_cost",
+      "Factor": 1.5,
+      "Winner": "Decision Tree",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.07892,
+      "Winner changes": "no"
+    },
+    {
+      "Changed weight": "complexity",
+      "Factor": 0.5,
+      "Winner": "Decision Tree",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.03347,
+      "Winner changes": "no"
+    },
+    {
+      "Changed weight": "complexity",
+      "Factor": 1.5,
+      "Winner": "Decision Tree",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.12552,
+      "Winner changes": "no"
+    },
+    {
+      "Changed weight": "Performance only",
+      "Factor": NaN,
+      "Winner": "Random Forest",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.22792,
+      "Winner changes": "yes"
+    },
+    {
+      "Changed weight": "Equal weights",
+      "Factor": NaN,
+      "Winner": "Decision Tree",
+      "Runner-up": "Gaussian NB",
+      "Winner margin": 0.13792,
+      "Winner changes": "no"
+    },
+    {
+      "Changed weight": "Interpretability-weighted (0.50)",
+      "Factor": NaN,
+      "Winner": "Decision Tree",
+      "Runner-up": "AdaBoost",
+      "Winner margin": 0.15106,
+      "Winner changes": "no"
+    }
   ]
 }

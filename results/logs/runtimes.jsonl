@@ -33,3 +33,4 @@
 {"script": "report_tables", "seconds": 0.002, "finished_utc": "2026-12-05T18:00:20+00:00"}
 {"script": "report_tables", "seconds": 0.002, "finished_utc": "2026-12-05T18:02:43+00:00"}
 {"script": "q5_selection", "seconds": 85.967, "finished_utc": "2026-12-07T17:21:56+00:00"}
+{"script": "q5_mcda", "seconds": 0.419, "finished_utc": "2026-12-07T17:27:02+00:00"}

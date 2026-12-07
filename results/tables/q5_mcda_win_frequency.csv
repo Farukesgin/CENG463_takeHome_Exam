@@ -1,0 +1,8 @@
+Model,Win frequency
+Decision Tree,0.9439
+AdaBoost,0.0438
+Random Forest,0.0123
+kNN,0.0
+Gaussian NB,0.0
+Logistic Regression,0.0
+Gradient Boosting,0.0

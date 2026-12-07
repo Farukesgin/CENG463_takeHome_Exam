@@ -1,0 +1,41 @@
+{
+  "decision": "K5c, decided by the author on 2026-12-07 before the MCDA result was computed",
+  "interpretability_scale": {
+    "5": "the whole model can be read at once",
+    "4": "the global structure can be read with some effort",
+    "3": "a small additive tree model",
+    "2": "only local explanations (neighbours)",
+    "1": "only post-hoc explanations"
+  },
+  "interpretability_scores": {
+    "Decision Tree": 5,
+    "Logistic Regression": 4,
+    "Gaussian NB": 4,
+    "AdaBoost": 4,
+    "Gradient Boosting": 3,
+    "kNN": 2,
+    "Random Forest": 1
+  },
+  "complexity_scale": {
+    "1": "one standard estimator",
+    "2": "standard estimator with a large artefact or the full training set kept for prediction",
+    "3": "needs custom code (class weights through a sample-weight wrapper)"
+  },
+  "complexity_scores": {
+    "Logistic Regression": 1,
+    "Gaussian NB": 1,
+    "Decision Tree": 1,
+    "kNN": 2,
+    "Random Forest": 2,
+    "AdaBoost": 3,
+    "Gradient Boosting": 3
+  },
+  "weights": {
+    "performance": 0.40,
+    "robustness": 0.20,
+    "interpretability": 0.15,
+    "training_cost": 0.05,
+    "inference_cost": 0.10,
+    "complexity": 0.10
+  }
+}
