@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Validation Macro-F1 (mean +/- std over five corruption seeds) when a share of all input cells is set missing completely at random; identical masks for every model, models fitted on the clean training partition. Normalized AUC = area under the mean curve divided by the severity range (0 to 0.5).}
+\label{tab:q5_robustness}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllllrr}
+\toprule
+Model & 0\% & 10\% & 20\% & 30\% & 50\% & Relative drop at 50\% (\%) & Normalized AUC \\
+\midrule
+Logistic Regression & 0.6828 +/- 0.0000 & 0.6529 +/- 0.0012 & 0.6281 +/- 0.0028 & 0.6104 +/- 0.0049 & 0.5850 +/- 0.0047 & 14.3247 & 0.6246 \\
+Gaussian NB & 0.6741 +/- 0.0000 & 0.6737 +/- 0.0024 & 0.6694 +/- 0.0031 & 0.6639 +/- 0.0064 & 0.6427 +/- 0.0103 & 4.6580 & 0.6637 \\
+kNN & 0.6587 +/- 0.0000 & 0.6449 +/- 0.0043 & 0.6273 +/- 0.0057 & 0.6139 +/- 0.0092 & 0.5703 +/- 0.0088 & 13.4223 & 0.6185 \\
+Decision Tree & 0.7051 +/- 0.0000 & 0.6993 +/- 0.0028 & 0.6913 +/- 0.0014 & 0.6818 +/- 0.0048 & 0.6601 +/- 0.0069 & 6.3769 & 0.6852 \\
+Random Forest & 0.7171 +/- 0.0000 & 0.7118 +/- 0.0014 & 0.7027 +/- 0.0018 & 0.6898 +/- 0.0045 & 0.6494 +/- 0.0094 & 9.4410 & 0.6914 \\
+AdaBoost & 0.7208 +/- 0.0000 & 0.7102 +/- 0.0030 & 0.6973 +/- 0.0025 & 0.6850 +/- 0.0073 & 0.6562 +/- 0.0083 & 8.9558 & 0.6903 \\
+Gradient Boosting & 0.7034 +/- 0.0000 & 0.6952 +/- 0.0031 & 0.6851 +/- 0.0011 & 0.6705 +/- 0.0043 & 0.6344 +/- 0.0075 & 9.8069 & 0.6744 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

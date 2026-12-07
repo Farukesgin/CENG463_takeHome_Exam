@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Training and inference cost of the seven candidates: fit on the full training partition with n\_jobs = 1 (median of 3 runs); predict\_proba on the validation partition (median of 5 runs, scaled to 1000 rows).}
+\label{tab:q5_cost}
+\begin{tabular}{lrr}
+\toprule
+Model & Fit time (s) & Inference (ms / 1000 rows) \\
+\midrule
+Logistic Regression & 1.5270 & 2.9924 \\
+Gaussian NB & 0.0954 & 2.4423 \\
+kNN & 0.0783 & 21.9566 \\
+Decision Tree & 0.1481 & 1.9977 \\
+Random Forest & 6.1362 & 12.2562 \\
+AdaBoost & 0.1817 & 2.4260 \\
+Gradient Boosting & 0.2077 & 2.0815 \\
+\bottomrule
+\end{tabular}
+\end{table}

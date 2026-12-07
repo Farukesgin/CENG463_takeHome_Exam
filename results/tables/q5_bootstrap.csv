@@ -1,0 +1,4 @@
+Setting,Sampling unit,B,n,Observed difference,Bootstrap mean,95% CI low,95% CI high,Share of resamples with difference <= 0
+"Validation, ordinary bootstrap",example,10000,8235,0.043035085594862355,0.04297100218442662,0.02982437730699632,0.05644676802017862,0.0
+"Validation, class-stratified bootstrap [BONUS B4]",example,10000,8235,0.043035085594862355,0.04300549557962395,0.030138502344032477,0.056449334441410155,0.0
+"Training out-of-fold predictions, ordinary bootstrap",example,10000,24705,0.02722408151907807,0.027318466751352015,0.019926958193860683,0.03464694559145529,0.0

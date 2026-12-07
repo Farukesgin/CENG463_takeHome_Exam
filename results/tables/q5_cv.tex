@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Repeated stratified cross-validation (5 folds x 3 repeats, seed 42) of the seven frozen candidates on the training partition; all models use the same 15 folds.}
+\label{tab:q5_cv}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Macro-F1 mean & Macro-F1 std & Macro-F1 min & Macro-F1 max & Accuracy mean & Accuracy std \\
+\midrule
+Logistic Regression & 0.6691 & 0.0065 & 0.6588 & 0.6825 & 0.8240 & 0.0040 \\
+Gaussian NB & 0.6714 & 0.0086 & 0.6523 & 0.6836 & 0.8628 & 0.0037 \\
+kNN & 0.6525 & 0.0083 & 0.6379 & 0.6662 & 0.8961 & 0.0020 \\
+Decision Tree & 0.6843 & 0.0086 & 0.6724 & 0.7029 & 0.8431 & 0.0055 \\
+Random Forest & 0.7005 & 0.0086 & 0.6896 & 0.7232 & 0.8613 & 0.0051 \\
+AdaBoost & 0.6896 & 0.0346 & 0.6003 & 0.7205 & 0.8524 & 0.0407 \\
+Gradient Boosting & 0.6841 & 0.0129 & 0.6519 & 0.7142 & 0.8425 & 0.0114 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

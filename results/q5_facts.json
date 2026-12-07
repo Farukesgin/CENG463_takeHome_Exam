@@ -1,0 +1,478 @@
+{
+  "repeated_cv": [
+    {
+      "Model": "Logistic Regression",
+      "Macro-F1 mean": 0.66907,
+      "Macro-F1 std": 0.00646,
+      "Macro-F1 min": 0.65883,
+      "Macro-F1 max": 0.6825,
+      "Accuracy mean": 0.82396,
+      "Accuracy std": 0.00396
+    },
+    {
+      "Model": "Gaussian NB",
+      "Macro-F1 mean": 0.67138,
+      "Macro-F1 std": 0.00862,
+      "Macro-F1 min": 0.65235,
+      "Macro-F1 max": 0.68356,
+      "Accuracy mean": 0.86283,
+      "Accuracy std": 0.00366
+    },
+    {
+      "Model": "kNN",
+      "Macro-F1 mean": 0.65253,
+      "Macro-F1 std": 0.0083,
+      "Macro-F1 min": 0.63786,
+      "Macro-F1 max": 0.66621,
+      "Accuracy mean": 0.89607,
+      "Accuracy std": 0.00203
+    },
+    {
+      "Model": "Decision Tree",
+      "Macro-F1 mean": 0.6843,
+      "Macro-F1 std": 0.00855,
+      "Macro-F1 min": 0.67235,
+      "Macro-F1 max": 0.7029,
+      "Accuracy mean": 0.84308,
+      "Accuracy std": 0.00549
+    },
+    {
+      "Model": "Random Forest",
+      "Macro-F1 mean": 0.70053,
+      "Macro-F1 std": 0.00856,
+      "Macro-F1 min": 0.6896,
+      "Macro-F1 max": 0.72318,
+      "Accuracy mean": 0.8613,
+      "Accuracy std": 0.00513
+    },
+    {
+      "Model": "AdaBoost",
+      "Macro-F1 mean": 0.68959,
+      "Macro-F1 std": 0.03457,
+      "Macro-F1 min": 0.60028,
+      "Macro-F1 max": 0.72049,
+      "Accuracy mean": 0.85242,
+      "Accuracy std": 0.04069
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Macro-F1 mean": 0.68413,
+      "Macro-F1 std": 0.01294,
+      "Macro-F1 min": 0.6519,
+      "Macro-F1 max": 0.71416,
+      "Accuracy mean": 0.84254,
+      "Accuracy std": 0.01139
+    }
+  ],
+  "R4_pair": {
+    "ensemble": "Random Forest",
+    "linear_probabilistic": "Gaussian NB"
+  },
+  "robustness": [
+    {
+      "Model": "Logistic Regression",
+      "0%": "0.6828 +/- 0.0000",
+      "10%": "0.6529 +/- 0.0012",
+      "20%": "0.6281 +/- 0.0028",
+      "30%": "0.6104 +/- 0.0049",
+      "50%": "0.5850 +/- 0.0047",
+      "Relative drop at 50% (%)": 14.32472,
+      "Normalized AUC": 0.62458
+    },
+    {
+      "Model": "Gaussian NB",
+      "0%": "0.6741 +/- 0.0000",
+      "10%": "0.6737 +/- 0.0024",
+      "20%": "0.6694 +/- 0.0031",
+      "30%": "0.6639 +/- 0.0064",
+      "50%": "0.6427 +/- 0.0103",
+      "Relative drop at 50% (%)": 4.65797,
+      "Normalized AUC": 0.66372
+    },
+    {
+      "Model": "kNN",
+      "0%": "0.6587 +/- 0.0000",
+      "10%": "0.6449 +/- 0.0043",
+      "20%": "0.6273 +/- 0.0057",
+      "30%": "0.6139 +/- 0.0092",
+      "50%": "0.5703 +/- 0.0088",
+      "Relative drop at 50% (%)": 13.4223,
+      "Normalized AUC": 0.61852
+    },
+    {
+      "Model": "Decision Tree",
+      "0%": "0.7051 +/- 0.0000",
+      "10%": "0.6993 +/- 0.0028",
+      "20%": "0.6913 +/- 0.0014",
+      "30%": "0.6818 +/- 0.0048",
+      "50%": "0.6601 +/- 0.0069",
+      "Relative drop at 50% (%)": 6.37692,
+      "Normalized AUC": 0.68521
+    },
+    {
+      "Model": "Random Forest",
+      "0%": "0.7171 +/- 0.0000",
+      "10%": "0.7118 +/- 0.0014",
+      "20%": "0.7027 +/- 0.0018",
+      "30%": "0.6898 +/- 0.0045",
+      "50%": "0.6494 +/- 0.0094",
+      "Relative drop at 50% (%)": 9.44104,
+      "Normalized AUC": 0.69143
+    },
+    {
+      "Model": "AdaBoost",
+      "0%": "0.7208 +/- 0.0000",
+      "10%": "0.7102 +/- 0.0030",
+      "20%": "0.6973 +/- 0.0025",
+      "30%": "0.6850 +/- 0.0073",
+      "50%": "0.6562 +/- 0.0083",
+      "Relative drop at 50% (%)": 8.95576,
+      "Normalized AUC": 0.69033
+    },
+    {
+      "Model": "Gradient Boosting",
+      "0%": "0.7034 +/- 0.0000",
+      "10%": "0.6952 +/- 0.0031",
+      "20%": "0.6851 +/- 0.0011",
+      "30%": "0.6705 +/- 0.0043",
+      "50%": "0.6344 +/- 0.0075",
+      "Relative drop at 50% (%)": 9.80687,
+      "Normalized AUC": 0.67441
+    }
+  ],
+  "robustness_curve": [
+    {
+      "Model": "AdaBoost",
+      "Severity": 0.0,
+      "mean": 0.72077,
+      "std": 0.0
+    },
+    {
+      "Model": "AdaBoost",
+      "Severity": 0.1,
+      "mean": 0.71022,
+      "std": 0.00302
+    },
+    {
+      "Model": "AdaBoost",
+      "Severity": 0.2,
+      "mean": 0.69733,
+      "std": 0.00247
+    },
+    {
+      "Model": "AdaBoost",
+      "Severity": 0.3,
+      "mean": 0.68501,
+      "std": 0.00729
+    },
+    {
+      "Model": "AdaBoost",
+      "Severity": 0.5,
+      "mean": 0.65622,
+      "std": 0.00831
+    },
+    {
+      "Model": "Decision Tree",
+      "Severity": 0.0,
+      "mean": 0.7051,
+      "std": 0.0
+    },
+    {
+      "Model": "Decision Tree",
+      "Severity": 0.1,
+      "mean": 0.69933,
+      "std": 0.00284
+    },
+    {
+      "Model": "Decision Tree",
+      "Severity": 0.2,
+      "mean": 0.69129,
+      "std": 0.0014
+    },
+    {
+      "Model": "Decision Tree",
+      "Severity": 0.3,
+      "mean": 0.68182,
+      "std": 0.00482
+    },
+    {
+      "Model": "Decision Tree",
+      "Severity": 0.5,
+      "mean": 0.66014,
+      "std": 0.00688
+    },
+    {
+      "Model": "Gaussian NB",
+      "Severity": 0.0,
+      "mean": 0.6741,
+      "std": 0.0
+    },
+    {
+      "Model": "Gaussian NB",
+      "Severity": 0.1,
+      "mean": 0.67366,
+      "std": 0.00237
+    },
+    {
+      "Model": "Gaussian NB",
+      "Severity": 0.2,
+      "mean": 0.66935,
+      "std": 0.00315
+    },
+    {
+      "Model": "Gaussian NB",
+      "Severity": 0.3,
+      "mean": 0.6639,
+      "std": 0.00639
+    },
+    {
+      "Model": "Gaussian NB",
+      "Severity": 0.5,
+      "mean": 0.6427,
+      "std": 0.01035
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Severity": 0.0,
+      "mean": 0.70335,
+      "std": 0.0
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Severity": 0.1,
+      "mean": 0.69522,
+      "std": 0.0031
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Severity": 0.2,
+      "mean": 0.68506,
+      "std": 0.00107
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Severity": 0.3,
+      "mean": 0.67048,
+      "std": 0.00428
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Severity": 0.5,
+      "mean": 0.63437,
+      "std": 0.00752
+    },
+    {
+      "Model": "Logistic Regression",
+      "Severity": 0.0,
+      "mean": 0.68279,
+      "std": 0.0
+    },
+    {
+      "Model": "Logistic Regression",
+      "Severity": 0.1,
+      "mean": 0.65286,
+      "std": 0.00124
+    },
+    {
+      "Model": "Logistic Regression",
+      "Severity": 0.2,
+      "mean": 0.62812,
+      "std": 0.00284
+    },
+    {
+      "Model": "Logistic Regression",
+      "Severity": 0.3,
+      "mean": 0.61038,
+      "std": 0.0049
+    },
+    {
+      "Model": "Logistic Regression",
+      "Severity": 0.5,
+      "mean": 0.58498,
+      "std": 0.00467
+    },
+    {
+      "Model": "Random Forest",
+      "Severity": 0.0,
+      "mean": 0.71714,
+      "std": 0.0
+    },
+    {
+      "Model": "Random Forest",
+      "Severity": 0.1,
+      "mean": 0.71176,
+      "std": 0.00142
+    },
+    {
+      "Model": "Random Forest",
+      "Severity": 0.2,
+      "mean": 0.70271,
+      "std": 0.00182
+    },
+    {
+      "Model": "Random Forest",
+      "Severity": 0.3,
+      "mean": 0.6898,
+      "std": 0.00447
+    },
+    {
+      "Model": "Random Forest",
+      "Severity": 0.5,
+      "mean": 0.64943,
+      "std": 0.00936
+    },
+    {
+      "Model": "kNN",
+      "Severity": 0.0,
+      "mean": 0.65867,
+      "std": 0.0
+    },
+    {
+      "Model": "kNN",
+      "Severity": 0.1,
+      "mean": 0.64488,
+      "std": 0.00427
+    },
+    {
+      "Model": "kNN",
+      "Severity": 0.2,
+      "mean": 0.62732,
+      "std": 0.00574
+    },
+    {
+      "Model": "kNN",
+      "Severity": 0.3,
+      "mean": 0.61387,
+      "std": 0.0092
+    },
+    {
+      "Model": "kNN",
+      "Severity": 0.5,
+      "mean": 0.57026,
+      "std": 0.00882
+    }
+  ],
+  "bootstrap": [
+    {
+      "Setting": "Validation, ordinary bootstrap",
+      "Sampling unit": "example",
+      "B": 10000,
+      "n": 8235,
+      "Observed difference": 0.043035,
+      "Bootstrap mean": 0.042971,
+      "95% CI low": 0.029824,
+      "95% CI high": 0.056447,
+      "Share of resamples with difference <= 0": 0.0
+    },
+    {
+      "Setting": "Validation, class-stratified bootstrap [BONUS B4]",
+      "Sampling unit": "example",
+      "B": 10000,
+      "n": 8235,
+      "Observed difference": 0.043035,
+      "Bootstrap mean": 0.043005,
+      "95% CI low": 0.030139,
+      "95% CI high": 0.056449,
+      "Share of resamples with difference <= 0": 0.0
+    },
+    {
+      "Setting": "Training out-of-fold predictions, ordinary bootstrap",
+      "Sampling unit": "example",
+      "B": 10000,
+      "n": 24705,
+      "Observed difference": 0.027224,
+      "Bootstrap mean": 0.027318,
+      "95% CI low": 0.019927,
+      "95% CI high": 0.034647,
+      "Share of resamples with difference <= 0": 0.0
+    }
+  ],
+  "cost": [
+    {
+      "Model": "Logistic Regression",
+      "Fit time (s)": 1.52701,
+      "Inference (ms / 1000 rows)": 2.99241
+    },
+    {
+      "Model": "Gaussian NB",
+      "Fit time (s)": 0.09541,
+      "Inference (ms / 1000 rows)": 2.44232
+    },
+    {
+      "Model": "kNN",
+      "Fit time (s)": 0.07833,
+      "Inference (ms / 1000 rows)": 21.95663
+    },
+    {
+      "Model": "Decision Tree",
+      "Fit time (s)": 0.14805,
+      "Inference (ms / 1000 rows)": 1.99772
+    },
+    {
+      "Model": "Random Forest",
+      "Fit time (s)": 6.13623,
+      "Inference (ms / 1000 rows)": 12.25624
+    },
+    {
+      "Model": "AdaBoost",
+      "Fit time (s)": 0.18167,
+      "Inference (ms / 1000 rows)": 2.426
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Fit time (s)": 0.20772,
+      "Inference (ms / 1000 rows)": 2.08146
+    }
+  ],
+  "criteria_raw": [
+    {
+      "Model": "Logistic Regression",
+      "Predictive performance: CV Macro-F1 (higher better)": 0.66907,
+      "Robustness: normalized AUC (higher better)": 0.62458,
+      "Training cost: fit time in s (lower better)": 1.52701,
+      "Inference cost: ms per 1000 rows (lower better)": 2.99241
+    },
+    {
+      "Model": "Gaussian NB",
+      "Predictive performance: CV Macro-F1 (higher better)": 0.67138,
+      "Robustness: normalized AUC (higher better)": 0.66372,
+      "Training cost: fit time in s (lower better)": 0.09541,
+      "Inference cost: ms per 1000 rows (lower better)": 2.44232
+    },
+    {
+      "Model": "kNN",
+      "Predictive performance: CV Macro-F1 (higher better)": 0.65253,
+      "Robustness: normalized AUC (higher better)": 0.61852,
+      "Training cost: fit time in s (lower better)": 0.07833,
+      "Inference cost: ms per 1000 rows (lower better)": 21.95663
+    },
+    {
+      "Model": "Decision Tree",
+      "Predictive performance: CV Macro-F1 (higher better)": 0.6843,
+      "Robustness: normalized AUC (higher better)": 0.68521,
+      "Training cost: fit time in s (lower better)": 0.14805,
+      "Inference cost: ms per 1000 rows (lower better)": 1.99772
+    },
+    {
+      "Model": "Random Forest",
+      "Predictive performance: CV Macro-F1 (higher better)": 0.70053,
+      "Robustness: normalized AUC (higher better)": 0.69143,
+      "Training cost: fit time in s (lower better)": 6.13623,
+      "Inference cost: ms per 1000 rows (lower better)": 12.25624
+    },
+    {
+      "Model": "AdaBoost",
+      "Predictive performance: CV Macro-F1 (higher better)": 0.68959,
+      "Robustness: normalized AUC (higher better)": 0.69033,
+      "Training cost: fit time in s (lower better)": 0.18167,
+      "Inference cost: ms per 1000 rows (lower better)": 2.426
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Predictive performance: CV Macro-F1 (higher better)": 0.68413,
+      "Robustness: normalized AUC (higher better)": 0.67441,
+      "Training cost: fit time in s (lower better)": 0.20772,
+      "Inference cost: ms per 1000 rows (lower better)": 2.08146
+    }
+  ]
+}
