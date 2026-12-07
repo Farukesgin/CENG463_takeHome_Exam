@@ -52,7 +52,7 @@ REQUIRED_DIRS = ["report/sections", "src", "tests", "results/tables", "results/f
 # Never in the archive, even if git would track them.
 EXCLUDED_PREFIXES = (
     "ROADMAP.md", "CLAUDE.md", "docs/PROGRESS.md", "docs/writing_kits/", "results/facts/",
-    "yazim_paketi/", ".claude/", ".venv/", "artifacts/", "dist/", ".git/", "data/raw/sklearn_cache/",
+    "yazim_paketi/", "llm_disclosure_paketi/", ".claude/", ".venv/", "artifacts/", "dist/", ".git/", "data/raw/sklearn_cache/",
 )
 EXCLUDED_NAMES = {".gitkeep", ".DS_Store"}
 EXCLUDED_SUFFIXES = (".pyc", ".aux", ".fls", ".fdb_latexmk", ".toc", ".bbl", ".blg",

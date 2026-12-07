@@ -43,3 +43,6 @@ yazim_paketi/
 
 # Submission archive (built by python -m src.make_zip)
 dist/
+
+# Disclosure writing package for the author: copies and Turkish notes, not part of the submission
+llm_disclosure_paketi/
