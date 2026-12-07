@@ -40,6 +40,22 @@ def write_tabularx(name: str, header: list, rows: list, colspec: str, caption: s
     (config.TABLES / f"{name}.tex").write_text("\n".join(lines), encoding="utf-8")
 
 
+def write_longtable(name: str, header: list, rows: list, colspec: str, caption: str,
+                    label: str) -> None:
+    """Write a booktabs longtable (breaks across pages, header repeated); text is escaped."""
+    head = " & ".join(esc(h) for h in header) + r" \\"
+    ncols = len(header)
+    lines = [r"\begingroup", r"\small", rf"\begin{{longtable}}{{{colspec}}}",
+             rf"\caption{{{escape_caption(caption)}}}\label{{{label}}} \\", r"\toprule", head,
+             r"\midrule", r"\endfirsthead",
+             rf"\multicolumn{{{ncols}}}{{l}}{{\emph{{Table \ref{{{label}}} continued}}}} \\",
+             r"\toprule", head, r"\midrule", r"\endhead", r"\bottomrule", r"\endlastfoot"]
+    for row in rows:
+        lines.append(" & ".join(esc(c) for c in row) + r" \\")
+    lines += [r"\end{longtable}", r"\endgroup", ""]
+    (config.TABLES / f"{name}.tex").write_text("\n".join(lines), encoding="utf-8")
+
+
 # %%
 def datasets_table() -> None:
     clf = json.loads((config.DATA_SPLITS / "clf_split_summary.json").read_text())
@@ -134,11 +150,13 @@ def llm_usage_table() -> None:
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         date, tool, prompt, work = cells[:4]
         rows.append([date, tool.replace("`", ""), prompt, work])
-    write_tabularx("llm_usage", ["Date", "Tool (model)", "Prompt summary", "Type of work"], rows,
-                   r"l >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X "
-                   r">{\raggedright\arraybackslash}X",
-                   "LLM usage log (docs/LLM_USAGE_LOG.md), one row per working session.",
-                   "tab:llm_usage")
+    # A longtable: the log is longer than one page.
+    half = r"p{\dimexpr(\textwidth-4.2cm-8\tabcolsep)/2\relax}"
+    write_longtable("llm_usage", ["Date", "Tool (model)", "Prompt summary", "Type of work"], rows,
+                    r">{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{2.5cm} "
+                    rf">{{\raggedright\arraybackslash}}{half} >{{\raggedright\arraybackslash}}{half}",
+                    "LLM usage log (docs/LLM_USAGE_LOG.md), one row per working session.",
+                    "tab:llm_usage")
 
 
 def freeze_record_table() -> None:

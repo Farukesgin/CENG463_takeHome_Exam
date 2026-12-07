@@ -1,12 +1,18 @@
-\begin{table}[htbp]
-\centering
+\begingroup
 \small
-\caption{LLM usage log (docs/LLM\_USAGE\_LOG.md), one row per working session.}
-\label{tab:llm_usage}
-\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{\dimexpr(\textwidth-4.2cm-8\tabcolsep)/2\relax} >{\raggedright\arraybackslash}p{\dimexpr(\textwidth-4.2cm-8\tabcolsep)/2\relax}}
+\caption{LLM usage log (docs/LLM\_USAGE\_LOG.md), one row per working session.}\label{tab:llm_usage} \\
 \toprule
 Date & Tool (model) & Prompt summary & Type of work \\
 \midrule
+\endfirsthead
+\multicolumn{4}{l}{\emph{Table \ref{tab:llm_usage} continued}} \\
+\toprule
+Date & Tool (model) & Prompt summary & Type of work \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
 2026-12-03 & claude.ai (Claude Opus 5.5) & claude.ai (Claude Opus 5.5) was used to explain the assignment, plan the work, and draft a project roadmap. The design suggestions in that roadmap (dataset choice, hyperparameter grids, experimental design) originated from the LLM; final decisions and all report interpretation are the author's own. & Planning \\
 2026-12-04 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``Read the roadmap, follow its working rules, start Phase 0.'' Follow-up questions: whether the assignment prescribes the datasets, what a suitable dataset needs, when the test set is separated from the other partitions, and what the bonus steps B1-B4 are. & Environment setup (Python 3.12 virtual environment, package installation and pinning); coding (data download and checksum script, environment summary script, test-set lock and its tests); reference research (verification of the UCI Bank Marketing licence and citation); explanation of dataset requirements and a list of candidate public datasets (the author made the dataset decision); explanation of the planned data-partitioning and test-lock procedure \\
 2026-12-04 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``Move to Phase 1'' (after approving the cleaning decisions K1). & Coding (structural and training-only audit, fixed stratified split, stratified vs random sampling study, temporal holdout, leakage-safe preprocessing and unit tests, leakage demonstration, protocol diagram generator, facts sheet); debugging (TikZ compilation, figure layout); writing kit preparation (assignment text, checklist, table/figure labels; no report text) \\
@@ -17,9 +23,8 @@ Date & Tool (model) & Prompt summary & Type of work \\
 2026-12-05 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``Prepare a single Turkish writing guide for every report section: where to write, which tables, figures and references to use, and what to discuss.'' & Writing guidance (per-section checklists, numerical facts with their sources, table/figure labels, relevant references, guiding questions and general concept notes); no report text, no sample paragraphs and no interpretation were written \\
 2026-12-05 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``Explain the boosting decision''; ``rerun boosting with option 2 (extended grids and class weighting) while I am away''; ``copy everything I need for writing into one folder''. & Coding (class-weighted boosting wrapper, extended staged CV, rerun of the comparison and importance step, figure layout); documentation (writing-package folder for the author, updated writing guide with facts only) \\
 2026-12-07 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``Present the Phase 5 decisions''; approval of K5a, K5b, K5c and the refit policy; ``check whether any hyperparameter, threshold, feature or rule has a problem''; ``option 2'' (extend the random forest depth grid). & Coding (repeated CV, robustness study, paired bootstrap, cost table, MCDA and sensitivity, freeze and final-test scripts); proposal of the MCDA ordinal scales, scores and default weights (approved by the author); pre-freeze review of grid boundaries and rule application; report tables and figures for Question 5; writing guide update (facts and questions only) \\
-2026-12-07 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``FREEZE ONAY'' (freeze approval). & Execution of the freeze (commit, lock file) and of the single final test evaluation; report tables for the test results and the freeze record; writing guide update (facts and questions only) \\
+2026-12-07 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``Freeze approved'' (the explicit freeze approval). & Execution of the freeze (commit, lock file) and of the single final test evaluation; report tables for the test results and the freeze record; writing guide update (facts and questions only) \\
 2026-12-07 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``I will write the texts myself and send them all at once for you to add to the report; start Phase 7 in the background and finish it.'' & Environment and reproducibility (clean-clone reproduction with a new virtual environment, comparison of all result tables, executed notebooks); documentation (final README); coding (submission archive builder with content, language and extraction checks) \\
 2026-12-08 & Claude Code (Claude Opus 5.5, claude-opus-5-5) & ``The instructor asked for Jupyter notebooks; prepare the notebooks properly''; ``can you translate my Turkish texts into English?'' (declined: report text is written by the author); ``tell me what the assignment asks that my texts skip or misunderstand''; ``help with the LLM disclosure; copy all information needed for it into a separate folder''. & Environment and reproducibility (notebook generator, execution of all notebooks in a clean clone, comparison of results); writing support in Turkish for the disclosure (facts about the LLM use and source files only, no report text) \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}
+\endgroup

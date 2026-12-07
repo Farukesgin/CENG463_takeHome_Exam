@@ -15,13 +15,15 @@ Checks (the build stops on any failure):
   2. no excluded path is in the archive;
   3. language scan: no Turkish characters or common Turkish words in any text file and in
      the text of report/main.pdf (the deliverables are English only); this script, which
-     contains the word list, is checked for Turkish characters only;
+     contains the word list, is checked for Turkish characters only; notebooks are checked
+     by their cell sources and text outputs (embedded images are skipped);
   4. the archive is extracted to a temporary folder: same file list, same SHA256 for every
      file, and the PDF opens (pdfinfo, if installed).
 """
 
 import argparse
 import hashlib
+import json
 import re
 import shutil
 import subprocess
@@ -66,7 +68,7 @@ TURKISH_CHARS = re.compile("[\\u00e7\\u011f\\u0131\\u00f6\\u015f\\u00fc\\u00c7\\
 TURKISH_WORDS = re.compile(
     r"\b(icin|degil|sonuc|sonuclar|egitim|dogrulama|yorum|karar|adim|bolum|veya|olarak|gibi|"
     r"kadar|sadece|neden|nasil|hangi|ozet|yazim|calistir|dosya|tamam|evet|hayir|ve|bir|ile|ama|"
-    r"cok|yok|simdi|sonra)\b",
+    r"cok|yok|simdi|sonra|onay|onayla|onayliyorum|devam|baslat|bitir|hazir|kaydet|yazdir)\b",
     re.IGNORECASE,
 )
 
@@ -124,6 +126,21 @@ def todo_boxes() -> dict:
     return counts
 
 
+def notebook_text(raw: str) -> str:
+    """Cell sources and text outputs of a notebook (embedded images are skipped)."""
+    nb = json.loads(raw)
+    parts = []
+    for cell in nb.get("cells", []):
+        parts.append("".join(cell.get("source", [])))
+        for out in cell.get("outputs", []):
+            parts.append("".join(out.get("text", [])))
+            parts += ["".join(out.get("traceback", []))]
+            for key, value in out.get("data", {}).items():
+                if key.startswith("text/"):
+                    parts.append("".join(value) if isinstance(value, list) else value)
+    return "\n".join(parts)
+
+
 def language_scan(files: list) -> list:
     hits = []
     for rel in files:
@@ -135,6 +152,8 @@ def language_scan(files: list) -> list:
         except UnicodeDecodeError:
             hits.append(f"{rel}: not UTF-8 text (check manually)")
             continue
+        if path.suffix == ".ipynb":
+            text = notebook_text(text)
         # This file holds the word list itself, so it is only checked for Turkish letters.
         words = None if rel == SELF else TURKISH_WORDS
         for lineno, line in enumerate(text.splitlines(), 1):
