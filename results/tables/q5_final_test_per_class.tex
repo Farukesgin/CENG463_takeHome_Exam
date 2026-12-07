@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{Per-class precision, recall and F1 on the test partition.}
+\label{tab:q5_final_test_per_class}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Class & Precision & Recall & F1 & Support \\
+\midrule
+Logistic Regression & no & 0.9481 & 0.8548 & 0.8990 & 7308 \\
+Logistic Regression & yes & 0.3558 & 0.6315 & 0.4551 & 928 \\
+Gaussian NB & no & 0.9307 & 0.9154 & 0.9230 & 7308 \\
+Gaussian NB & yes & 0.4103 & 0.4634 & 0.4352 & 928 \\
+kNN & no & 0.9126 & 0.9745 & 0.9426 & 7308 \\
+kNN & yes & 0.5694 & 0.2651 & 0.3618 & 928 \\
+Decision Tree & no & 0.9447 & 0.8855 & 0.9141 & 7308 \\
+Decision Tree & yes & 0.3961 & 0.5916 & 0.4745 & 928 \\
+Random Forest & no & 0.9460 & 0.8911 & 0.9177 & 7308 \\
+Random Forest & yes & 0.4112 & 0.5991 & 0.4877 & 928 \\
+AdaBoost & no & 0.9393 & 0.9090 & 0.9239 & 7308 \\
+AdaBoost & yes & 0.4287 & 0.5377 & 0.4771 & 928 \\
+Gradient Boosting & no & 0.9477 & 0.8730 & 0.9088 & 7308 \\
+Gradient Boosting & yes & 0.3830 & 0.6207 & 0.4737 & 928 \\
+Dummy (majority class, reference only) & no & 0.8873 & 1.0000 & 0.9403 & 7308 \\
+Dummy (majority class, reference only) & yes & 0.0000 & 0.0000 & 0.0000 & 928 \\
+\bottomrule
+\end{tabular}
+\end{table}

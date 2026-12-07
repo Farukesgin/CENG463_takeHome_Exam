@@ -455,6 +455,31 @@ def q5_facts() -> str:
                                       for k, v in r.items()))
         for k, v in f.get("mcda_summary", {}).items():
             L.append(f"- {k}: {v}")
+    if (config.TABLES / "q5_final_test.csv").exists():
+        log = json.loads((config.LOGS / "TEST_RUN_LOG.json").read_text(encoding="utf-8"))
+        L += ["", "## Q5e: freeze and single test evaluation",
+              "Sources: q5_final_test.csv (tab:q5_final_test), q5_final_test_per_class.csv, "
+              "q5_val_vs_test.csv (tab:q5_val_vs_test), q3_final_test.csv (tab:q3_final_test), "
+              "fig:q5_final_test_cm, FROZEN.lock, results/logs/TEST_RUN_LOG.json (tab:freeze_record)",
+              "", f"- run_count {log['run_count']}, test run {log['first_run_utc']}, freeze commit "
+              f"{log['freeze_commit'][:10]}, R5 {log['selected_classification_model_R5']}, R6 "
+              f"{log['selected_regression_model_R6']}"]
+        for _, r in _table("q5_final_test").iterrows():
+            L.append(f"- TEST {r['Model']}: accuracy {r['Accuracy']:.4f}, Macro-F1 "
+                     f"{r['Macro-F1']:.4f}, balanced accuracy {r['Balanced Acc.']:.4f}, ROC-AUC "
+                     f"{r['ROC-AUC']:.4f}, PR-AUC {r['PR-AUC']:.4f}")
+        for _, r in _table("q5_final_test_per_class").iterrows():
+            L.append(f"  - {r['Model']} class {r['Class']}: P {r['Precision']:.4f}, R "
+                     f"{r['Recall']:.4f}, F1 {r['F1']:.4f}")
+        for _, r in _table("q5_val_vs_test").iterrows():
+            L.append(f"- {r['Model']}: validation Macro-F1 "
+                     f"{r['Validation Macro-F1 (fit: train)']:.4f} -> test "
+                     f"{r['Test Macro-F1 (fit: train+validation)']:.4f} (diff "
+                     f"{r['Difference (test - validation)']:+.4f})")
+        for _, r in _table("q3_final_test").iterrows():
+            L.append(f"- REG {r['Model']}: validation RMSE {r['Validation RMSE (USD)']:,.0f}, test "
+                     f"MAE {r['Test MAE (USD)']:,.0f}, RMSE {r['Test RMSE (USD)']:,.0f}, R2 "
+                     f"{r['Test R2']:.4f}")
     return "\n".join(L)
 
 

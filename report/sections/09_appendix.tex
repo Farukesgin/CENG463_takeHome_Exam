@@ -40,8 +40,12 @@ cd report && latexmk -pdf main.tex # compile this report
 
 \subsection{Freeze record}
 
-\pending{Filled at the freeze (F5.8): frozen configuration file, freeze commit hash, test-run
-log.}
+\inputtable{freeze_record}
+
+The frozen configuration is \texttt{configs/frozen.json}. \texttt{python -m src.final\_test}
+refuses to run without \texttt{FROZEN.lock}, when \texttt{configs/frozen.json} differs from the
+frozen checksum, or after the first evaluation; \texttt{python -m src.final\_test --reproduce}
+re-computes the recorded test metrics without writing anything.
 
 \clearpage
 \subsection{Supplementary tables}
@@ -60,6 +64,7 @@ log.}
 \inputtable{q4_staged_cv_check}
 \inputtable{q4_importance_builtin}
 \inputtable{q4_importance_permutation}
+\inputtable{q5_final_test_per_class}
 
 \clearpage
 \subsection{Supplementary figures}

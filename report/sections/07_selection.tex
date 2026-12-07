@@ -16,7 +16,17 @@ seed 42) for which each candidate obtains the highest weighted score.}
 
 \subsection{Freeze and single test evaluation (Question 5e)}\label{sec:test}
 
-\pending{Filled after Phase 5: frozen configuration, freeze commit hash, single test evaluation of
-all frozen classification and regression candidates, validation versus test comparison.}
+\todo{Final model-selection rationale and test results (about 200 words). The freeze (frozen
+configuration, freeze commit, refit on training plus validation), the single test evaluation of
+all frozen candidates, the selected models (R5, R6), how test results compare with validation,
+and that nothing was changed after the test evaluation. Refer to Tables~\ref{tab:q5_final_test},
+\ref{tab:q5_val_vs_test}, \ref{tab:q3_final_test}, \ref{tab:freeze_record} and
+Figure~\ref{fig:q5_final_test_cm}.}
 
-\todo{Final model-selection rationale and test results (about 200 words), after Phase 5.}
+\inputtable{q5_final_test}
+\inputtable{q5_val_vs_test}
+
+\resultfigure{q5_final_test_cm}{Confusion matrices of the frozen classification candidates on the
+test partition (count and row percentage).}
+
+\inputtable{q3_final_test}

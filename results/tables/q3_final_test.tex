@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Single final evaluation of the frozen regression candidates on the locked test partition (4,128 block groups), refitted on training plus validation; validation columns use models fitted on the training partition. MAE and RMSE in USD.}
+\label{tab:q3_final_test}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Validation MAE (USD) & Validation RMSE (USD) & Validation R2 & Test MAE (USD) & Test RMSE (USD) & Test R2 \\
+\midrule
+Dummy & 9.119e+04 & 1.153e+05 & -2.277e-06 & 9.079e+04 & 1.147e+05 & -1.822e-06 \\
+OLS & 5.316e+04 & 7.406e+04 & 0.5875 & 5.253e+04 & 7.162e+04 & 0.6102 \\
+Ridge & 5.316e+04 & 7.406e+04 & 0.5875 & 5.253e+04 & 7.162e+04 & 0.6102 \\
+Lasso & 5.318e+04 & 7.361e+04 & 0.5925 & 5.278e+04 & 7.189e+04 & 0.6073 \\
+Decision Tree & 4.194e+04 & 6.269e+04 & 0.7044 & 4.005e+04 & 5.903e+04 & 0.7352 \\
+Random Forest [selected, R6] & 3.411e+04 & 5.099e+04 & 0.8045 & 3.268e+04 & 4.791e+04 & 0.8256 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

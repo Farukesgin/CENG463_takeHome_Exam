@@ -141,6 +141,27 @@ def llm_usage_table() -> None:
                    "tab:llm_usage")
 
 
+def freeze_record_table() -> None:
+    lock_path, log_path = config.FROZEN_LOCK, config.LOGS / "TEST_RUN_LOG.json"
+    if not (lock_path.exists() and log_path.exists()):
+        return
+    lock = json.loads(lock_path.read_text(encoding="utf-8"))
+    log = json.loads(log_path.read_text(encoding="utf-8"))
+    rows = [["Freeze commit (configs/frozen.json)", r"\texttt{" + lock["freeze_commit"] + "}"],
+            ["SHA256 of configs/frozen.json", r"\texttt{" + lock["frozen_json_sha256"][:32]
+             + r"}\newline\texttt{" + lock["frozen_json_sha256"][32:] + "}"],
+            ["FROZEN.lock written (UTC)", esc(lock["locked_at_utc"])],
+            ["Test evaluation (UTC)", esc(log["first_run_utc"])],
+            ["Repository state at the test run", r"\texttt{" + log["git_head_at_run"] + "}"],
+            ["Number of test evaluations (run_count)", str(log["run_count"])],
+            ["Selected classification model (R5)", esc(log["selected_classification_model_R5"])],
+            ["Selected regression model (R6)", esc(log["selected_regression_model_R6"])]]
+    write_tabularx("freeze_record", ["Item", "Value"], rows,
+                   r"l >{\raggedright\arraybackslash}X",
+                   "Freeze and test-run record (FROZEN.lock, results/logs/TEST_RUN_LOG.json).",
+                   "tab:freeze_record", raw_cols=(1,))
+
+
 # %%
 if __name__ == "__main__":
     with timed_run("report_tables"):
@@ -150,4 +171,5 @@ if __name__ == "__main__":
         runtimes_table()
         checksums_table()
         llm_usage_table()
+        freeze_record_table()
         print("Wrote q0_datasets, q0_protocol, q4_grids, runtimes, checksums, llm_usage")
