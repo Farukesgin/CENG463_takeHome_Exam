@@ -1,0 +1,127 @@
+{
+  "frozen_on_utc": "2026-12-07T17:45:55+00:00",
+  "seed": 42,
+  "decision_threshold": 0.5,
+  "refit_policy": "refit every candidate on the training plus validation partitions (D045)",
+  "selection_rules": {
+    "R5": "final classification model = MCDA winner with the author's weights (K5c)",
+    "R6": "final regression model = lowest mean CV RMSE"
+  },
+  "classification": {
+    "selected_model_R5": "Decision Tree",
+    "mcda_runner_up": "AdaBoost",
+    "mcda_inputs": "configs/mcda.json",
+    "candidates": {
+      "Logistic Regression": {
+        "builder": "q2",
+        "preprocessor": "linear",
+        "params": {
+          "clf__C": 1,
+          "clf__class_weight": "balanced"
+        }
+      },
+      "Gaussian NB": {
+        "builder": "q2",
+        "preprocessor": "linear",
+        "params": {
+          "clf__var_smoothing": 0.001
+        }
+      },
+      "kNN": {
+        "builder": "q2",
+        "preprocessor": "linear",
+        "params": {
+          "clf__n_neighbors": 11,
+          "clf__p": 2,
+          "clf__weights": "uniform"
+        }
+      },
+      "Decision Tree": {
+        "builder": "tree",
+        "preprocessor": "tree",
+        "params": {
+          "clf__ccp_alpha": 0.001,
+          "clf__class_weight": "balanced",
+          "clf__criterion": "gini",
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 1
+        }
+      },
+      "Random Forest": {
+        "builder": "rf",
+        "preprocessor": "tree",
+        "params": {
+          "clf__class_weight": "balanced_subsample",
+          "clf__max_depth": 10,
+          "clf__max_features": 0.3
+        }
+      },
+      "AdaBoost": {
+        "builder": "boosting",
+        "preprocessor": "tree",
+        "params": {
+          "base_max_depth": 2,
+          "learning_rate": 1.5,
+          "class_weight": "balanced"
+        },
+        "n_estimators": 3
+      },
+      "Gradient Boosting": {
+        "builder": "boosting",
+        "preprocessor": "tree",
+        "params": {
+          "learning_rate": 0.3,
+          "max_depth": 5,
+          "class_weight": "balanced"
+        },
+        "n_estimators": 2
+      }
+    },
+    "reference_models": {
+      "Dummy (majority class, reference only)": {
+        "builder": "q2",
+        "name": "Dummy",
+        "preprocessor": "linear",
+        "params": {
+          "clf__strategy": "most_frequent"
+        }
+      }
+    }
+  },
+  "regression": {
+    "selected_model_R6": "Random Forest",
+    "candidates": {
+      "Dummy": {
+        "params": {
+          "model__strategy": "mean"
+        }
+      },
+      "OLS": {
+        "params": {}
+      },
+      "Ridge": {
+        "params": {
+          "model__alpha": 0.001
+        }
+      },
+      "Lasso": {
+        "params": {
+          "model__alpha": 0.004641588833612777
+        }
+      },
+      "Decision Tree": {
+        "params": {
+          "model__max_depth": 20,
+          "model__min_samples_leaf": 20
+        }
+      },
+      "Random Forest": {
+        "params": {
+          "model__max_depth": null,
+          "model__max_features": "sqrt",
+          "model__min_samples_leaf": 1
+        }
+      }
+    }
+  }
+}
