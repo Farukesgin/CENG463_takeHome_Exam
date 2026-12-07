@@ -42,6 +42,7 @@ STEPS = [
      "Q4: comparison with timing, feature importance, misleading-importance experiments"),
     ("q5_selection", ["-m", "src.q5_selection"],
      "Q5: repeated CV, robustness, paired bootstrap, MCDA and sensitivity"),
+    ("q5_mcda", ["-m", "src.q5_mcda"], "Q5d: multi-criteria selection and sensitivity (K5c inputs)"),
     ("final_test", ["-m", "src.final_test", "--reproduce"],
      "Q5e: re-compute the recorded single test evaluation (no changes)"),
     ("report_tables", ["-m", "src.report_tables"], "Report support tables"),
