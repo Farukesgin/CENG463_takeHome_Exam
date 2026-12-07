@@ -1,0 +1,93 @@
+=== src.q4_ensembles --rf-only start 20:39:17
+F4.3 random forest
+  RF best CV Macro-F1 0.6995 +/- 0.0124  class_weight=balanced_subsample, max_depth=10, max_features=0.3  (218 s)
+=== src.q4_ensembles --rf-only exit 0
+=== src.q4_importance start 20:43:16
+F4.5 comparison and timing
+  Decision Tree                            Macro-F1 0.7051  fit 0.16 s
+  Random Forest                            Macro-F1 0.7171  fit 6.15 s
+  AdaBoost                                 Macro-F1 0.7208  fit 0.18 s
+  Gradient Boosting                        Macro-F1 0.7034  fit 0.19 s
+  Gaussian NB (Q2 reference, R3)           Macro-F1 0.6741  fit 0.09 s
+F4.6 importance
+[q4_importance] total runtime: 71.3 s
+=== src.q4_importance exit 0
+=== src.q5_selection start 20:44:30
+F5.2 repeated CV
+  Logistic Regression  Macro-F1 0.6691 +/- 0.0065
+  Gaussian NB          Macro-F1 0.6714 +/- 0.0086
+  kNN                  Macro-F1 0.6525 +/- 0.0083
+  Decision Tree        Macro-F1 0.6843 +/- 0.0086
+  Random Forest        Macro-F1 0.7005 +/- 0.0086
+  AdaBoost             Macro-F1 0.6896 +/- 0.0346
+  Gradient Boosting    Macro-F1 0.6841 +/- 0.0129
+Fitting the frozen candidates on the training partition
+F5.4 robustness
+F5.5 paired bootstrap, pair: {'ensemble': 'Random Forest', 'linear_probabilistic': 'Gaussian NB'}
+F5.6 cost table (timing, n_jobs = 1)
+  Logistic Regression  fit 1.360 s
+  Gaussian NB          fit 0.089 s
+  kNN                  fit 0.076 s
+  Decision Tree        fit 0.136 s
+  Random Forest        fit 6.078 s
+  AdaBoost             fit 0.175 s
+  Gradient Boosting    fit 0.190 s
+[
+  {
+    "Setting": "Validation, ordinary bootstrap",
+    "Sampling unit": "example",
+    "B": 10000,
+    "n": 8235,
+    "Observed difference": 0.043035,
+    "Bootstrap mean": 0.042971,
+    "95% CI low": 0.029824,
+    "95% CI high": 0.056447,
+    "Share of resamples with difference <= 0": 0.0
+  },
+  {
+    "Setting": "Validation, class-stratified bootstrap [BONUS B4]",
+    "Sampling unit": "example",
+    "B": 10000,
+    "n": 8235,
+    "Observed difference": 0.043035,
+    "Bootstrap mean": 0.043005,
+    "95% CI low": 0.030139,
+    "95% CI high": 0.056449,
+    "Share of resamples with difference <= 0": 0.0
+  },
+  {
+    "Setting": "Training out-of-fold predictions, ordinary bootstrap",
+    "Sampling unit": "example",
+    "B": 10000,
+    "n": 24705,
+    "Observed difference": 0.027224,
+    "Bootstrap mean": 0.027318,
+    "95% CI low": 0.019927,
+    "95% CI high": 0.034647,
+    "Share of resamples with difference <= 0": 0.0
+  }
+]
+[q5_selection] total runtime: 81.0 s
+=== src.q5_selection exit 0
+=== src.q5_mcda start 20:45:53
+{
+  "winner (R5)": "Decision Tree",
+  "runner-up": "AdaBoost",
+  "margin": 0.08104,
+  "OAT changes winner": 0,
+  "Monte Carlo win frequency": {
+    "Decision Tree": 0.9418,
+    "AdaBoost": 0.0463,
+    "Random Forest": 0.0119,
+    "kNN": 0.0,
+    "Gaussian NB": 0.0,
+    "Logistic Regression": 0.0,
+    "Gradient Boosting": 0.0
+  }
+}
+[q5_mcda] total runtime: 0.4 s
+=== src.q5_mcda exit 0
+=== src.freeze start 20:45:55
+Wrote configs/frozen.json
+=== src.freeze exit 0
+=== CHAIN DONE 20:45:55

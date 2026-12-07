@@ -34,3 +34,7 @@
 {"script": "report_tables", "seconds": 0.002, "finished_utc": "2026-12-05T18:02:43+00:00"}
 {"script": "q5_selection", "seconds": 85.967, "finished_utc": "2026-12-07T17:21:56+00:00"}
 {"script": "q5_mcda", "seconds": 0.419, "finished_utc": "2026-12-07T17:27:02+00:00"}
+{"script": "q4_importance", "seconds": 71.277, "finished_utc": "2026-12-07T17:44:29+00:00"}
+{"script": "q5_selection", "seconds": 81.035, "finished_utc": "2026-12-07T17:45:52+00:00"}
+{"script": "q5_mcda", "seconds": 0.434, "finished_utc": "2026-12-07T17:45:54+00:00"}
+{"script": "report_tables", "seconds": 0.002, "finished_utc": "2026-12-07T17:47:49+00:00"}

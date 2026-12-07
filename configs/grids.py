@@ -87,7 +87,7 @@ Q4_GRIDS = {
         "clf__class_weight": [None, "balanced"],
     },
     "Random Forest": {
-        "clf__max_depth": [None, 10, 20],
+        "clf__max_depth": [5, 7, 10, 20, None],  # 5, 7 added (D046)
         "clf__max_features": ["sqrt", 0.3, 0.6],
         "clf__class_weight": [None, "balanced_subsample"],
     },

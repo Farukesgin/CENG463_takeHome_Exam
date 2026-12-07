@@ -35,16 +35,26 @@ Refer to Tables~\ref{tab:q4_misleading_m1}, \ref{tab:q4_misleading_m2} and
 
 \subsection{Robustness to corrupted inputs (Question 5b)}\label{sec:robustness}
 
-\pending{Filled after Phase 5: corruption scenario, severities, Macro-F1 against severity.}
+\todo{Q5b (about 120 words). Explain the scenario (missing cells completely at random in all
+inputs, five corruption seeds, identical masks for all models, no retraining), compare the
+degradation of the models, and discuss which properties make a model robust to missing inputs.
+Refer to Table~\ref{tab:q5_robustness} and Figure~\ref{fig:q5_robustness}.}
 
-\todo{Q5b (about 120 words), after Phase 5.}
+\inputtable{q5_robustness}
+
+\resultfigure[0.8\linewidth]{q5_robustness}{Validation Macro-F1 against the share of input cells set
+missing completely at random (mean and standard deviation over five corruption seeds).}
 
 \subsection{Uncertainty: paired bootstrap (Question 5c)}\label{sec:bootstrap}
 
-\pending{Filled after Phase 5: paired bootstrap confidence interval, sampling unit and number of
-resamples.}
+\todo{Q5c (about 120 words). State the pair (rule R4), the sampling unit and the number of
+resamples; interpret the interval and explain what it permits and does not permit you to
+conclude. Refer to Table~\ref{tab:q5_bootstrap} and Figure~\ref{fig:q5_bootstrap}.}
 
-\todo{Q5c (about 120 words), after Phase 5.}
+\inputtable{q5_bootstrap}
+
+\resultfigure[0.75\linewidth]{q5_bootstrap}{Bootstrap distributions of the Macro-F1 difference between
+the random forest and Gaussian Naive Bayes (B = 10,000, same resampled indices for both models).}
 
 \subsection{Limitations and threats to validity}\label{sec:limitations}
 

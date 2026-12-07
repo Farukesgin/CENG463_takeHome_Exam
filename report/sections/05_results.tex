@@ -148,7 +148,12 @@ Macro-F1 drop over 10 repeats, error bar = standard deviation).}
 % ---------------------------------------------------------------------------
 \subsection{Cross-validated comparison of the final candidates (Question 5a)}\label{sec:results_q5}
 
-\pending{Filled after Phase 5: repeated cross-validation of the frozen candidates (mean and
-standard deviation over folds) and the corresponding box plot.}
+\todo{Q5a (about 100 words). Compare the candidates' repeated-CV means and their variation
+across folds; relate the ranking to the tuning CV and the validation results; discuss the large
+fold-to-fold variation of AdaBoost. Refer to Table~\ref{tab:q5_cv} and
+Figure~\ref{fig:q5_cv_boxplot}.}
 
-\todo{Q5a (about 100 words), after Phase 5.}
+\inputtable{q5_cv}
+
+\resultfigure[0.8\linewidth]{q5_cv_boxplot}{Macro-F1 of the seven frozen candidates over the same 15
+repeated stratified CV folds (5 folds x 3 repeats, seed 42) on the training partition.}

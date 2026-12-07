@@ -7,8 +7,8 @@
       "Recall (yes)": 0.625,
       "ROC-AUC": 0.79431,
       "PR-AUC": 0.39912,
-      "Fit time (s)": 0.15624,
-      "Inference (ms / 1000 rows)": 2.13498
+      "Fit time (s)": 0.15603,
+      "Inference (ms / 1000 rows)": 2.72415
     },
     {
       "Model": "Random Forest",
@@ -17,8 +17,8 @@
       "Recall (yes)": 0.6056,
       "ROC-AUC": 0.82166,
       "PR-AUC": 0.48915,
-      "Fit time (s)": 6.49848,
-      "Inference (ms / 1000 rows)": 12.46105
+      "Fit time (s)": 6.14557,
+      "Inference (ms / 1000 rows)": 11.86325
     },
     {
       "Model": "AdaBoost",
@@ -27,8 +27,8 @@
       "Recall (yes)": 0.57543,
       "ROC-AUC": 0.76688,
       "PR-AUC": 0.38101,
-      "Fit time (s)": 0.19281,
-      "Inference (ms / 1000 rows)": 2.42436
+      "Fit time (s)": 0.17715,
+      "Inference (ms / 1000 rows)": 2.20174
     },
     {
       "Model": "Gradient Boosting",
@@ -37,8 +37,8 @@
       "Recall (yes)": 0.63147,
       "ROC-AUC": 0.81447,
       "PR-AUC": 0.46659,
-      "Fit time (s)": 0.19952,
-      "Inference (ms / 1000 rows)": 2.03798
+      "Fit time (s)": 0.19485,
+      "Inference (ms / 1000 rows)": 1.9983
     },
     {
       "Model": "Gaussian NB (Q2 reference, R3)",
@@ -47,8 +47,8 @@
       "Recall (yes)": 0.44828,
       "ROC-AUC": 0.77828,
       "PR-AUC": 0.36474,
-      "Fit time (s)": 0.09872,
-      "Inference (ms / 1000 rows)": 2.63367
+      "Fit time (s)": 0.09118,
+      "Inference (ms / 1000 rows)": 2.5215
     }
   ],
   "builtin": [

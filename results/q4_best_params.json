@@ -22,8 +22,8 @@
       "clf__max_depth": 10,
       "clf__max_features": 0.3
     },
-    "n_configs": 18,
-    "search_seconds": 162.0,
+    "n_configs": 30,
+    "search_seconds": 218.5,
     "cv_f1_macro_mean": 0.6994779563317725,
     "cv_f1_macro_std": 0.012368600527833961,
     "train_f1_macro_mean": 0.7379088816902426,

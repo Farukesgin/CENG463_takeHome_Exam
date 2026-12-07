@@ -390,38 +390,38 @@
   "cost": [
     {
       "Model": "Logistic Regression",
-      "Fit time (s)": 1.52701,
-      "Inference (ms / 1000 rows)": 2.99241
+      "Fit time (s)": 1.3595,
+      "Inference (ms / 1000 rows)": 3.37953
     },
     {
       "Model": "Gaussian NB",
-      "Fit time (s)": 0.09541,
-      "Inference (ms / 1000 rows)": 2.44232
+      "Fit time (s)": 0.08944,
+      "Inference (ms / 1000 rows)": 2.39311
     },
     {
       "Model": "kNN",
-      "Fit time (s)": 0.07833,
-      "Inference (ms / 1000 rows)": 21.95663
+      "Fit time (s)": 0.07647,
+      "Inference (ms / 1000 rows)": 21.62469
     },
     {
       "Model": "Decision Tree",
-      "Fit time (s)": 0.14805,
-      "Inference (ms / 1000 rows)": 1.99772
+      "Fit time (s)": 0.13629,
+      "Inference (ms / 1000 rows)": 1.91347
     },
     {
       "Model": "Random Forest",
-      "Fit time (s)": 6.13623,
-      "Inference (ms / 1000 rows)": 12.25624
+      "Fit time (s)": 6.07799,
+      "Inference (ms / 1000 rows)": 12.32056
     },
     {
       "Model": "AdaBoost",
-      "Fit time (s)": 0.18167,
-      "Inference (ms / 1000 rows)": 2.426
+      "Fit time (s)": 0.17542,
+      "Inference (ms / 1000 rows)": 2.17828
     },
     {
       "Model": "Gradient Boosting",
-      "Fit time (s)": 0.20772,
-      "Inference (ms / 1000 rows)": 2.08146
+      "Fit time (s)": 0.18968,
+      "Inference (ms / 1000 rows)": 1.97971
     }
   ],
   "criteria_raw": [
@@ -429,50 +429,50 @@
       "Model": "Logistic Regression",
       "Predictive performance: CV Macro-F1 (higher better)": 0.66907,
       "Robustness: normalized AUC (higher better)": 0.62458,
-      "Training cost: fit time in s (lower better)": 1.52701,
-      "Inference cost: ms per 1000 rows (lower better)": 2.99241
+      "Training cost: fit time in s (lower better)": 1.3595,
+      "Inference cost: ms per 1000 rows (lower better)": 3.37953
     },
     {
       "Model": "Gaussian NB",
       "Predictive performance: CV Macro-F1 (higher better)": 0.67138,
       "Robustness: normalized AUC (higher better)": 0.66372,
-      "Training cost: fit time in s (lower better)": 0.09541,
-      "Inference cost: ms per 1000 rows (lower better)": 2.44232
+      "Training cost: fit time in s (lower better)": 0.08944,
+      "Inference cost: ms per 1000 rows (lower better)": 2.39311
     },
     {
       "Model": "kNN",
       "Predictive performance: CV Macro-F1 (higher better)": 0.65253,
       "Robustness: normalized AUC (higher better)": 0.61852,
-      "Training cost: fit time in s (lower better)": 0.07833,
-      "Inference cost: ms per 1000 rows (lower better)": 21.95663
+      "Training cost: fit time in s (lower better)": 0.07647,
+      "Inference cost: ms per 1000 rows (lower better)": 21.62469
     },
     {
       "Model": "Decision Tree",
       "Predictive performance: CV Macro-F1 (higher better)": 0.6843,
       "Robustness: normalized AUC (higher better)": 0.68521,
-      "Training cost: fit time in s (lower better)": 0.14805,
-      "Inference cost: ms per 1000 rows (lower better)": 1.99772
+      "Training cost: fit time in s (lower better)": 0.13629,
+      "Inference cost: ms per 1000 rows (lower better)": 1.91347
     },
     {
       "Model": "Random Forest",
       "Predictive performance: CV Macro-F1 (higher better)": 0.70053,
       "Robustness: normalized AUC (higher better)": 0.69143,
-      "Training cost: fit time in s (lower better)": 6.13623,
-      "Inference cost: ms per 1000 rows (lower better)": 12.25624
+      "Training cost: fit time in s (lower better)": 6.07799,
+      "Inference cost: ms per 1000 rows (lower better)": 12.32056
     },
     {
       "Model": "AdaBoost",
       "Predictive performance: CV Macro-F1 (higher better)": 0.68959,
       "Robustness: normalized AUC (higher better)": 0.69033,
-      "Training cost: fit time in s (lower better)": 0.18167,
-      "Inference cost: ms per 1000 rows (lower better)": 2.426
+      "Training cost: fit time in s (lower better)": 0.17542,
+      "Inference cost: ms per 1000 rows (lower better)": 2.17828
     },
     {
       "Model": "Gradient Boosting",
       "Predictive performance: CV Macro-F1 (higher better)": 0.68413,
       "Robustness: normalized AUC (higher better)": 0.67441,
-      "Training cost: fit time in s (lower better)": 0.20772,
-      "Inference cost: ms per 1000 rows (lower better)": 2.08146
+      "Training cost: fit time in s (lower better)": 0.18968,
+      "Inference cost: ms per 1000 rows (lower better)": 1.97971
     }
   ],
   "mcda": [
@@ -481,16 +481,16 @@
       "performance": 0.6843,
       "robustness": 0.68521,
       "interpretability": 5,
-      "training_cost": 0.14805,
-      "inference_cost": 1.99772,
+      "training_cost": 0.13629,
+      "inference_cost": 1.91347,
       "complexity": 1,
       "performance (normalized)": 0.66188,
       "robustness (normalized)": 0.91469,
       "interpretability (normalized)": 1.0,
-      "training_cost (normalized)": 0.98849,
+      "training_cost (normalized)": 0.99003,
       "inference_cost (normalized)": 1.0,
       "complexity (normalized)": 1.0,
-      "Weighted score": 0.84711,
+      "Weighted score": 0.84719,
       "Rank": 1
     },
     {
@@ -498,16 +498,16 @@
       "performance": 0.68959,
       "robustness": 0.69033,
       "interpretability": 4,
-      "training_cost": 0.18167,
-      "inference_cost": 2.426,
+      "training_cost": 0.17542,
+      "inference_cost": 2.17828,
       "complexity": 3,
       "performance (normalized)": 0.77208,
       "robustness (normalized)": 0.98491,
       "interpretability (normalized)": 0.75,
-      "training_cost (normalized)": 0.98294,
-      "inference_cost (normalized)": 0.97854,
+      "training_cost (normalized)": 0.98351,
+      "inference_cost (normalized)": 0.98657,
       "complexity (normalized)": 0.0,
-      "Weighted score": 0.76532,
+      "Weighted score": 0.76615,
       "Rank": 2
     },
     {
@@ -515,16 +515,16 @@
       "performance": 0.70053,
       "robustness": 0.69143,
       "interpretability": 1,
-      "training_cost": 6.13623,
-      "inference_cost": 12.25624,
+      "training_cost": 6.07799,
+      "inference_cost": 12.32056,
       "complexity": 2,
       "performance (normalized)": 1.0,
       "robustness (normalized)": 1.0,
       "interpretability (normalized)": 0.0,
       "training_cost (normalized)": 0.0,
-      "inference_cost (normalized)": 0.48602,
+      "inference_cost (normalized)": 0.47202,
       "complexity (normalized)": 0.5,
-      "Weighted score": 0.6986,
+      "Weighted score": 0.6972,
       "Rank": 3
     },
     {
@@ -532,16 +532,16 @@
       "performance": 0.67138,
       "robustness": 0.66372,
       "interpretability": 4,
-      "training_cost": 0.09541,
-      "inference_cost": 2.44232,
+      "training_cost": 0.08944,
+      "inference_cost": 2.39311,
       "complexity": 1,
       "performance (normalized)": 0.39271,
       "robustness (normalized)": 0.61994,
       "interpretability (normalized)": 0.75,
-      "training_cost (normalized)": 0.99718,
-      "inference_cost (normalized)": 0.97772,
+      "training_cost (normalized)": 0.99784,
+      "inference_cost (normalized)": 0.97567,
       "complexity (normalized)": 1.0,
-      "Weighted score": 0.6412,
+      "Weighted score": 0.64103,
       "Rank": 4
     },
     {
@@ -549,16 +549,16 @@
       "performance": 0.68413,
       "robustness": 0.67441,
       "interpretability": 3,
-      "training_cost": 0.20772,
-      "inference_cost": 2.08146,
+      "training_cost": 0.18968,
+      "inference_cost": 1.97971,
       "complexity": 3,
       "performance (normalized)": 0.65833,
       "robustness (normalized)": 0.76656,
       "interpretability (normalized)": 0.5,
-      "training_cost (normalized)": 0.97864,
-      "inference_cost (normalized)": 0.9958,
+      "training_cost (normalized)": 0.98114,
+      "inference_cost (normalized)": 0.99664,
       "complexity (normalized)": 0.0,
-      "Weighted score": 0.64016,
+      "Weighted score": 0.64037,
       "Rank": 5
     },
     {
@@ -566,16 +566,16 @@
       "performance": 0.66907,
       "robustness": 0.62458,
       "interpretability": 4,
-      "training_cost": 1.52701,
-      "inference_cost": 2.99241,
+      "training_cost": 1.3595,
+      "inference_cost": 3.37953,
       "complexity": 1,
       "performance (normalized)": 0.34458,
       "robustness (normalized)": 0.08312,
       "interpretability (normalized)": 0.75,
-      "training_cost (normalized)": 0.76086,
-      "inference_cost (normalized)": 0.95016,
+      "training_cost (normalized)": 0.78622,
+      "inference_cost (normalized)": 0.92562,
       "complexity (normalized)": 1.0,
-      "Weighted score": 0.50002,
+      "Weighted score": 0.49883,
       "Rank": 6
     },
     {
@@ -583,8 +583,8 @@
       "performance": 0.65253,
       "robustness": 0.61852,
       "interpretability": 2,
-      "training_cost": 0.07833,
-      "inference_cost": 21.95663,
+      "training_cost": 0.07647,
+      "inference_cost": 21.62469,
       "complexity": 2,
       "performance (normalized)": 0.0,
       "robustness (normalized)": 0.0,
@@ -599,12 +599,12 @@
   "mcda_summary": {
     "winner (R5)": "Decision Tree",
     "runner-up": "AdaBoost",
-    "margin": 0.0818,
+    "margin": 0.08104,
     "OAT changes winner": 0,
     "Monte Carlo win frequency": {
-      "Decision Tree": 0.9439,
-      "AdaBoost": 0.0438,
-      "Random Forest": 0.0123,
+      "Decision Tree": 0.9418,
+      "AdaBoost": 0.0463,
+      "Random Forest": 0.0119,
       "kNN": 0.0,
       "Gaussian NB": 0.0,
       "Logistic Regression": 0.0,
@@ -617,7 +617,7 @@
       "Factor": 0.5,
       "Winner": "Decision Tree",
       "Runner-up": "AdaBoost",
-      "Winner margin": 0.1298,
+      "Winner margin": 0.12885,
       "Winner changes": "no"
     },
     {
@@ -625,7 +625,7 @@
       "Factor": 1.5,
       "Winner": "Decision Tree",
       "Runner-up": "AdaBoost",
-      "Winner margin": 0.04979,
+      "Winner margin": 0.04917,
       "Winner changes": "no"
     },
     {
@@ -633,7 +633,7 @@
       "Factor": 0.5,
       "Winner": "Decision Tree",
       "Runner-up": "AdaBoost",
-      "Winner margin": 0.09869,
+      "Winner margin": 0.09785,
       "Winner changes": "no"
     },
     {
@@ -641,7 +641,7 @@
       "Factor": 1.5,
       "Winner": "Decision Tree",
       "Runner-up": "AdaBoost",
-      "Winner margin": 0.06798,
+      "Winner margin": 0.06729,
       "Winner changes": "no"
     },
     {
@@ -649,7 +649,7 @@
       "Factor": 0.5,
       "Winner": "Decision Tree",
       "Runner-up": "AdaBoost",
-      "Winner margin": 0.06816,
+      "Winner margin": 0.06734,
       "Winner changes": "no"
     },
     {
@@ -657,7 +657,7 @@
       "Factor": 1.5,
       "Winner": "Decision Tree",
       "Runner-up": "AdaBoost",
-      "Winner margin": 0.09353,
+      "Winner margin": 0.09283,
       "Winner changes": "no"
     },
     {
@@ -665,7 +665,7 @@
       "Factor": 0.5,
       "Winner": "Decision Tree",
       "Runner-up": "AdaBoost",
-      "Winner margin": 0.08375,
+      "Winner margin": 0.08295,
       "Winner changes": "no"
     },
     {
@@ -673,7 +673,7 @@
       "Factor": 1.5,
       "Winner": "Decision Tree",
       "Runner-up": "AdaBoost",
-      "Winner margin": 0.07994,
+      "Winner margin": 0.07922,
       "Winner changes": "no"
     },
     {
@@ -681,7 +681,7 @@
       "Factor": 0.5,
       "Winner": "Decision Tree",
       "Runner-up": "AdaBoost",
-      "Winner margin": 0.08497,
+      "Winner margin": 0.0846,
       "Winner changes": "no"
     },
     {
@@ -689,7 +689,7 @@
       "Factor": 1.5,
       "Winner": "Decision Tree",
       "Runner-up": "AdaBoost",
-      "Winner margin": 0.07892,
+      "Winner margin": 0.07782,
       "Winner changes": "no"
     },
     {
@@ -697,7 +697,7 @@
       "Factor": 0.5,
       "Winner": "Decision Tree",
       "Runner-up": "AdaBoost",
-      "Winner margin": 0.03347,
+      "Winner margin": 0.03268,
       "Winner changes": "no"
     },
     {
@@ -705,7 +705,7 @@
       "Factor": 1.5,
       "Winner": "Decision Tree",
       "Runner-up": "AdaBoost",
-      "Winner margin": 0.12552,
+      "Winner margin": 0.1248,
       "Winner changes": "no"
     },
     {
@@ -721,7 +721,7 @@
       "Factor": NaN,
       "Winner": "Decision Tree",
       "Runner-up": "Gaussian NB",
-      "Winner margin": 0.13792,
+      "Winner margin": 0.13841,
       "Winner changes": "no"
     },
     {
@@ -729,7 +729,7 @@
       "Factor": NaN,
       "Winner": "Decision Tree",
       "Runner-up": "AdaBoost",
-      "Winner margin": 0.15106,
+      "Winner margin": 0.15061,
       "Winner changes": "no"
     }
   ]

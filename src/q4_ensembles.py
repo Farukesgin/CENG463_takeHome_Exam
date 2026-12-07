@@ -363,6 +363,19 @@ if __name__ == "__main__":
     import sys
 
     with timed_run("q4_ensembles"):
+        if "--rf-only" in sys.argv:
+            # Re-run F4.3 only; boosting results (staged CV) are read back and the boosting
+            # figure is redrawn with the new random forest reference curve.
+            old = json.loads((config.RESULTS / "q4_ensembles_facts.json").read_text())
+            print("F4.3 random forest")
+            facts = run_rf()
+            facts |= {k: old[k] for k in ("boosting", "boosting_search_seconds",
+                                          "staged_cv_check")}
+            long = pd.read_csv(config.TABLES / "q4_boosting_staged_cv.csv", keep_default_na=False)
+            plot_boosting_curves(long, old["boosting"], pd.DataFrame(facts["rf_n_estimators"]))
+            (config.RESULTS / "q4_ensembles_facts.json").write_text(
+                json.dumps(facts, indent=2, default=str), encoding="utf-8")
+            sys.exit(0)
         if "--boosting-only" in sys.argv:
             # Re-run F4.4 only; the random forest results (deterministic) are read back.
             facts = json.loads((config.RESULTS / "q4_ensembles_facts.json").read_text())
