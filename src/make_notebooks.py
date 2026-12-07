@@ -67,6 +67,29 @@ if str(REPO_ROOT) not in sys.path:
 sys.argv = [{argv}]"""
 
 
+# Cells appended at the end of a notebook. The final test runs in --reproduce mode, which writes
+# nothing, so the recorded results of the single test evaluation are shown from results/.
+EXTRA_CELLS = {
+    "final_test": [
+        ("markdown", "**Recorded results of the single test evaluation** (written by the one run "
+                     "after the freeze; read from `results/`, not recomputed)."),
+        ("code", """import json
+
+import pandas as pd
+from IPython.display import HTML, Image, display
+
+from src import config
+
+print(json.dumps(json.loads((config.LOGS / "TEST_RUN_LOG.json").read_text()), indent=2))
+for name in ["q5_final_test", "q5_final_test_per_class", "q5_val_vs_test", "q3_final_test"]:
+    display(HTML(f"<b>Table {name}</b> (results/tables/{name}.csv)"),
+            pd.read_csv(config.TABLES / f"{name}.csv"))
+display(HTML("<b>Figure q5_final_test_cm</b> (results/figures/q5_final_test_cm.png)"),
+        Image(filename=str(config.FIGURES / "q5_final_test_cm.png"), width=800))"""),
+    ],
+}
+
+
 def notebook_path(index: int, step: str) -> Path:
     return NB_DIR / f"{index:02d}_{step}.ipynb"
 
@@ -79,6 +102,9 @@ def convert(index: int, step: str, args: list) -> nbformat.NotebookNode:
         nbformat.v4.new_markdown_cell(NOTE.format(step=step, args=arg_text)),
         nbformat.v4.new_code_cell(SETUP.format(argv=argv)),
     ]
+    for kind, source in EXTRA_CELLS.get(step, []):
+        make = nbformat.v4.new_markdown_cell if kind == "markdown" else nbformat.v4.new_code_cell
+        nb.cells.append(make(source))
     nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3 (ipykernel)",
                                  "language": "python"}
     nb.metadata.pop("jupytext", None)
