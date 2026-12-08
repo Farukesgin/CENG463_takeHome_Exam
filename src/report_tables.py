@@ -148,6 +148,8 @@ def llm_usage_table() -> None:
         if not re.match(r"^\| \d{4}-\d{2}-\d{2} \|", line):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        # Markdown backslash escapes (e.g. "\_" written by a Markdown editor) -> the character
+        cells = [re.sub(r"\\([\\`*_{}\[\]()#+\-.!<>~])", r"\1", c) for c in cells]
         date, tool, prompt, work = cells[:4]
         rows.append([date, tool.replace("`", ""), prompt, work])
     # A longtable: the log is longer than one page.
