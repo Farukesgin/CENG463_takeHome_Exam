@@ -1,10 +1,19 @@
 \section{Introduction, research questions, and datasets}\label{sec:intro}
 
-\todo{Introduction (about 300 words). Cover: the goal of the study (a trustworthy end-to-end
-machine-learning workflow); 3--5 research questions that the five exam questions answer; a short
-description of the two datasets and why each was chosen (classification: bank telemarketing,
-\citet{moro2014data}, \citet{moro2014bank}; regression: California block groups,
-\citet{pace1997sparse}); a one-sentence overview of the report structure. Refer to
-Table~\ref{tab:q0_datasets}.}
+The main goal of this study is not just getting a high score. Instead, it aims to show under what conditions we can trust a given score. Because of this, we look at how the data is checked, how the partitions are created, what decisions are finalized before seeing any results, and when a metric can fool us. We turned the five questions in the assignment into the following research questions:
+
+\begin{description}
+  \item[RQ1] Even if the code runs fine, when and how much do protocol errors like leakage, wrong sampling, or ignoring time order inflate the reported score? (Q1)
+  \item[RQ2] In an imbalanced problem, how do representation, model assumptions, and the decision threshold change the ranking of classifiers and their error types? (Q2)
+  \item[RQ3] When predicting a continuous target, how do complexity and regularization change the bias-variance balance? To what extent do correlated predictors break the interpretation of coefficients? (Q3)
+  \item[RQ4] How big is the trade-off between the explainability of a single tree and the prediction power of ensemble methods? When do feature importance metrics mislead us while explaining these models? (Q4)
+  \item[RQ5] When choosing the final model, how can we make a more defensible decision by looking at uncertainty, robustness, and cost factors together instead of relying on a single headline metric? (Q5)
+\end{description}
+
+For the classification data, we used the Bank Marketing dataset~\citep{moro2014data,moro2014bank}, which belongs to telemarketing campaigns run by a Portuguese bank between 2008 and 2010. This dataset has a total of 41,188 calls, 20 inputs, and a binary target variable showing if the client subscribed to a term deposit (Table~\ref{tab:q0_datasets}). The main reason we picked this data is that it naturally contains the challenges targeted in the assignment, so we don't need to produce them artificially. For example, the positive rate is only 11.27\%, numeric and categorical features are mixed together, and there is a sentinel value with \texttt{unknown} labels. Also, the \texttt{duration} variable is a post-outcome variable, as stated in the dataset's own source. Since the rows are in chronological order, it allowed us to check the time-related drift effect as well. 
+
+As for the regression data, we chose California Housing~\citep{pace1997sparse}. It consists of 20,640 block groups, 8 numeric features, and a median house value target expressed in 100,000 USD units. The relatively clean structure of the data helped us focus on the complexity and regularization concepts in Q3 rather than data cleaning. Besides this, the target variable capped at 5.0 and two highly correlated feature pairs offer a natural ground for residual and coefficient analysis. Both datasets are publicly available and can be loaded in a reproducible way using scikit-learn~\citep{pedregosa2011scikit}.
+
+Perhaps the most teaching finding of the report is that the biggest inflation in the score was caused by a protocol error, not the model selection. Doing oversampling before the cross-validation (CV) process jumped the CV Macro-F1 value of a decision tree from 0.607 to 0.944, even though it did not change the validation score at all. In the following parts of the report; Section~\ref{sec:data} covers data inspection and leakage checks, Sections~\ref{sec:methods} and~\ref{sec:validation} explain the models built and the fixed protocol, Section~\ref{sec:results} presents the obtained results, Section~\ref{sec:error} shares the error analysis and the limitations of the study, and Section~\ref{sec:selection} covers the final model selection and the single test evaluation.
 
 \inputtable{q0_datasets}

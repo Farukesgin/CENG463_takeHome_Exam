@@ -1,38 +1,21 @@
 \section{Methods and experimental design (Questions 1--5)}\label{sec:methods}
 
-\todo{Methods overview (about 120 words). Summarize the common design: one fixed stratified
-split per task, tuning by 5-fold cross-validation on the training partition only, the validation
-partition for comparisons and analyses, pre-registered selection rules (R1--R6 in
-docs/PROTOCOL.md), and a single test evaluation after the freeze. Refer to
-Figure~\ref{fig:protocol_diagram} and Section~\ref{sec:validation}.}
+Both tasks follow the same skeleton (Figure~\ref{fig:protocol_diagram}, Table~\ref{tab:q0_protocol}). Each dataset was split once with a 60/20/20 ratio using \textit{stratified} logic and \textit{seed} 42. We chose the hyperparameters using 5-fold CV only on the \textit{train partition}. In this process, we used \textit{Macro-F1} for classification models and RMSE for regression models. The best CV configuration of each model family was \textit{fit} again on the entire \textit{train} set and set as a final candidate. The \textit{validation partition} was never used in hyperparameter selection. We kept it only for model comparison, error analysis, and \textit{importance} and \textit{robustness} checks. We wrote the rules that decide which model will be chosen (R1--R6, \texttt{docs/PROTOCOL.md}) before even building the first model. Any changes made later were recorded with their dates and reasons. The data cleaning (K1) and regression splitting (K3) decisions, as well as expanding the NB grid (D025) based only on the \textit{train} CV because the best configurations were at the edge, are examples of these kinds of fixes. The \textit{test partition} was locked in the code. We planned to open it only once after the final selection was frozen. This design prevents the extreme optimism that comes from doing the selection and evaluation on the same data. Otherwise, a model chosen by looking at the \textit{test} set would pick the configuration that looks good there by chance, and the reported score would become the maximum value of many tries instead of an actual prediction.
 
 \subsection{Classification models (Question 2a)}\label{sec:methods_clf}
 
-\todo{Q2a (about 80 words). Logistic regression, Naive Bayes, k-nearest neighbours and the
-majority-class dummy; which representation each model uses and why (in particular the Bernoulli
-NB with quantile-binned numeric features versus Gaussian NB on standardized features, and which
-variant was finalized). Refer to Table~\ref{tab:q2_nb_representation} and
-Table~\ref{tab:q1_transform_matrix}.}
+On the Q1 data, we trained Logistic Regression, k-Nearest Neighbors, and Naive Bayes, along with a \textit{majority-class} Dummy as a baseline. There is no single natural representation for Naive Bayes because some of the \textit{features} are continuous and some are \textit{one-hot}. So, we compared two representations with the same CV protocol (Table~\ref{tab:q2_nb_representation}). Because Bernoulli NB treats every \textit{feature} as 0/1, it requires the \textit{numeric} columns to be separated into \textit{quantile bins}. Gaussian NB, on the other hand, assumes both standardized \textit{numeric} columns and \textit{one-hot} columns are normal within the class. This assumption is clearly wrong for 0/1 columns, but getting the decision on the right side is more important for classification than having the exact density. Gaussian NB (0.672) beat Bernoulli NB (0.666) in CV \textit{Macro-F1} and became the final NB based on R1. But Bernoulli NB is ahead in CV \textit{ROC-AUC} and \textit{PR-AUC}. Since the difference is roughly one \textit{fold} standard deviation, the choice completely depends on the target metric.
 
 \inputtable{q2_nb_representation}
 
 \subsection{Regression models (Question 3b)}\label{sec:methods_reg}
 
-\todo{Q3b (about 60 words). Dummy regressor, OLS, Ridge, Lasso, decision-tree and random-forest
-regressors; scaling inside the pipelines of the linear models only. Search spaces are in
-Table~\ref{tab:q3_grids}.}
+We trained six regressors: OLS, Ridge, Lasso, decision tree, and \textit{random forest}, starting with a Dummy that predicts the \textit{train} mean (Table~\ref{tab:q3_grids}). For linear models, \textit{StandardScaler} is inside the data processing pipeline. This is needed so that the Ridge and Lasso penalties are applied to each coefficient on the same scale, and so the coefficients can be compared to each other directly. No \textit{scaling} was applied to tree regressors because split points only depend on the order of values, and a monotonic transformation does not change the structure of the tree. The selection metric was set as RMSE, and according to rule R6, the final regression model is the one with the lowest CV RMSE value.
 
 \subsection{Decision trees and ensembles (Question 4a)}\label{sec:methods_trees}
 
-\todo{Q4a (about 60 words). Decision tree, random forest, AdaBoost and gradient boosting on the
-same split, preprocessing and CV protocol as Question 2, with the strongest non-tree model of
-Question 2 as the reference (rule R3). Mention the staged CV used for boosting and that
-class weighting (none or balanced) is tuned for all four tree models; for boosting it is
-applied through balanced sample weights computed from the training fold.}
+Decision tree, random forest~\citep{breiman1996bagging,breiman2001random}, AdaBoost~\citep{freund1997decision,zhu2009multi}, and gradient boosting~\citep{friedman2001greedy} were tuned on a \textit{tree preprocessor} that does not include \textit{scaling}. They used the same split, CV, and selection metric as Q2 (Table~\ref{tab:q4_grids}). Based on R3, the baseline model is Gaussian NB, the best \textit{non-dummy} model from Q2. For \textit{boosting}, we trained every configuration once with 1000 \textit{estimators} per \textit{fold} and scored them at every stage (\textit{staged} CV). The difference between this and normal CV at four checkpoints is zero (Table~\ref{tab:q4_staged_cv_check}). Class weight (none or \texttt{balanced}) is in the grid for all four models. In \textit{boosting}, it is applied as a \texttt{sample\_weight} calculated from the labels of each training \textit{fold}. The weights were only in the decision tree and RF in the first grid. We added them to \textit{boosting} too, so the comparison wouldn't rely too much on behavior at the 0.5 threshold rather than the model family (Q2d, I1). Because the best settings stayed at the grid limit, 1.5 and 2.0 were added to the AdaBoost \textit{learning rate}, 5 and 6 to the GB depth, and the \textit{estimator} limit was raised from 500 to 1000 (D041).
 
 \subsection{Robustness, uncertainty, and model selection (Question 5)}\label{sec:methods_q5}
 
-\todo{Q5 design (about 80 words). The seven candidates (K5a), repeated stratified CV with
-identical folds, the missing-value robustness scenario (K5b), the paired bootstrap design (rule
-R4, B = 10,000), the multi-criteria selection (K5c), the freeze and the refit policy. All fixed
-before the test evaluation (docs/PROTOCOL.md change log).}
+The entire Q5 design was also locked before touching the \textit{test} set and logged in the PROTOCOL change record with dates. We took seven candidates from Q2 and Q4 (K5a, D043): LR, Gaussian NB, and kNN, along with decision tree, RF, AdaBoost, and GB. This list meets the condition of having at least one linear/probabilistic method and at least one \textit{ensemble}. The candidates were re-evaluated with their frozen settings using 5 \textit{fold} $\times$ 3 repeat \textit{stratified} CV on the \textit{train partition}, and all used the same 15 \textit{folds}. For the \textit{robustness} scenario (K5b), we left cells in the \textit{validation} set completely random (MCAR) missing at different rates (Section~\ref{sec:robustness}). The \textit{paired bootstrap} pair was decided by rule R4 (Section~\ref{sec:bootstrap}). The final choice was made with a multi-criteria table where the weights and ordinal scores were written before the MCDA outcome was calculated (K5c, D044). The frozen candidates were \textit{fit} again on the combined \textit{train} and \textit{validation} sets and evaluated only once on the \textit{test} set (D045). This way, the decision is never left to a single headline metric at any stage.

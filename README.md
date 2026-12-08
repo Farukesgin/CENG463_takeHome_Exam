@@ -54,14 +54,40 @@ python run_all.py --only q1_audit_split q1_leakage_demo
 python -m pytest             # unit tests
 ```
 
-Each step is a standalone script (`python -m src.<name>`) in `# %%` cell format. The folder
-`notebooks/` holds the same scripts as executed Jupyter notebooks (created with `jupytext` and
-executed with `nbconvert` in a clean clone of this repository).
+Each step is a standalone script (`python -m src.<name>`) written in `# %%` cell format.
 
 Approximate wall times on the machine in `results/env_info.json` (16 logical cores) are listed
 in `results/logs/runtimes.jsonl` and in Table `tab:runtimes` of the report. The longest step is
-`q4_ensembles` (boosting staged cross-validation, about 75 minutes); a complete run takes about
-1.5 to 2 hours.
+`q4_ensembles` (random forest and boosting staged cross-validation, about 67 minutes); the
+complete `python run_all.py` took 86 minutes in the clean-environment check below.
+
+## Jupyter notebooks
+
+`notebooks/` holds every step as an executed Jupyter notebook, in run order
+(`01_data.ipynb` ... `14_final_test.ipynb`). The notebooks are generated from the scripts by
+`python -m src.make_notebooks` (the scripts are the source) and were executed in a fresh clone of
+this repository, so their outputs are those of a clean run.
+
+```bash
+jupyter lab notebooks/        # with the virtual environment active
+```
+
+- The first code cell puts the repository root on the import path (Jupyter starts the kernel in
+  `notebooks/`), so the notebooks run as they are, in order, with "Run All".
+- Every table and figure the code writes to `results/` is also shown inline.
+- A notebook writes the same files as the corresponding script. `10_q4_ensembles.ipynb` takes
+  about 67 minutes.
+- `14_final_test.ipynb` does not open the test set again for a new evaluation: it runs
+  `final_test --reproduce`, which re-computes the recorded test metrics and compares them with
+  the saved tables, and then shows the recorded results of the single test evaluation.
+- In the stored outputs the absolute path of the repository is replaced by `<repo>` (it appears
+  in warning messages).
+- The generator passes one warning filter to the kernel (`QUIET_WARNINGS` in
+  `src/make_notebooks.py`): a scikit-learn `UserWarning` about configuration propagation to
+  joblib workers, which `q4_ensembles` would otherwise print thousands of times in a notebook.
+  It does not affect the results. `10_q4_ensembles.ipynb` was re-executed with this filter in
+  a second fresh clone, so its timing values come from a different run than those of the other
+  notebooks.
 
 ## Test-set lock, freeze and the single test evaluation
 
@@ -93,9 +119,10 @@ src/report_tables.py    report support tables
 src/facts.py            collects result numbers into internal fact sheets for the author
                         (output not part of the submission)
 src/make_zip.py         builds and checks the submission archive (python -m src.make_zip)
+src/make_notebooks.py   generates and executes the notebooks in notebooks/
 src/protocol_diagram.py TikZ protocol diagram
 tests/                  unit tests: preprocessing fitted on training data only, test-set lock
-notebooks/              executed notebooks of the analysis scripts
+notebooks/              executed notebooks, generated from the scripts (01 ... 14)
 data/splits/            fixed partition indices (.npy) and split summaries
 results/tables/         every table as .csv and .tex
 results/figures/        every figure as .png (300 dpi) and .pdf
@@ -134,11 +161,28 @@ run_all.py              runs everything in order
 ## Reproducibility notes
 
 - All model results are deterministic given the seed. Timing measurements (fit and inference
-  times) vary between runs and machines; the multi-criteria scores that use them can therefore
-  differ slightly in a re-run, while the frozen configuration and the test evaluation do not
-  change.
-- The clean-environment check (fresh clone, new virtual environment, `pip install -r
-  requirements.txt`, `python run_all.py`) is described in `docs/DECISIONS.md`.
+  times) vary between runs and machines, so the multi-criteria scores that use them can differ
+  slightly in a re-run; the frozen configuration and the test evaluation do not change.
+- Clean-environment check (2026-12-07): fresh clone, new Python 3.12 virtual environment,
+  `pip install -r requirements.txt`, `python run_all.py`. All steps succeeded in 86 minutes.
+  68 of the 87 result tables were byte-identical to the stored ones. The other 19 differed only
+  in timing values (fit and score times of the grid searches, fit and inference times in
+  `q4_comparison` and `q5_cost`) and in the multi-criteria scores computed from them (largest
+  change of a weighted score 0.0034; ranking, winner and sensitivity results unchanged). The
+  recorded test evaluation was reproduced with a difference of 0.
+- Notebook run (2026-12-07/08, in the same clean-environment clone after updating it to the
+  commit with the notebook generator; all 14 notebooks executed in order): the same
+  68 tables were byte-identical and the same 19 differed only in timing values and the
+  multi-criteria scores computed from them (largest change of a weighted score 0.0025). Ranks
+  4 and 5 of the multi-criteria table (Gaussian NB and gradient boosting, whose weighted scores
+  differ by less than 0.001) swapped places; the winner, ranks 1-3, the runner-up in every
+  sensitivity scenario and the recorded test evaluation (difference 0) did not change. The
+  stored tables in `results/` are those of the original run, on which the report is based.
+- Comparison files: `results/logs/reproduction_compare_run_all.json` and
+  `results/logs/reproduction_compare_notebooks.json` (tables that differ, with the largest
+  absolute difference per column; in `q5_mcda.csv` rows are compared by position, so the swap
+  of ranks 4 and 5 appears as differences in every column of those rows).
+- Details are in `docs/DECISIONS.md` (D050).
 
 ## LLM usage
 

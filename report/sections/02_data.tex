@@ -2,13 +2,13 @@
 
 \subsection{Classification data: Bank Marketing (Question 1a)}\label{sec:data_clf}
 
-\todo{Q1a (about 150 words). Domain, target, feature types, sample size and class distribution;
-missing values and ``unknown'' labels; duplicates; anomalous values (the pdays sentinel and the
-rows where pdays = 999 although previous > 0); problematic predictors (duration as a post-outcome
-variable, near-constant default, correlated socio-economic variables acting as a time proxy) and
-why each is problematic; the cleaning decisions taken before the split and their justification.
-Refer to Tables~\ref{tab:q1_dataset_summary} and \ref{tab:q1_audit_table} and
-Figures~\ref{fig:q1_positive_rate_by_row_order} and \ref{fig:q1_corr_heatmap_train}.}
+Each row in the Bank Marketing dataset represents a campaign call made with a client~\citep{moro2014data}. The target variable $y$ has 36,548 \textit{no} (88.73\%) and 4,640 \textit{yes} (11.27\%) labels. Out of 20 \textit{input} variables, 10 are \textit{numeric}, 9 are categorical, and 1 is in \textit{binary} form (Table~\ref{tab:q1_dataset_summary}). We calculated distribution statistics like \textit{skewness}, correlation, and \textit{outliers} only from the \textit{train partition} (Table~\ref{tab:q1_audit_table}).
+
+Even though there are no NaN values in the dataset, missing data is kept in two different formats. At least one \texttt{unknown} value exists in 25.98\% of the rows. Instead of \textit{imputing} these values, we kept them as a separate category because the missingness itself carries information. For example, in the \textit{train} set, the positive rate of clients with \texttt{default}=\texttt{unknown} is 5.47\%, while it is 12.77\% for those with \texttt{default}=\texttt{no}. On the other hand, 96.32\% of the \texttt{pdays} variable is filled with the value 999, which means \textit{not called before}. But 4,110 of this group have \texttt{previous}~$>0$. So, 999 shows that there is no day record, not that there is no previous contact. Since leaving 999 as numeric would ruin the scale and distances, we turned these values into NaN and added a \textit{missing indicator}.
+
+Three \textit{predictors} are problematic. \texttt{duration} is a variable learned after the call result is known, and UCI documents suggest it only for \textit{benchmark} purposes. Because of this, we removed it from the dataset. \texttt{default}=\texttt{yes} occurs in only 3 rows. We can only learn noise from this level, but we kept and flagged the \textit{feature} so we wouldn't lose the information carried by the \texttt{unknown} level. Five macroeconomic variables are almost completely dependent on each other ($r=0.972$ between \textit{emp.var.rate} and \textit{euribor3m}, Figure~\ref{fig:q1_corr_heatmap_train}) and they change together with the row order. The positive rate is 2.77\% in the first decile and 45.94\% in the last decile (Figure~\ref{fig:q1_positive_rate_by_row_order}). These variables are \textit{time proxies} that reflect the period the call was made, not the client. \texttt{campaign} is highly skewed (\textit{skewness} 4.95, maximum 56 calls), but these values are not errors. They are real observations, even if they are rare.
+
+We removed 12 \textit{exact duplicate} rows that do not have label conflicts before splitting. We did this so the same sample wouldn't fall into different \textit{partitions}. After removing \texttt{duration}, 1,784 more rows look exactly the same, and different labels fall on the same \textit{features} in 237 groups. We did not delete them because they are different calls. These conflicting groups create a natural error baseline that no model can go below with the current \textit{features}.
 
 \inputtable{q1_dataset_summary}
 \inputtable{q1_audit_table}
@@ -21,13 +21,11 @@ features on the training partition.}
 
 \subsection{Partitioning: stratified versus random sampling (Question 1b)}\label{sec:split}
 
-\todo{Q1b (about 120 words). Justify the 60/20/20 train/validation/test design; compare
-stratified and ordinary random sampling with the measured class-proportion deviations (full data
-and the small-n subsamples); discuss when each approach can fail (small samples, rare classes,
-non-i.i.d.\ rows such as the time ordering in Figure~\ref{fig:q1_positive_rate_by_row_order}).
-Optional (bonus B1): what the temporal holdout in Table~\ref{tab:q1_temporal_holdout} shows.
-Refer to Tables~\ref{tab:q1_split_sizes}, \ref{tab:q1_strat_vs_random},
-\ref{tab:q1_strat_vs_random_small_n} and Figure~\ref{fig:q1_strat_vs_random}.}
+We split the cleaned 41,176 rows with a 60/20/20 ratio based on the $y$ variable using \textit{stratified} logic and \textit{seed} 42 (Table~\ref{tab:q1_split_sizes}). The \textit{train} part was reserved for 5-fold CV for hyperparameter selection, the \textit{validation} part for model comparison and analysis, and the \textit{test} part for a one-time evaluation of the frozen models.
+
+In the \textit{stratified split} done with 200 different \textit{seeds}, the positive rate deviation stayed below 0.003 points in every \textit{partition}, and its standard deviation came out exactly zero. This is because \textit{stratification} fixes the number of positives that will fall into each \textit{partition}, and the \textit{seed} only changes which rows will be chosen. In the \textit{random split}, the average deviation is 0.10 to 0.25 points, and 0.90 points in the worst case (Table~\ref{tab:q1_strat_vs_random}). This difference looks unimportant on the whole data, but it becomes a deciding factor for small $n$ since the sampling error grows by roughly $\sqrt{p(1-p)/n}$. At $n=60$, the \textit{random} deviation jumped to 31.67 points, and no positives fell into one \textit{partition} in 72 out of 200 trials. In such a \textit{partition}, \textit{recall} and \textit{PR-AUC} are undefined (Table~\ref{tab:q1_strat_vs_random_small_n}, Figure~\ref{fig:q1_strat_vs_random}). \textit{Stratification} also has a limit. 10 trials gave a \textit{ValueError} at the same $n$ because the ratio cannot be kept if a class does not have enough samples for the number of parts.
+
+Both methods assume that the rows are independent and identically distributed (\textit{i.i.d.}). However, the rows are chronological in this data. In the B1 bonus experiment we did with only \textit{train} and \textit{validation} rows, we trained on the first 80\% and tested on the last 20\%. Here, the \textit{ROC-AUC} dropped from 0.792 in the \textit{random split} to 0.749 (Table~\ref{tab:q1_temporal_holdout}). The increase of \textit{PR-AUC} from 0.455 to 0.532 is not an improvement. The positive rate rose to 30.86\% in the evaluation slice, so the chance level of \textit{PR-AUC} also went up. A shuffled \textit{split} makes the model's ability to predict the future look more optimistic than it is.
 
 \inputtable{q1_split_sizes}
 \inputtable{q1_strat_vs_random}
@@ -41,20 +39,21 @@ the full cleaned data and on random subsamples of 1000, 200 and 60 rows.}
 
 \subsection{Leakage-safe preprocessing (Question 1c)}\label{sec:preprocessing}
 
-\todo{Q1c (about 90 words). Describe the pipeline (imputation and missing indicator, scaling,
-one-hot encoding with unknown categories ignored, quantile binning for Bernoulli NB) and explain
-which transformations each model family needs and why. Mention that every transformer is fitted
-on training data only (training folds within CV) and that this is unit-tested. Refer to
-Table~\ref{tab:q1_transform_matrix}.}
+We put all transformation steps into the same \textit{pipeline} as the model. The transformations are \textit{fit} only on the training part of each \textit{fold} in CV, and on the whole \textit{train partition} for the final model (Table~\ref{tab:q1_transform_matrix}). \textit{Numeric} missing values were filled with \textit{median imputation}. Categorical columns were converted to \textit{one-hot} with \texttt{handle\_unknown='ignore'}. This way, an unseen category in live usage will produce a row with all \textit{one-hot} columns as zero instead of giving an error.
+
+The model family decides the remaining steps. Since the distance in kNN and the L2 penalty in LR are sensitive to scale, we gave \textit{standardized} \textit{features} to these models. Gaussian NB is actually independent of scale. But \texttt{var\_smoothing} adds a constant proportional to the largest variance, so an unstandardized column (like \texttt{nr.employed}) would crush the variance of the other columns. Trees only split based on the order of values, so they don't need scaling. Bernoulli NB models every \textit{feature} as 0/1, so we split \textit{numeric} columns into \textit{quantile bins} and converted them to \textit{one-hot}. No text \textit{feature} was used. We confirmed with \textit{unit tests} that unseen categories are handled, \textit{scaler} and \textit{imputer} statistics come only from the \textit{train} set, and no \textit{scaling} is done on trees.
 
 \inputtable{q1_transform_matrix}
 
 \subsection{Controlled leakage demonstration (Question 1d)}\label{sec:leakage}
 
-\todo{Q1d (about 120 words). Describe the valid procedures (V1--V3) and the deliberately invalid
-ones (L1--L3, L2b), each labelled INVALID; report the effect on cross-validation and validation
-scores; explain why any apparent improvement is untrustworthy (including why L3 shows no gap).
-Refer to Table~\ref{tab:q1_leakage} and Figure~\ref{fig:q1_leakage}.}
+We tested every invalid procedure (INVALID) side by side with its valid version by changing only one step (Table~\ref{tab:q1_leakage}, Figure~\ref{fig:q1_leakage}). The INVALID procedures were built wrong on purpose. They are just for demonstration and were not used in any model selection.
+
+In the L1 (INVALID) scenario, \textit{oversampling} was applied to the whole \textit{train} set before CV. Because of this, copies of a positive sample fell into both training and evaluation \textit{folds}. Memorizing models like an unpruned decision tree or 1-NN would have already seen the twin of the row they evaluate during training. As a result, the CV \textit{Macro-F1} value of the decision tree jumped from 0.607 to 0.944, and \textit{recall(yes)} became 0.999. The \textit{validation} score did not change at all (0.620) because both procedures produce the same model. What gets broken is not the model, but our evaluation of the model.
+
+The effect of \textit{feature selection} leakage depends on the data. The difference between L2 and V3 on the whole data is only $7\times10^{-7}$. This happens because strong signals make sure the same 10 \textit{features} are selected in every \textit{fold}. In L2b, which has 300 rows and 200 pure noise \textit{features}, the selection picks the noise that relates to the label by chance. Here, the CV score falsely rises from 0.433 to 0.583, while the \textit{validation} stays at the chance level (0.463)~\citep{hastie2009elements}. Selection leakage is dangerous when the sample is small, the number of \textit{features} is large, and the signal is weak.
+
+The sneakiest leakage is in the L3 (INVALID) scenario. When \texttt{duration} is added, \textit{Macro-F1} goes up together in both CV (from 0.646 to 0.736) and \textit{validation} (from 0.642 to 0.737), and the difference between them is almost zero. Since the source of the leakage is the \textit{feature} itself, both \textit{partitions} inflate in the same way, and no \textit{held-out} check can catch this~\citep{kaufman2012leakage}. This 0.09 gain comes from information that cannot be known before the call starts, and it will disappear when the model goes live. Comparing scores is not enough to detect \textit{leakage}. We need to question whether each piece of information is available at the time of prediction~\citep{kapoor2023leakage}.
 
 \inputtable{q1_leakage}
 
@@ -74,20 +73,22 @@ and a single evaluation on the locked test partition.}
 \label{fig:protocol_diagram}
 \end{figure}
 
-\todo{Q1e (about 100 words). Explain at least three failure modes that could invalidate the
-reported results even though the code runs (for example duplicates across partitions, temporal
-drift, post-outcome features, resampling or feature selection before cross-validation). Use the
-evidence in this section. The audit table is Table~\ref{tab:q1_audit_table} and the protocol
-diagram is Figure~\ref{fig:protocol_diagram}.}
+The audit table is summarized in Table~\ref{tab:q1_audit_table}, and the experiment protocol in Figure~\ref{fig:protocol_diagram}. Even if the written code works perfectly, we found four main failure modes that could make the results invalid:
+
+\begin{enumerate}
+  \item \textit{Post-outcome feature.} A variable learned after the call result is known, like \texttt{duration}, inflates CV and \textit{validation} scores together (L3). The only defense is to question if every \textit{feature} is known at prediction time. We dropped \texttt{duration} before splitting because of this.
+  \item \textit{Steps learned outside of CV.} If \textit{oversampling} or \textit{feature selection} operations are done before dividing into \textit{folds}, the resulting CV score breaks away from reality by a large margin (L1 and L2b). We prevented this leakage by including every step that learns from data into the \textit{pipeline}.
+  \item \textit{Duplicates across partitions.} Having the same row in both \textit{train} and \textit{test} makes memorization look like generalization. We deleted 12 \textit{exact duplicates}, but 1,784 rows that look the same after removing \texttt{duration} might be spread across different \textit{partitions}. This risk is partially open.
+  \item \textit{Time drift.} Because \textit{random} and \textit{stratified split} mix the past and the future, the scores come out optimistic (B1, Section~\ref{sec:split}). We measure and report this, but our design does not fix it. This is the biggest open risk.
+\end{enumerate}
 
 \subsection{Regression data: California Housing (Question 3a)}\label{sec:data_reg}
 
-\todo{Q3a (about 130 words). Missing data, target distribution and capping, high-correlation
-predictors and VIF, outliers; justify the split (stratified by target quantile bins), the
-decisions to keep capped targets and outliers and not to transform the target, and the
-preprocessing (scaling inside the pipelines of the linear models). Refer to
-Tables~\ref{tab:q3_dataset_summary}, \ref{tab:q3_split_sizes}, \ref{tab:q3_audit} and
-Figures~\ref{fig:q3_target_hist_train}, \ref{fig:q3_corr_heatmap_train}.}
+In California Housing, every row represents a \textit{block group}. There are no missing or repeating rows among the 20,640 rows (Table~\ref{tab:q3_dataset_summary}). The main problem is in the target. The highest value is 5.00001, and 965 rows are exactly at this value. This means houses over 500,000 USD were capped at this limit (Figure~\ref{fig:q3_target_hist_train}). There is also a pile-up at the value 52 in \texttt{HouseAge} (1,273 rows). The target is right-skewed in the \textit{train} set (\textit{skewness} 0.987).
+
+Two \textit{feature} pairs are highly correlated: \texttt{Latitude} and \texttt{Longitude} ($r=-0.924$), and \texttt{AveRooms} and \texttt{AveBedrms} ($r=0.810$) (Table~\ref{tab:q3_corr_pairs_train}, Figure~\ref{fig:q3_corr_heatmap_train}). VIF also highlights the same four \textit{features} (5.76 to 9.35). None of the others exceed 2.62 (Table~\ref{tab:q3_audit}). Extreme values are also noticeable. \texttt{AveOccup} goes up to 599.7 (\textit{skewness} 90.67), and \texttt{AveRooms} goes up to 62.4. Rather than being measurement errors, these look like exceptional \textit{block groups} such as vacation spots with few households but plenty of empty houses. Therefore, we did not delete or cap them, we only reported them.
+
+We did the \textit{split} as 60/20/20 in a \textit{stratified} way by separating the target into 10 \textit{quantile bins} (Table~\ref{tab:q3_split_sizes}). By doing this, every \textit{partition} gets an equal share from the capped top segment and the cheap areas, and the \textit{validation} error does not depend on the random distribution of these extremes. We kept the capped rows and did not apply any transformation to the target. Deleting them would mean never testing the model in the most expensive areas, and taking the logarithm would make it hard to interpret the errors in USD.
 
 \inputtable{q3_dataset_summary}
 \inputtable{q3_split_sizes}

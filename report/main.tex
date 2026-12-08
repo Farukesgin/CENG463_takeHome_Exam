@@ -17,12 +17,15 @@
 \usepackage{enumitem}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
-\usepackage[round,authoryear]{natbib}
+\usepackage[round,authoryear,sort]{natbib}
 \usepackage[hidelinks]{hyperref}
 
 % Results are produced by the code in src/ and read from ../results
 \graphicspath{{../results/figures/}}
 \newcommand{\inputtable}[1]{\input{../results/tables/#1.tex}}
+% Long table in a smaller font (floats reset the font to \normalsize).
+\newcommand{\inputsmalltable}[1]{\begingroup\renewcommand{\normalsize}{\small}%
+  \inputtable{#1}\endgroup}
 % \resultfigure[width]{file name}{caption}; label = fig:<file name>
 \newcommand{\resultfigure}[3][\linewidth]{%
   \begin{figure}[htbp]\centering

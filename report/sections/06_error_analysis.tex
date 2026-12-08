@@ -2,10 +2,15 @@
 
 \subsection{Classification error analysis (Question 2e)}\label{sec:error_clf}
 
-\todo{Q2e (about 200 words). Using the twelve misclassified validation examples and the segment
-error rates, describe 2--4 error categories, connect them to input characteristics, and propose
-concrete improvements (without using test labels). Refer to Tables~\ref{tab:q2_error_examples},
-\ref{tab:q2_error_segments} and \ref{tab:q2_error_medians}.}
+The error analysis was performed on Gaussian NB, which was chosen by rule R2. The model makes a total of 1,123 errors during \textit{validation} (512 FNs, 611 FPs). Twelve misclassified samples (the four most confident FNs, the four most confident FPs, and the four errors closest to the threshold) are given in Table~\ref{tab:q2_error_examples}, and the error rates belonging to the segments are given in Table~\ref{tab:q2_error_segments}. We found that these errors are not distributed randomly and are concentrated in three main categories.
+
+\textit{FPs turning into segment rules.} Every client with \texttt{poutcome=success} and everyone called in March, September, October, or December is predicted as \textit{yes}: the FP rate in these segments is 100\%, and the FN rate is 0\%. The positive rate of these segments is actually high (45--65\%), but the model turns the situation into a strict rule. The most likely mechanism is that Gaussian NB fits a normal distribution to \textit{one-hot} columns: since the within-class variance of a column that is almost always 0 in the \textit{no} class is very small, the \textit{no} \textit{likelihood} becomes negligibly tiny when the value is 1, and a single column crushes all evidence. The four most confident FPs (August, previous campaign successful, p(yes) $\approx 1.0$) are exactly of this type. Students (FP 94.1\%) and people over 60 (FP 61.2\%) are a softer version of the same pattern.
+
+\textit{Silent positives during the busy period.} FNs gather among clients who have no past contact (\texttt{poutcome}=\allowbreak\texttt{nonexistent}, FN 74.9\%), who were called many times in the campaign (\texttt{campaign} 6+, FN 92.5\%), and who were called during busy months like May to July. The four most confident FNs are clients called 13--17 times in July (euribor about 4.96, \texttt{nr.employed} 5228.1), and their profile cannot be distinguished from a typical \textit{no}. Moreover, even though the three macro variables carry almost the same information, the model counts them as independent and multiplies the same negative evidence three times, pulling the probability down to 0.000.
+
+\textit{Period uncertainty.} While the median \textit{euribor} level of those classified correctly is 4.858, the level of those predicted wrong is only 1.299 (Table~\ref{tab:q2_error_medians}). The four samples closest to the decision threshold all belong to the low-interest period. The positive rate is much higher in this period and the classes practically blur together.
+
+Our suggestions are the kind that can only be tested with the training CV: (1) A hybrid NB using a Bernoulli/categorical \textit{likelihood} for \textit{one-hot} columns targets the first category. (2) Reducing the correlated macro block to a single component cuts the double counting in the second category. (3) Calibrating the probabilities within the training CV makes the 100\% confidence meaningful (in B2, threshold tuning gained LR 0.03 in \textit{Macro-F1}, but only 0.003 for Gaussian NB; the problem in Gaussian NB is not the threshold, it is the probabilities). (4) Representing the period clearly and using a time-aware \textit{validation} targets the third category. The fact that trees capable of learning interactions get a higher score on this data (RF 0.717) shows that a more flexible model family could also reduce these errors.
 
 \inputtable{q2_error_examples}
 \inputtable{q2_error_segments}
@@ -13,21 +18,20 @@ concrete improvements (without using test labels). Refer to Tables~\ref{tab:q2_e
 
 \subsection{Regression residual analysis (Question 3e)}\label{sec:error_reg}
 
-\todo{Q3e, part 2 (about 100 words). Investigate at least five of the largest validation
-residuals and explain what the residual patterns suggest (capped targets, prediction range,
-unusual block groups). Refer to Tables~\ref{tab:q3_top_residuals}, \ref{tab:q3_residual_summary}
-and Figure~\ref{fig:q3_residual_plots}.}
+Five of RF's top eight \textit{validation residuals} belong to the capped target (Table~\ref{tab:q3_top_residuals}): the predictions are 151,473--201,051 USD while the true value is 500,001 USD. These rows form a straight line with a slope of $-1$ on the \textit{residual}-prediction plot (Figure~\ref{fig:q3_residual_plots}). All 188 capped rows are under-predicted: the average \textit{residual} is $+82,499$ USD and is equal to the MAE, whereas it is $-4,327$ USD for uncapped rows (Table~\ref{tab:q3_residual_summary}); no model can see the actual value behind the limit. Some capped rows truly look cheap based on their \textit{features} (\texttt{MedInc} is 0.50 in row 4861; \texttt{AveRooms} is 141.9 in row 1914, which is probably a holiday area). Finding both a 348,528 USD under-prediction (row 89) and a 281,202 USD over-prediction (row 15705) in the same Bay Area shows that \textit{block group} averages don't always carry the neighborhood information. The error grows with the prediction: MAE is 16,156 USD in the lowest prediction decile (D1), and 48,738--52,301 USD in the highest deciles. The model predicts slightly high at the low end (average $-8,383$ to $-9,658$ in D1--D3), and low at the high end ($+16,845$ in D10). This \textit{heteroscedasticity} and pulling to the center suggest that a logarithmic target or a model that accounts for \textit{censoring} could distribute the errors more evenly.
 
 \inputtable{q3_top_residuals}
 \inputtable{q3_residual_summary}
 
 \subsection{When feature importance misleads (Question 4e)}\label{sec:error_importance}
 
-\todo{Q4e, part 2 (about 100 words). Explain at least two cases in which feature importance can be
-misleading, using M1 (correlated socio-economic variables), M2 (random continuous and
-high-cardinality features) and M3 (permutation importance on training versus validation data).
-Refer to Tables~\ref{tab:q4_misleading_m1}, \ref{tab:q4_misleading_m2} and
-\ref{tab:q4_misleading_m3}.}
+We showed under which situations \textit{importance} evaluations mislead people with three different experiments.
+
+The first situation is correlated \textit{features} (M1, Table~\ref{tab:q4_misleading_m1}). In RF, when \texttt{emp.var.rate}, \texttt{euribor3m}, and \texttt{nr.employed} are shuffled one by one, the total sum of \textit{Macro-F1} drops is only 0.029, but it is 0.180 when all three are shuffled together. Because they cover for each other when one is corrupted, each looks unimportant on its own. The individual importance makes the importance of the group look roughly six times smaller.
+
+The second situation is data cardinality bias (M2, Table~\ref{tab:q4_misleading_m2}). When totally random categorical and continuous \textit{features} with 100 levels were added to the RF model, \textit{impurity importance} ranked the random category 4th out of 21 \textit{features} (0.083), while \textit{permutation importance} found it to be close to zero (under 0.001) (the random continuous \textit{feature} is ranked 8th). Because \textit{impurity importance} is calculated from the splits in the \textit{train} data, it rewards the splits deep trees make on noise across the numerous split points offered by continuous and multi-level variables, and pushes these variables to top ranks as if they were very important~\citep{strobl2007bias}.
+
+The third situation is calculating the importance scores on the \textit{train} set (M3, Table~\ref{tab:q4_misleading_m3}). Because the model memorizes the \textit{train} data to some degree, the importance of \texttt{age} in \textit{train} came out about five times higher than in \textit{validation} (0.010 vs. 0.002). A similar inflation is also seen in \texttt{day\_of\_week} and \texttt{campaign}. \textit{Permutation importance} correctly measures the model's contribution to generalization only when it is calculated on \textit{held-out} data~\citep{breiman2001random}.
 
 \inputtable{q4_misleading_m1}
 \inputtable{q4_misleading_m2}
@@ -35,10 +39,11 @@ Refer to Tables~\ref{tab:q4_misleading_m1}, \ref{tab:q4_misleading_m2} and
 
 \subsection{Robustness to corrupted inputs (Question 5b)}\label{sec:robustness}
 
-\todo{Q5b (about 120 words). Explain the scenario (missing cells completely at random in all
-inputs, five corruption seeds, identical masks for all models, no retraining), compare the
-degradation of the models, and discuss which properties make a model robust to missing inputs.
-Refer to Table~\ref{tab:q5_robustness} and Figure~\ref{fig:q5_robustness}.}
+We picked missing fields as the \textit{robustness} scenario (K5b) because missingness is already natural in this data (25.98\% of the rows have \texttt{unknown}, most of \texttt{pdays} has no day record) and an empty field in a CRM record is much more likely than a noisy measurement. We completely randomly (MCAR) deleted 0\%, 10\%, 20\%, 30\%, and 50\% of the cells of the 19 \textit{inputs} in the \textit{validation} set. Every severity was repeated with five \textit{seeds}, and the same masks were applied to all models. The models were \textit{fit} once on the clean \textit{train} data, and the \textit{imputer} in their own \textit{pipeline} filled the missing cells (Table~\ref{tab:q5_robustness}, Figure~\ref{fig:q5_robustness}). The standard deviation between \textit{seeds} is usually below 0.01.
+
+LR and kNN experience the biggest loss (from 0.683 to 0.585 at 50\%, a relative drop of 14.3\%; and from 0.659 to 0.570, 13.4\%). Both use all \textit{features} in every prediction, and a cell filled with the median or the most frequent value pulls the point to the center in the standardized space. In kNN, the neighbors change; in LR, a false shift equal to that cell's coefficient is added to the \textit{logit}. Gaussian NB is the least affected (from 0.674 to 0.643, 4.7\%) because every \textit{feature} enters the log-probability as an independent term; the filled cell stays relatively neutral, and the evidence of the other columns is not broken. The single decision tree is also robust (6.4\%) because a prediction only depends on a few splits in its own path. \textit{Ensembles} lose a medium amount (RF 9.4\%, AdaBoost 9.0\%, GB 9.8\%). Especially because the 300-tree RF uses many more \textit{features} in total, almost every prediction touches a filled cell. Indeed, at 50\% severity, the decision tree (0.660) and AdaBoost (0.656) pass RF (0.649).
+
+Which model is considered robust depends on what we measure: the relative drop only measures sensitivity and pushes Gaussian NB forward, while the normalized AUC also measures the average level of the curve, meaning the clean performance, and makes RF (0.691) and AdaBoost (0.690) first. We used the latter in MCDA, and we note in Section~\ref{sec:limitations} that this partially double-counts performance. The MCAR assumption also simplifies reality. Real missingness is mostly not random (for example, the positive rate of those with \texttt{default}=\texttt{unknown} is noticeably lower, Section~\ref{sec:data_clf}), and when the missingness carries information, the ranking might change.
 
 \inputtable{q5_robustness}
 
@@ -47,9 +52,11 @@ missing completely at random (mean and standard deviation over five corruption s
 
 \subsection{Uncertainty: paired bootstrap (Question 5c)}\label{sec:bootstrap}
 
-\todo{Q5c (about 120 words). State the pair (rule R4), the sampling unit and the number of
-resamples; interpret the interval and explain what it permits and does not permit you to
-conclude. Refer to Table~\ref{tab:q5_bootstrap} and Figure~\ref{fig:q5_bootstrap}.}
+According to R4, the \textit{bootstrap} pair is RF, which is the best \textit{ensemble} according to \textit{repeated CV}, and Gaussian NB, the best linear/probabilistic model (Section~\ref{sec:results_q5}). The sampling unit is a single \textit{validation} sample. We drew 8,235 rows from 8,235 rows with replacement, calculated the \textit{Macro-F1} difference of the two models on the same indices, and repeated this B = 10,000 times (\textit{seed} 42). The interval is the 95\% \textit{percentile} interval~\citep{efron1994introduction}. Using the same indices (\textit{paired}) compares the two models on the same easy and hard samples. The shared variance coming from the sample difficulty drops out of the difference, and the interval narrows.
+
+The observed difference is $+0.043$, and the 95\% interval is [0.030, 0.056] (Table~\ref{tab:q5_bootstrap}, Figure~\ref{fig:q5_bootstrap}). The difference did not drop to zero or below in any of the 10,000 samples. The B4 bonus variant that samples within the class almost did not change the interval at all ([0.030, 0.056]), because the number of positives in 8,235 rows varies very little even in ordinary \textit{bootstrap}. With the \textit{out-of-fold} predictions in \textit{train} (24,705 rows), the difference is smaller ($+0.027$, [0.020, 0.035]) but it still excludes zero. The fact that this falls outside the \textit{validation} interval suggests that part of the difference in \textit{validation} is specific to this \textit{partition}.
+
+The interval says this: for these two fixed models, the randomness of the \textit{validation} samples is not enough to explain RF's \textit{Macro-F1} superiority. What it doesn't say is more. Because the models were not \textit{fit} again, it doesn't cover training randomness. Because the samples come from the same mixed period, it cannot be generalized to another period or bank (Section~\ref{sec:limitations}). Because it compares a single pair, it doesn't show that RF is better than all models (Section~\ref{sec:results_q5}). Whether the 0.043 difference is worth the cost and unreadability of RF is not a statistical question, but a question of the multi-criteria selection in Section~\ref{sec:mcda}.
 
 \inputtable{q5_bootstrap}
 
@@ -58,6 +65,12 @@ the random forest and Gaussian Naive Bayes (B = 10,000, same resampled indices f
 
 \subsection{Limitations and threats to validity}\label{sec:limitations}
 
-\todo{Limitations and threats to validity of the whole study (about 250 words).}
+The factor that threatens validity the most is time. The rows are chronological between 2008 and 2010, while the \textit{stratified split} mixes the past and the future. \texttt{nr.employed}, which is the most important \textit{feature} of all strong models, encodes this period. Because of this, the \textit{validation} and \textit{test} scores measure an interpolation within the same period mix. In B1, when the evaluation was done towards the future, \textit{ROC-AUC} dropped from 0.792 to 0.749. This is a serious limit for the transferability of the results to another period or bank (external validity).
+
+Four notes must be made for internal validity. First, all choices and \textit{validation} comparisons rely on a single fixed split. The fact that the models are slightly better in \textit{validation} than in CV (for example, 0.717 in RF vs. 0.701 \textit{repeated CV} average) is partly a sampling effect of the \textit{partition}, so differences around the 0.01 order should be read with caution. \textit{Repeated CV} and \textit{bootstrap} measure part of this, but both depend on the same \textit{train}/\textit{validation} split. Second, the threshold is fixed at 0.5 from start to finish. B2 showed that this creates about a 0.03 \textit{Macro-F1} loss in LR. Third, some optimums are at the grid limit: the base depth of AdaBoost (2) and the \textit{learning rate} of GB (0.3) are at the upper end, and the grid was not expanded per the rule (D042); the \textit{bin} count of Bernoulli NB (50) is at the upper end, and the \textit{alpha} of Ridge (0.001) is at the lower end. The \texttt{max\_features}=\texttt{sqrt} value of the regression RF is also at the limit, but the trend is almost flat (CV RMSE 50,305 vs. 50,421 USD, D046). A better configuration might have been missed. Fourth is the researcher's degree of freedom: the NB (D025), \textit{boosting} (D041), and RF depth (D046) grids were expanded after the initial results. Decisions were made looking only at the \textit{train} CV and logged with dates, but \textit{validation} \textit{recall} values had also been seen while D041 was discussed, and we note that this might have indirectly affected the decision. Selection optimism adds to this: \textit{boosting} models were chosen from 54 configurations $\times$ 1000 stages (Sections~\ref{sec:results_q5} and~\ref{sec:test}).
+
+MCDA also has weaknesses. Since the normalized AUC includes clean performance, it partially double-counts performance. Min-max normalization magnifies small differences: when the 0.048 range between \textit{repeated CV} averages is stretched to [0, 1], the decision tree's 0.016 gap behind RF turns into 0.34 points. The interpretability and complexity scores are not measurements, but the author's judgment. According to the sensitivity analysis in Section~\ref{sec:mcda}, the winner among the tested scenarios only changes when performance is made the sole criterion.
+
+On a per-model basis, the probabilities of Gaussian NB are not calibrated (in its most confident errors, p(yes) is 0.000 or 1.000 in three decimals) and will mislead if used as a risk score. In regression, the 965 capped targets lead to systematic under-prediction in the most expensive areas. Since the unit of \texttt{MedInc} is not specified in the source, the coefficients cannot be interpreted in monetary terms. Finally, since the \textit{test} is only used once, it is a single sample and does not carry a confidence interval on its own.
 
 \clearpage
