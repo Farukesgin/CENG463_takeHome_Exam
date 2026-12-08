@@ -1,0 +1,178 @@
+{
+  "identical": [
+    "env.csv",
+    "q1_audit_table.csv",
+    "q1_categorical_train.csv",
+    "q1_corr_pairs_train.csv",
+    "q1_corr_train.csv",
+    "q1_dataset_summary.csv",
+    "q1_feature_types.csv",
+    "q1_leakage.csv",
+    "q1_leakage_raw.csv",
+    "q1_numeric_train.csv",
+    "q1_positive_rate_by_row_order.csv",
+    "q1_split_sizes.csv",
+    "q1_strat_vs_random.csv",
+    "q1_strat_vs_random_runs.csv",
+    "q1_strat_vs_random_small_n.csv",
+    "q1_structural_audit.csv",
+    "q1_temporal_holdout.csv",
+    "q1_transform_matrix.csv",
+    "q2_error_examples.csv",
+    "q2_error_medians.csv",
+    "q2_error_segments.csv",
+    "q2_grids.csv",
+    "q2_imbalance.csv",
+    "q2_nb_representation.csv",
+    "q2_per_class.csv",
+    "q2_summary.csv",
+    "q2_threshold_oof.csv",
+    "q2_val_metrics.csv",
+    "q3_audit.csv",
+    "q3_coef_stability.csv",
+    "q3_complexity.csv",
+    "q3_corr_pairs_train.csv",
+    "q3_corr_train.csv",
+    "q3_cv_summary.csv",
+    "q3_dataset_summary.csv",
+    "q3_final_test.csv",
+    "q3_grids.csv",
+    "q3_lasso_nonzero.csv",
+    "q3_learning_curves.csv",
+    "q3_metrics.csv",
+    "q3_poly2_sparsity.csv",
+    "q3_residual_summary.csv",
+    "q3_split_sizes.csv",
+    "q3_structural_audit.csv",
+    "q3_top_residuals.csv",
+    "q4_boosting_staged_cv.csv",
+    "q4_boosting_summary.csv",
+    "q4_gini_vs_entropy.csv",
+    "q4_importance_builtin.csv",
+    "q4_importance_permutation.csv",
+    "q4_importance_rank_corr.csv",
+    "q4_misleading_m1.csv",
+    "q4_misleading_m2.csv",
+    "q4_misleading_m3.csv",
+    "q4_paths.csv",
+    "q4_rf_grid.csv",
+    "q4_rf_n_estimators.csv",
+    "q4_small_vs_tuned.csv",
+    "q4_staged_cv_check.csv",
+    "q4_tree_corr.csv",
+    "q5_bootstrap.csv",
+    "q5_cv.csv",
+    "q5_cv_folds.csv",
+    "q5_final_test.csv",
+    "q5_final_test_per_class.csv",
+    "q5_robustness.csv",
+    "q5_robustness_runs.csv",
+    "q5_val_vs_test.csv"
+  ],
+  "differs": {
+    "q2_cv_results_bnb.csv": {
+      "mean_fit_time": 0.11411213874816889,
+      "std_fit_time": 0.12694365957555548,
+      "mean_score_time": 0.04199028015136719,
+      "std_score_time": 0.05141999844974844
+    },
+    "q2_cv_results_dummy.csv": {
+      "mean_fit_time": 0.003224658966064442,
+      "std_fit_time": 0.0034036014924550486,
+      "mean_score_time": 0.0024094104766845745,
+      "std_score_time": 0.0009385830092383612
+    },
+    "q2_cv_results_gnb.csv": {
+      "mean_fit_time": 0.05218453407287599,
+      "std_fit_time": 0.06514974285800053,
+      "mean_score_time": 0.04356913566589357,
+      "std_score_time": 0.014743269577349423
+    },
+    "q2_cv_results_knn.csv": {
+      "mean_fit_time": 0.01986923217773437,
+      "std_fit_time": 0.017396638540815246,
+      "mean_score_time": 0.6550457954406728,
+      "std_score_time": 0.2646346733114371
+    },
+    "q2_cv_results_lr.csv": {
+      "mean_fit_time": 0.12172851562500009,
+      "std_fit_time": 0.1544136130449007,
+      "mean_score_time": 0.025617933273315435,
+      "std_score_time": 0.01795051655111276
+    },
+    "q3_cv_results_dt.csv": {
+      "mean_fit_time": 0.006045436859130865,
+      "std_fit_time": 0.00311290025796719,
+      "mean_score_time": 0.0013991355895996089,
+      "std_score_time": 0.0015196428376810565
+    },
+    "q3_cv_results_dummy.csv": {
+      "mean_fit_time": 0.0009161949157714833,
+      "std_fit_time": 0.0004272599412393339,
+      "mean_score_time": 9.064674377441424e-05,
+      "std_score_time": 4.47945505795852e-05
+    },
+    "q3_cv_results_lasso.csv": {
+      "mean_fit_time": 0.0027423381805419915,
+      "std_fit_time": 0.0019855138706240446,
+      "mean_score_time": 0.001638078689575195,
+      "std_score_time": 0.0013554108489587276
+    },
+    "q3_cv_results_ols.csv": {
+      "mean_fit_time": 0.0003585338592529304,
+      "std_fit_time": 0.0001570273021601603,
+      "mean_score_time": 0.00014243125915527335,
+      "std_score_time": 9.511135040510575e-05
+    },
+    "q3_cv_results_rf.csv": {
+      "mean_fit_time": 0.5889421939849857,
+      "std_fit_time": 0.251907748725621,
+      "mean_score_time": 0.031037282943725583,
+      "std_score_time": 0.05207424250921901
+    },
+    "q3_cv_results_ridge.csv": {
+      "mean_fit_time": 0.005109214782714842,
+      "std_fit_time": 0.0024450340654836224,
+      "mean_score_time": 0.002267599105834961,
+      "std_score_time": 0.0017338867404976424
+    },
+    "q4_comparison.csv": {
+      "Fit time (s)": 0.05945106699982716,
+      "Inference (ms / 1000 rows)": 0.7125672129838887
+    },
+    "q4_cv_results_dt.csv": {
+      "mean_fit_time": 0.16730470657348628,
+      "std_fit_time": 0.1813310107341986,
+      "mean_score_time": 0.026744031906127938,
+      "std_score_time": 0.020139910500467303
+    },
+    "q4_cv_results_rf.csv": {
+      "mean_fit_time": 1.949060487747193,
+      "std_fit_time": 0.4511537578762336,
+      "mean_score_time": 0.18585100173950198,
+      "std_score_time": 0.07123653456466983
+    },
+    "q5_cost.csv": {
+      "Fit time (s)": 0.1520825440002227,
+      "Inference (ms / 1000 rows)": 0.4091890709508683
+    },
+    "q5_criteria_raw.csv": {
+      "Training cost: fit time in s (lower better)": 0.1520825440002227,
+      "Inference cost: ms per 1000 rows (lower better)": 0.4091890709508683
+    },
+    "q5_mcda.csv": {
+      "training_cost": 0.1520825440002227,
+      "inference_cost": 0.4091890709508683,
+      "training_cost (normalized)": 0.022920934825969796,
+      "inference_cost (normalized)": 0.02291478235702693,
+      "Weighted score": 0.0034375249770012273
+    },
+    "q5_mcda_win_frequency.csv": {
+      "Win frequency": 0.0010999999999999899
+    },
+    "q5_sensitivity.csv": {
+      "Winner margin": 0.000261693834301191
+    }
+  },
+  "missing_in_clone": []
+}
