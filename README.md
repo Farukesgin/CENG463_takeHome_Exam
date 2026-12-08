@@ -144,8 +144,8 @@ run_all.py              runs everything in order
 | 5 Results | `q2_*`, `q3_*`, `q4_*` metrics, curves and importance; `q5_cv` |
 | 6 Error analysis, robustness, uncertainty, limitations | `q2_error_*`, `q3_top_residuals`, `q4_misleading_*`, `q5_robustness`, `q5_bootstrap` |
 | 7 Final selection and test evaluation | `q5_cost`, `q5_mcda`, `q5_sensitivity`, `q5_final_test`, `q5_val_vs_test`, `q3_final_test` |
-| 8 LLM Usage Disclosure | `llm_usage` (from `docs/LLM_USAGE_LOG.md`) |
-| 9 References and appendix | `references.bib`, `checksums`, `freeze_record`, supplementary tables |
+| 8 LLM Usage Disclosure | refers to `docs/LLM_USAGE_LOG.md` |
+| 9 References and appendix | `references.bib`, `freeze_record`, the supplementary tables cited in the text, paths to all other results |
 
 ## Experimental protocol (summary)
 

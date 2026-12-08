@@ -31,12 +31,12 @@ cd report && latexmk -pdf main.tex # compile this report
   \item \texttt{docs/PROTOCOL.md}: pre-registered protocol and selection rules R1--R6, with a
         dated change log.
   \item \texttt{docs/DECISIONS.md}: decision log.
-  \item \texttt{docs/LLM\_USAGE\_LOG.md}: LLM usage log (Table~\ref{tab:llm_usage}).
+  \item \texttt{docs/LLM\_USAGE\_LOG.md}: LLM usage log, one entry per working session (tool and
+        model, prompt summary, type of work).
+  \item \texttt{data/raw/CHECKSUMS.txt}: SHA256 checksums of the raw data files.
   \item \texttt{data/splits/}: fixed partition indices and split summaries.
   \item \texttt{results/env\_info.json}: computing environment (Table~\ref{tab:env}).
 \end{itemize}
-
-\inputtable{checksums}
 
 \subsection{Freeze record}
 
@@ -50,22 +50,33 @@ re-computes the recorded test metrics without writing anything.
 \clearpage
 \subsection{Supplementary tables}
 
-\inputtable{q1_feature_types}
-\inputtable{q1_structural_audit}
-\inputtable{q1_numeric_train}
-\inputsmalltable{q1_categorical_train}
+The tables in this subsection are cited in the text. Every result table is stored in
+\texttt{results/tables/} (as \texttt{.csv}, and as \texttt{.tex} when it is used in this report),
+every figure in \texttt{results/figures/} (\texttt{.png} and \texttt{.pdf}), and the executed
+notebooks in \texttt{notebooks/} show them next to the code that produced them. Further tables
+that are not printed in this report:
+
+\begin{itemize}[nosep,before=\raggedright]
+  \item \texttt{q1\_feature\_types}, \texttt{q1\_structural\_audit}, \texttt{q1\_numeric\_train},
+        \texttt{q1\_categorical\_train}: feature types, structural audit and training-partition
+        statistics of the classification data (positive rate per category level in
+        \texttt{q1\_categorical\_train}).
+  \item \texttt{q1\_positive\_rate\_by\_row\_order}: data of
+        Figure~\ref{fig:q1_positive_rate_by_row_order}.
+  \item \texttt{q3\_structural\_audit}: structural audit of the regression data.
+  \item \texttt{q3\_learning\_curves}: data of Figure~\ref{fig:q3_learning_curves}.
+  \item \texttt{q4\_importance\_builtin}, \texttt{q4\_importance\_permutation}: data of
+        Figures~\ref{fig:q4_importance_builtin} and~\ref{fig:q4_importance_permutation}.
+  \item \texttt{q5\_final\_test\_per\_class}: per-class metrics of the single test evaluation.
+  \item \texttt{*\_cv\_results\_*}: all cross-validation results of every grid search.
+\end{itemize}
+
 \inputtable{q1_corr_pairs_train}
-\inputtable{q1_positive_rate_by_row_order}
-\inputtable{q3_structural_audit}
 \inputtable{q3_complexity}
-\inputtable{q3_learning_curves}
 \inputtable{q4_rf_grid}
 \inputtable{q4_rf_n_estimators}
 \inputtable{q4_boosting_summary}
 \inputtable{q4_staged_cv_check}
-\inputtable{q4_importance_builtin}
-\inputtable{q4_importance_permutation}
-\inputtable{q5_final_test_per_class}
 
 \clearpage
 \subsection{Supplementary figures}

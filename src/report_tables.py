@@ -2,7 +2,7 @@
 # # Report support tables
 # Generates LaTeX tables that are built from configuration and log files rather than
 # from experiments: datasets, fixed protocol settings, Q4 search spaces, script
-# runtimes, data checksums and the LLM usage log. Output: results/tables/*.tex.
+# runtimes and the freeze record. Output: results/tables/*.tex.
 
 # %%
 import json
@@ -37,22 +37,6 @@ def write_tabularx(name: str, header: list, rows: list, colspec: str, caption: s
         cells = [str(c) if i in raw_cols else esc(c) for i, c in enumerate(row)]
         lines.append(" & ".join(cells) + r" \\")
     lines += [r"\bottomrule", r"\end{tabularx}", r"\end{table}", ""]
-    (config.TABLES / f"{name}.tex").write_text("\n".join(lines), encoding="utf-8")
-
-
-def write_longtable(name: str, header: list, rows: list, colspec: str, caption: str,
-                    label: str) -> None:
-    """Write a booktabs longtable (breaks across pages, header repeated); text is escaped."""
-    head = " & ".join(esc(h) for h in header) + r" \\"
-    ncols = len(header)
-    lines = [r"\begingroup", r"\small", rf"\begin{{longtable}}{{{colspec}}}",
-             rf"\caption{{{escape_caption(caption)}}}\label{{{label}}} \\", r"\toprule", head,
-             r"\midrule", r"\endfirsthead",
-             rf"\multicolumn{{{ncols}}}{{l}}{{\emph{{Table \ref{{{label}}} continued}}}} \\",
-             r"\toprule", head, r"\midrule", r"\endhead", r"\bottomrule", r"\endlastfoot"]
-    for row in rows:
-        lines.append(" & ".join(esc(c) for c in row) + r" \\")
-    lines += [r"\end{longtable}", r"\endgroup", ""]
     (config.TABLES / f"{name}.tex").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -130,37 +114,6 @@ def runtimes_table() -> None:
                    r"Table~\ref{tab:env} (parallel jobs where applicable).", "tab:runtimes")
 
 
-def checksums_table() -> None:
-    rows = []
-    for line in config.CHECKSUMS.read_text(encoding="utf-8").splitlines():
-        digest, name = line.split(maxsplit=1)
-        rows.append([name, r"\texttt{" + digest[:32] + r"}\newline\texttt{" + digest[32:] + "}"])
-    write_tabularx("checksums", ["File (data/raw)", "SHA256"], rows,
-                   r"X >{\raggedright\arraybackslash}p{7.4cm}",
-                   "SHA256 checksums of the raw data files (data/raw/CHECKSUMS.txt).",
-                   "tab:checksums", raw_cols=(1,))
-
-
-def llm_usage_table() -> None:
-    text = (config.ROOT / "docs" / "LLM_USAGE_LOG.md").read_text(encoding="utf-8")
-    rows = []
-    for line in text.splitlines():
-        if not re.match(r"^\| \d{4}-\d{2}-\d{2} \|", line):
-            continue
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        # Markdown backslash escapes (e.g. "\_" written by a Markdown editor) -> the character
-        cells = [re.sub(r"\\([\\`*_{}\[\]()#+\-.!<>~])", r"\1", c) for c in cells]
-        date, tool, prompt, work = cells[:4]
-        rows.append([date, tool.replace("`", ""), prompt, work])
-    # A longtable: the log is longer than one page.
-    half = r"p{\dimexpr(\textwidth-4.2cm-8\tabcolsep)/2\relax}"
-    write_longtable("llm_usage", ["Date", "Tool (model)", "Prompt summary", "Type of work"], rows,
-                    r">{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{2.5cm} "
-                    rf">{{\raggedright\arraybackslash}}{half} >{{\raggedright\arraybackslash}}{half}",
-                    "LLM usage log (docs/LLM_USAGE_LOG.md), one row per working session.",
-                    "tab:llm_usage")
-
-
 def freeze_record_table() -> None:
     lock_path, log_path = config.FROZEN_LOCK, config.LOGS / "TEST_RUN_LOG.json"
     if not (lock_path.exists() and log_path.exists()):
@@ -189,7 +142,5 @@ if __name__ == "__main__":
         protocol_table()
         q4_grids_table()
         runtimes_table()
-        checksums_table()
-        llm_usage_table()
         freeze_record_table()
-        print("Wrote q0_datasets, q0_protocol, q4_grids, runtimes, checksums, llm_usage")
+        print("Wrote q0_datasets, q0_protocol, q4_grids, runtimes, freeze_record")
