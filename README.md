@@ -1,6 +1,6 @@
 # CENG 463 Take-Home Midterm: Reproducible Machine-Learning Workflow
 
-Author: Faruk Kesgin (student ID 300201024) · Course: CENG 463 Machine Learning
+Author: Ahmet Faruk Kesgin (student ID 300201024) · Course: CENG 463 Machine Learning
 
 Repository: https://github.com/Farukesgin/CENG463_takeHome_Exam
 
