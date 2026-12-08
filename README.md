@@ -116,8 +116,6 @@ src/q1_*.py ... q5_*.py one script per analysis step
 src/freeze.py           writes configs/frozen.json and FROZEN.lock
 src/final_test.py       single final test evaluation (and --reproduce)
 src/report_tables.py    report support tables
-src/facts.py            collects result numbers into internal fact sheets for the author
-                        (output not part of the submission)
 src/make_zip.py         builds and checks the submission archive (python -m src.make_zip)
 src/make_notebooks.py   generates and executes the notebooks in notebooks/
 src/protocol_diagram.py TikZ protocol diagram
@@ -126,7 +124,8 @@ notebooks/              executed notebooks, generated from the scripts (01 ... 1
 data/splits/            fixed partition indices (.npy) and split summaries
 results/tables/         every table as .csv and .tex
 results/figures/        every figure as .png (300 dpi) and .pdf
-results/logs/           script runtimes, run logs, reference check, TEST_RUN_LOG.json
+results/logs/           script runtimes, reference check, reproduction comparisons,
+                        TEST_RUN_LOG.json
 docs/PROTOCOL.md        pre-registered protocol and selection rules (with dated change log)
 docs/DECISIONS.md       decision log
 docs/LLM_USAGE_LOG.md   LLM usage log

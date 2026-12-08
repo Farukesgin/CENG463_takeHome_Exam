@@ -34,6 +34,7 @@ CLAUDE.md
 docs/PROGRESS.md
 docs/writing_kits/
 results/facts/
+src/facts.py
 
 # Editor lock files
 .~lock.*#
