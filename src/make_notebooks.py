@@ -50,6 +50,13 @@ NOTEBOOKS = [
     ("final_test", ["--reproduce"]),
 ]
 
+# Warning filters passed to the kernel. In q4_ensembles the cross-validation inside joblib
+# workers emits the scikit-learn UserWarning below once per task (thousands of lines in a
+# notebook; in the terminal run the workers' warnings are not shown). It concerns only the
+# propagation of scikit-learn's global configuration, which this project does not change, so
+# the results are not affected.
+QUIET_WARNINGS = ["ignore:`sklearn.utils.parallel.delayed` should be used:UserWarning"]
+
 NOTE = """**Generated notebook.** Source: `src/{step}.py` (the script is the source; this notebook is
 generated from it by `python -m src.make_notebooks` and executed in `notebooks/`).
 Command-line equivalent: `python -m src.{step}{args}` from the repository root.
@@ -154,6 +161,9 @@ def main() -> None:
 
     # The setup cell, not an inherited PYTHONPATH, must make the code importable.
     env_pythonpath = os.environ.pop("PYTHONPATH", None)
+    # The kernel (and its joblib worker processes) inherit this filter; see QUIET_WARNINGS.
+    env_warnings = os.environ.get("PYTHONWARNINGS")
+    os.environ["PYTHONWARNINGS"] = ",".join(filter(None, [env_warnings, *QUIET_WARNINGS]))
     NB_DIR.mkdir(exist_ok=True)
     total = time.perf_counter()
     for index, (step, extra) in selected:
@@ -171,6 +181,10 @@ def main() -> None:
         nbformat.write(nb, path)
     if env_pythonpath is not None:
         os.environ["PYTHONPATH"] = env_pythonpath
+    if env_warnings is None:
+        os.environ.pop("PYTHONWARNINGS", None)
+    else:
+        os.environ["PYTHONWARNINGS"] = env_warnings
     print(f"[make_notebooks] done in {(time.perf_counter() - total) / 60:.1f} min")
 
 
